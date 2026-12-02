@@ -29,7 +29,20 @@ public sealed class GatewayDi2BrowserForm : Form
         var bar = new FlowLayoutPanel { Dock = DockStyle.Top, Height = 43, AutoScroll = true };
         var select = new Button { Text = "Edit selected displayName", AutoSize = true };
         select.Click += (_, _) => Choose();
-        bar.Controls.Add(select); bar.Controls.Add(search); bar.Controls.Add(characters);
+        var localization = new Button { Text = "Find localization key", AutoSize = true };
+        localization.Click += (_, _) =>
+        {
+            if (list.SelectedRows.Count != 1 ||
+                list.SelectedRows[0].Tag is not GatewayDi2Registry.Row selected ||
+                string.IsNullOrWhiteSpace(selected.DisplayName))
+            {
+                MessageBox.Show(this, "Select a character with a displayName key first.");
+                return;
+            }
+            using var window = new LocalizationBrowserForm(selected.DisplayName);
+            window.ShowDialog(this);
+        };
+        bar.Controls.Add(select); bar.Controls.Add(localization); bar.Controls.Add(search); bar.Controls.Add(characters);
         search.TextChanged += (_, _) => RefreshRows();
         characters.CheckedChanged += (_, _) => RefreshRows();
         list.Columns.Add("Group", "Lua PC");

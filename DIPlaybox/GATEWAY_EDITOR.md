@@ -2,6 +2,19 @@
 
 The **Gateway Editor** button in DIPlaybox opens a non-destructive Windows Forms research workbench. This is a first-stage implementation, **not** a confirmed Disney Infinity 2.0 or 3.0 Gateway round-trip editor.
 
+## New: no-external-tools bytecode string editing
+
+Click **Gateway Editor → Edit compiled constants (native)**. This native C# path reads Lua 5.1 compiled bytecode and shows every string constant, including binary encrypted values. Select a constant, edit its raw hexadecimal bytes, then click **Replace selected constant** and **Export patched bytecode**. For research with the DI3 profile, **Decrypt selected bytes** and **Encrypt readable text** are available. DI2 string encryption remains **unverified** and is disabled.
+
+This method edits the string constants in the **compiled bytecode directly** and rewrites the length fields. Lua instructions, untouched constants, header, and any four-byte zero trailer remain unchanged. It therefore does **not** require luac.exe, unluac.jar, or Java, and works even when those tools are missing. It **does not** offer general-purpose source compilation or decompilation, and edits of non-string Lua operations still require the external tools until they are ported.
+
+Automated smoke tests are checked into `Tests/GatewayNative`:
+
+    dotnet run --project Tests/GatewayNative/GatewayNative.csproj
+    dotnet run --project Tests/GatewayNative/GatewayNative.csproj -- "C:\path\to\gateway.lua"
+
+The second command runs non-destructive parsing and byte-for-byte no-op reproduction on your compiled file. This environment does not have the .NET SDK, so the C# smoke tests have **not** been executed. A separate format-level Python probe confirmed that the supplied DI2 gateway.lua contains 3,161 Lua string constants and four trailing zero bytes; that is why the editor explicitly preserves the trailer.
+
 ## Available now
 
 - Open .lua/.luac as either UTF-8 Lua source or compiled Lua 5.1 bytecode.

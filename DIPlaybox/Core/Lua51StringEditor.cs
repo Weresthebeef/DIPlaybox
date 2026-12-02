@@ -123,7 +123,10 @@ public static class Lua51StringEditor
         internal List<Entry> Run()
         {
             Prototype("root", 0);
-            if (position != data.Length)
+            // Some DI chunks append a four-byte zero terminator after the final prototype.
+            // Preserve it verbatim rather than normalizing or discarding it.
+            if (position != data.Length && !(data.Length - position == 4 &&
+                data.AsSpan(position, 4).SequenceEqual(new byte[4])))
                 throw new InvalidDataException("Unexpected trailing bytes in Lua bytecode.");
             return Entries;
         }

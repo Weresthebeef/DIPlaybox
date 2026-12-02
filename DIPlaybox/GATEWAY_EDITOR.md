@@ -2,9 +2,50 @@
 
 The **Gateway Editor** button in DIPlaybox opens a non-destructive Windows Forms research workbench. This is a first-stage implementation, **not** a confirmed Disney Infinity 2.0 or 3.0 Gateway round-trip editor.
 
+## DI2 Gateway decoder and character browser (new)
+
+The provided DI2 `gateway.lua` was analyzed against the provided decompiled
+`gateway (new one).lua` and `gateway_readable.txt`. The observed string cipher is:
+
+- AES-128-CBC with key bytes `00 01 02 ... 0F`.
+- PKCS#7 padding and one-byte typed plaintext tags: `1` = double,
+  `2` = string, `3` = boolean.
+- **Record-dependent IV**: ASCII `0123456789012345` XOR a 4-byte
+  little-endian record counter repeated four times across the 16-byte IV.
+- The counter changes by Gateway data record, not per string.
+
+The C# decoder scans candidate record values 0–255 and accepts a value only
+when exactly one candidate passes strict padding, tag, and type checks.
+Unknown/ambiguous strings stay unresolved and are not decrypted or edited.
+
+Independent checks against the supplied original `gateway.lua` (103,048 bytes,
+3,161 string constants) found **3,087 uniquely decoded strings** using this
+conservative rule; 74 constants remain unresolved, including the plaintext
+`_G` string. These counts are research/probe results, **not yet a passing
+Windows C# build test**.
+
+Use **Gateway Editor → Edit compiled constants (native)**, then **Browse DI2
+characters**. The browser groups decoded fields by contiguous record-IV
+runs and displays any recovered `name`, `id`, `type`, and `displayName`
+values. It does not execute Lua and may not recover every runtime table
+relationship. Choose an entry to select its displayName's compiled string
+constant. The displayed `displayName` is often a **localization key**, not
+the text rendered to players.
+
+To edit a confidently decoded DI2 string, change the readable text, click
+**Encrypt readable text**, then **Replace selected constant** and **Export
+patched bytecode**. Output must have a different filename from the original;
+the original remains unchanged. The editor preserves the original record-IV
+counter, and rejects arbitrary ciphertext when in DI2 mode. It does not
+recalculate other game-level checksums or guarantee the edited localization
+key exists.
+
+A valid encryption round trip **does not prove the game will load modified
+Gateway content**. Make game backups and validate offline before installation.
+
 ## New: no-external-tools bytecode string editing
 
-Click **Gateway Editor → Edit compiled constants (native)**. This native C# path reads Lua 5.1 compiled bytecode and shows every string constant, including binary encrypted values. Select a constant, edit its raw hexadecimal bytes, then click **Replace selected constant** and **Export patched bytecode**. For research with the DI3 profile, **Decrypt selected bytes** and **Encrypt readable text** are available. DI2 string encryption remains **unverified** and is disabled.
+Click **Gateway Editor → Edit compiled constants (native)**. This native C# path reads Lua 5.1 compiled bytecode and shows every string constant, including binary encrypted values. Select a constant, edit its raw hexadecimal bytes, then click **Replace selected constant** and **Export patched bytecode**. For research with the DI3 profile, **Decrypt selected bytes** and **Encrypt readable text** are available. DI2 string encryption now uses the observed per-record IV rule; unresolved values remain protected.
 
 This method edits the string constants in the **compiled bytecode directly** and rewrites the length fields. Lua instructions, untouched constants, header, and any four-byte zero trailer remain unchanged. It therefore does **not** require luac.exe, unluac.jar, or Java, and works even when those tools are missing. It **does not** offer general-purpose source compilation or decompilation, and edits of non-string Lua operations still require the external tools until they are ported.
 
@@ -23,7 +64,7 @@ The second command runs non-destructive parsing and byte-for-byte no-op reproduc
 - Compile source to a new Lua 5.1 bytecode file using a user-selected luac5.1.exe.
 - Compare the compiled Lua 5.1 header against the original bytecode header. A header match is **necessary but not sufficient** for game compatibility.
 - Experimental **DI3** Gateway ciphertext calculator: decrypt strings, encrypt text to binary-safe Lua string literals, and check AES ciphertext round-trip. This ports the earlier di3_gateway.py research algorithm (AES-128-CBC, fixed key/IV, PKCS7, one-byte type tags).
-- The **DI2** encryption profile is explicitly disabled pending testing. **Do not** assume the DI3 codec is valid for DI2 files.
+- DI2 Gateway decrypt/re-encrypt is available for uniquely decoded typed strings; the DI3 fixed-IV codec is a separate experimental profile.
 - Original files and installed game assets are never modified by the editor.
 
 ## Bundled toolchain from supplied sources
@@ -47,7 +88,7 @@ From your lua-5.1.5_Win32_bin.zip archive, extract **the whole package** to a lo
 
 ## Not yet implemented / verified
 
-- DI2 Gateway encryption/decryption and plaintext character-name mapping.
+- Complete DI2 Gateway mapping (unresolved constants and dynamic table relationships).
 - Automatic character browsing, property editing, cloning, SKU allocation.
 - Patching inside Disney Infinity encrypted archives.
 - Lua bytecode semantic equivalence (the compiler currently compares only 12-byte headers).

@@ -65,6 +65,18 @@ if (args.Length != 0)
         }
     var records = GatewayDi2Registry.Extract(supplied, found);
     Test(records.Count > 0, "reconstructs Gateway records");
+    var clu = records.SingleOrDefault(x => x.InternalName == "TRN_Clu");
+    Test(clu != null, "finds Clu by native Lua table assignment");
+    Test(clu!.Id == "1000152" && clu.DisplayName == "IGP_Clu" &&
+        clu.Properties.GetValueOrDefault("sku") == "3", "Clu SKU and displayName associated correctly");
+    Test(clu.DisplayNameConstantOffset != null, "Clu displayName linked to actual bytecode constant");
+    var elsa = records.SingleOrDefault(x => x.InternalName == "FRO_Elsa");
+    Test(elsa != null && elsa.DisplayName == "IGP_Elsa" &&
+        elsa.Id == "1000025", "Elsa ID/displayName associated correctly");
+    var baymax = records.SingleOrDefault(x => x.InternalName == "BHS_Baymax_MarkOne");
+    Test(baymax != null && baymax.DisplayName == "IGP_Baymax" &&
+        baymax.Id == "1000148", "Baymax ID/displayName associated correctly");
+
     Console.WriteLine($"Decoded {decodedCount} constants, reconstructed {records.Count} records.");
     Test(Lua51StringEditor.Replace(supplied, new Dictionary<int, byte[]>()).AsSpan().SequenceEqual(supplied),
         "preserves supplied gateway byte-for-byte without edits");

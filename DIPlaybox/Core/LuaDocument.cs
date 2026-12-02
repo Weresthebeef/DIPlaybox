@@ -8,6 +8,41 @@ public sealed record LuaDocument(string Kind, string Notice, string Source, stri
 /// <summary>Parses Lua 5.1 data; never loads a VM or executes a chunk.</summary>
 public static class LuaDecoder
 {
+    /// <summary>Rebuilds supported literal-only PC data with targeted string fields changed. Never executes Lua.</summary>
+    public static byte[] RewriteLiteralStrings(byte[] bytes, IReadOnlyDictionary<string,string> fields)
+    {
+        if(bytes.Length<12||bytes[6]!=1||bytes[8]!=4||bytes[10]!=8)throw new NotSupportedException("Editing requires PC Lua 5.1 with 32-bit strings and 64-bit numbers.");
+        var globals=LiteralTables(new Reader(bytes).Read());var matches=fields.Keys.ToDictionary(k=>k,_=>0);var visited=new HashSet<Table>();
+        void Visit(Table table)
+        {
+            if(!visited.Add(table))throw new NotSupportedException("Shared or cyclic data tables cannot be edited by this exporter.");
+            foreach(var pair in table.ToArray())
+            {
+                if(pair.Key is Bytes key){string name=Encoding.UTF8.GetString(key.Value);if(fields.TryGetValue(name,out string? value)){if(pair.Value is not Bytes)throw new InvalidDataException("DNA field is not a string: "+name);table[pair.Key]=new Bytes(Encoding.UTF8.GetBytes(value));matches[name]++;}}
+                if(pair.Value is Table child)Visit(child);
+            }
+        }
+        Visit(globals);foreach(var match in matches)if(match.Value!=1)throw new InvalidDataException($"DNA field {match.Key}: expected exactly one string field, found {match.Value}.");
+        var constants=new List<object>();var codes=new List<uint>();int maxRegister=0;
+        int K(object value){int i=constants.FindIndex(c=>c.Equals(value));if(i>=0)return i;if(constants.Count>=262144)throw new InvalidDataException("Too many constants.");constants.Add(value);return constants.Count-1;}
+        void Abc(int op,int a,int b,int c)=>codes.Add((uint)(op|(a<<6)|(c<<14)|(b<<23)));
+        void Abx(int op,int a,int bx)=>codes.Add((uint)(op|(a<<6)|(bx<<14)));
+        void Value(object? value,int register)
+        {
+            maxRegister=Math.Max(maxRegister,register);if(register>250)throw new NotSupportedException("DNA table exceeds compiler register limit.");
+            if(value is Table table){Abc(10,register,0,0);foreach(var pair in table){Value(pair.Key,register+1);Value(pair.Value,register+2);Abc(9,register,register+1,register+2);}}
+            else if(value==null)Abc(3,register,register,0);
+            else if(value is bool b)Abc(2,register,b?1:0,0);
+            else if(value is Bytes||value is double)Abx(1,register,K(value));
+            else throw new InvalidDataException("Unknown literal type.");
+        }
+        foreach(var pair in globals){if(pair.Key is not Bytes name)throw new InvalidDataException("Invalid global name.");Value(pair.Value,0);Abx(7,0,K(name));}Abc(30,0,1,0);
+        using var output=new MemoryStream();using var writer=new BinaryWriter(output,Encoding.UTF8,true);
+        writer.Write(new byte[]{27,76,117,97,0x51,0,1,4,4,4,8,0});writer.Write(0);writer.Write(0);writer.Write(0);writer.Write((byte)0);writer.Write((byte)0);writer.Write((byte)2);writer.Write((byte)Math.Max(2,maxRegister+1));writer.Write(codes.Count);foreach(uint code in codes)writer.Write(code);writer.Write(constants.Count);
+        foreach(object constant in constants){if(constant is Bytes s){writer.Write((byte)4);writer.Write(s.Value.Length+1);writer.Write(s.Value);writer.Write((byte)0);}else{writer.Write((byte)3);writer.Write((double)constant);}}
+        writer.Write(0);writer.Write(0);writer.Write(0);writer.Write(0);writer.Flush();byte[] result=output.ToArray();
+        var check=LiteralTables(new Reader(result).Read());var a=new StringBuilder();var bld=new StringBuilder();Emit(globals,a,new(),0);Emit(check,bld,new(),0);if(a.ToString()!=bld.ToString())throw new InvalidDataException("Edited DNA failed semantic readback.");return result;
+    }
     public const int MaximumBytes = 16 * 1024 * 1024;
     private const int OutputLimit = 8 * 1024 * 1024;
     private static readonly string[] Opcodes = "MOVE LOADK LOADBOOL LOADNIL GETUPVAL GETGLOBAL GETTABLE SETGLOBAL SETUPVAL SETTABLE NEWTABLE SELF ADD SUB MUL DIV MOD POW UNM NOT LEN CONCAT JMP EQ LT LE TEST TESTSET CALL TAILCALL RETURN FORLOOP FORPREP TFORLOOP SETLIST CLOSE CLOSURE VARARG".Split(' ');

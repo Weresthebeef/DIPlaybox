@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="../DIPlaybox.csproj" />
+  <Project Path="DIPlaybox.Preview.csproj" />
+</Solution>

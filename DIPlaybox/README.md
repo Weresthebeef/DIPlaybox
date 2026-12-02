@@ -1,5 +1,40 @@
 # DI Playbox — Windows archive manager (prototype v0.1)
 
+## Character mod builder
+
+The **Character mod builder** toolbar button opens an editor for unlocking an
+existing native PC character. Luigi and Chick Hicks presets are included.
+
+1. Choose the installed game folder and, optionally, an extracted assets folder.
+2. Select a preset or enter the exact actor name, native DNA/model paths and
+   progression reference. Edit preload includes/files in their tabs.
+3. Choose an existing portrait resource or a custom image; **Preview portrait**
+   displays the selected art. Custom images are fitted into a 128×128 PC DDS.
+4. Set an existing audio bank and dialogue ID. Add bank/dependency filenames in
+   **Audio dependencies**. English `.dbnk` resources are checked.
+5. Save the project, validate it, then **Export mod ZIP**.
+6. Close the game and use **Install exported ZIP** in this editor. Choose the
+   same installation/mod configuration used for export. Restart the game,
+   enter a Toy Box, and select the character from its F5 menu entry.
+
+The generated ZIP contains a normal CrabeLoader mod folder plus a DIPlaybox
+installation plan. Use DIPlaybox's installer when startup audio dependencies
+are present: simply copying the mod folder does not apply those changes.
+Archive copies preserve unrelated encrypted local records and are checked by
+reading the changed members back. Sources are read-only during export.
+The installer checks source/archive/audio hashes, stages the mod, and backs up
+previous content under the game's `.di-playbox-backups` folder. **Restore backup**
+accepts that installation's `installation.json` and checks for later changes
+before restoring the previous mod and audio tables.
+
+This feature edits supported literal-table PC Lua 5.1 character data without
+executing it. Unsupported data layouts fail export. It does not convert models
+or animations, invent missing voice lines, or establish in-game compatibility.
+The two Cars presets use McQueen's shared audio bank as an experimental baseline
+while retaining LU/CH dialogue IDs. Their gameplay/audio behavior remains subject
+to in-game testing. Export packages include installation-specific archive copies;
+re-export after other mods change those source archives.
+
 WinForms .NET 8 source project. Supports ordinary ZIPs and the Disney Infinity encrypted `PK FF FF` ZIP-like container, based on the user's `DI3Archives.cs`.
 
 ## Build on Windows

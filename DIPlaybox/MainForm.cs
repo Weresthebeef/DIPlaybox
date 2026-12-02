@@ -19,6 +19,7 @@ public sealed class MainForm : Form
         DragDrop += (_, e) => { if (e.Data?.GetData(DataFormats.FileDrop) is string[] paths && paths.Length > 0) Open(paths[0]); };
         var bar = new FlowLayoutPanel { Dock = DockStyle.Top, Height = 44, Padding = new Padding(5), AutoSize = true, WrapContents = true };
         AddButton(bar, "Open", (_, _) => PickOpen());
+        AddButton(bar, "Character mod builder", (_, _) => { using var builder = new CharacterBuilderForm(); builder.ShowDialog(this); });
         AddButton(bar, "Open Lua", (_, _) => PickLua());
         AddButton(bar, "View Lua", (_, _) => ViewSelectedLua());
         AddButton(bar, "Open BENT / MTB", (_, _) => PickResource());

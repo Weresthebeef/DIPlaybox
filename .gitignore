@@ -1,0 +1,32 @@
+# Visual Studio local state and per-user settings
+.vs/
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+*.VC.db
+*.VC.opendb
+*.sdf
+*.opensdf
+ipch/
+
+# .NET build and publish outputs
+**/bin/
+**/obj/
+**/[Pp]ublish/
+**/[Aa]rtifacts/
+**/[Bb]ackups/
+*.pdb
+*.cache
+*.tmp
+*.log
+TestResults/
+*.trx
+*.coverage
+*.coveragexml
+
+# Local application indexes and exports
+DI_TextureWorks_Index.json
+DITextureWorks-export-errors-*.json
+
+# Source projects and solutions (.csproj, .sln, .slnx) remain tracked.

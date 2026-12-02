@@ -94,21 +94,30 @@ public sealed class LuaBytecodeStringsForm : Form
     private void BrowseRecords()
     {
         if (original == null) { MessageBox.Show(this, "Open a compiled gateway.lua first."); return; }
-        var records = GatewayDi2Registry.Extract(original, decodedDi2);
-        using var dialog = new GatewayDi2BrowserForm(records);
-        if (dialog.ShowDialog(this) != DialogResult.OK || dialog.SelectedConstantOffset == null) return;
-        filter.Clear();
-        foreach (DataGridViewRow row in grid.Rows)
+        try
         {
-            if (row.Tag is Lua51StringEditor.Entry entry &&
-                entry.ConstantOffset == dialog.SelectedConstantOffset.Value)
+            var records = GatewayDi2Registry.Extract(original, decodedDi2);
+            using var dialog = new GatewayDi2BrowserForm(records);
+            if (dialog.ShowDialog(this) != DialogResult.OK || dialog.SelectedConstantOffset == null) return;
+            filter.Clear();
+            foreach (DataGridViewRow row in grid.Rows)
             {
-                grid.ClearSelection();
-                row.Selected = true;
-                grid.FirstDisplayedScrollingRowIndex = row.Index;
-                ShowSelection();
-                break;
+                if (row.Tag is Lua51StringEditor.Entry entry &&
+                    entry.ConstantOffset == dialog.SelectedConstantOffset.Value)
+                {
+                    grid.ClearSelection();
+                    row.Selected = true;
+                    grid.FirstDisplayedScrollingRowIndex = row.Index;
+                    ShowSelection();
+                    break;
+                }
             }
+        }
+        catch (Exception ex)
+        {
+            // A malformed or unsupported chunk should not crash the entire editor.
+            Error(new InvalidDataException(
+                "Could not reconstruct Gateway records. The original file is unchanged.\r\n" + ex.Message, ex));
         }
     }
 

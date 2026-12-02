@@ -63,7 +63,7 @@ if (args.Length != 0)
             found[e.ConstantOffset] = decoded;
             decodedCount++;
         }
-    var records = GatewayDi2Registry.Extract(strings, found);
+    var records = GatewayDi2Registry.Extract(supplied, found);
     Test(records.Count > 0, "reconstructs Gateway records");
     Console.WriteLine($"Decoded {decodedCount} constants, reconstructed {records.Count} records.");
     Test(Lua51StringEditor.Replace(supplied, new Dictionary<int, byte[]>()).AsSpan().SequenceEqual(supplied),

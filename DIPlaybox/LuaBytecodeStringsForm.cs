@@ -94,7 +94,7 @@ public sealed class LuaBytecodeStringsForm : Form
     private void BrowseRecords()
     {
         if (original == null) { MessageBox.Show(this, "Open a compiled gateway.lua first."); return; }
-        var records = GatewayDi2Registry.Extract(entries, decodedDi2);
+        var records = GatewayDi2Registry.Extract(original, decodedDi2);
         using var dialog = new GatewayDi2BrowserForm(records);
         if (dialog.ShowDialog(this) != DialogResult.OK || dialog.SelectedConstantOffset == null) return;
         filter.Clear();

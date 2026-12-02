@@ -14,7 +14,7 @@ ZIP / supported DI archives, looking for the exact key as UTF-8/ASCII,
 UTF-16LE and UTF-16BE. Each hit includes its source path, ZIP member,
 encoding, byte offset, and a small preview. Results can be exported as
 CSV for audit. The scan is **read-only**, cancellable and bounded (small
-files only, 12,000 loose-file paths, 3,000 matches).
+files only, 100,000 relevant candidate files, 3,000 matches).
 
 **Important:** A string hit is not necessarily the localization *definition*:
 it may be a script reference. The scanner does not yet interpret or write
@@ -158,3 +158,15 @@ algorithm, **not** proof that the new C# implementation compiles or runs.
 Native C# smoke assertions have been added to
 `Tests/GatewayNative/Program.cs` for these known records. Run them on Windows
 before attempting edits. This fix is still in a draft pull request.
+
+
+## Large game installations and scan limits
+
+The initial Localization Browser stopped after visiting 12,000 **total files**,
+including unrelated models and textures. This was too restrictive for a full
+Disney Infinity installation. The updated scanner counts only files that could
+contain localization keys (recognized loose-resource extensions and ZIPs),
+with a 100,000-candidate safety cap. It ignores unrelated files for the cap
+and continues to search ZIP members. Scan cancellation, per-entry size limits,
+and the 3,000-match limit remain in place. To narrow scanning, choose the game's
+`assets` directory or a specific `lang` folder if one exists.

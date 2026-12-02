@@ -13,6 +13,12 @@ The **Gateway Editor** button in DIPlaybox opens a non-destructive Windows Forms
 - The **DI2** encryption profile is explicitly disabled pending testing. **Do not** assume the DI3 codec is valid for DI2 files.
 - Original files and installed game assets are never modified by the editor.
 
+## Bundled toolchain from supplied sources
+
+The first-stage implementation uses locally bundled tools instead of asking the user to select them every time. I verified unluac 1.3.0 can decompile the supplied compiled DI2 `gateway.lua` on a research machine, and that unluac can round-trip a small Lua 5.1 sample through source and recompilation. This does not establish binary equivalence for the game.
+
+To reproduce from source, run `tools/Build-GatewayToolchain.ps1` with `-UnluacZip`, `-LuaTarGz`, and (optionally) `-LuaBinariesZip`; use a JDK and VS x86 compiler if building the Windows luac from C sources. The resulting `DIPlaybox/Tools` folder is copied alongside the app on build and publish. A Java runtime is still required for unluac; the decompiler is not yet ported to .NET.
+
 ## How to use your LuaBinaries ZIP
 
 From your lua-5.1.5_Win32_bin.zip archive, extract **the whole package** to a local folder. It contains luac5.1.exe and Lua/Visual C++ runtime support files. Do not separate the EXE from required DLLs.

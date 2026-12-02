@@ -146,8 +146,13 @@ public sealed class LuaBytecodeStringsForm : Form
             byte[] bytes = pending.TryGetValue(e.ConstantOffset, out var patch) ? patch : e.Value;
             string preview = Encoding.Latin1.GetString(bytes).Replace("\0", "·").Replace("\r", "\\r").Replace("\n", "\\n");
             var decodedValue = decodedDi2.GetValueOrDefault(e.ConstantOffset);
-            string decodedLabel = decodedValue == null ? "(unresolved)" :
-                $"[IV #{decodedValue.Record}] {decodedValue.Display}";
+            GatewayDi2Codec.Value? currentDecoded = decodedValue;
+            if (pending.ContainsKey(e.ConstantOffset) &&
+                GatewayDi2Codec.TryDecode(bytes, out var stagedDecoded) &&
+                stagedDecoded?.Record == decodedValue?.Record)
+                currentDecoded = stagedDecoded;
+            string decodedLabel = currentDecoded == null ? "(unresolved)" :
+                $"[IV #{currentDecoded.Record}] {currentDecoded.Display}";
             if (filter.TextLength != 0 && !preview.Contains(filter.Text, StringComparison.OrdinalIgnoreCase)
                 && !decodedLabel.Contains(filter.Text, StringComparison.OrdinalIgnoreCase)
                 && !e.Prototype.Contains(filter.Text, StringComparison.OrdinalIgnoreCase)) continue;
@@ -167,7 +172,10 @@ public sealed class LuaBytecodeStringsForm : Form
         byte[] value = pending.TryGetValue(entry.ConstantOffset, out var patch) ? patch : entry.Value;
         ciphertext.Text = Convert.ToHexString(value);
         if (profile.SelectedIndex == 0 && decodedDi2.TryGetValue(entry.ConstantOffset, out var decoded))
-            cleartext.Text = decoded.Display;
+            cleartext.Text = pending.TryGetValue(entry.ConstantOffset, out var staged)
+                && GatewayDi2Codec.TryDecode(staged, out var replacement)
+                && replacement?.Record == decoded.Record
+                    ? replacement.Display : decoded.Display;
         else cleartext.Clear();
     }
     private void ReplaceSelected()

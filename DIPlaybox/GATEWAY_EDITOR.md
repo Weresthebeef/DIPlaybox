@@ -89,7 +89,7 @@ From your lua-5.1.5_Win32_bin.zip archive, extract **the whole package** to a lo
 ## Not yet implemented / verified
 
 - Complete DI2 Gateway mapping (unresolved constants and dynamic table relationships).
-- Automatic character browsing, property editing, cloning, SKU allocation.
+- Full runtime-accurate character table browser, structured property editing, cloning and SKU allocation. A conservative decoded-name browser is available now.
 - Patching inside Disney Infinity encrypted archives.
 - Lua bytecode semantic equivalence (the compiler currently compares only 12-byte headers).
 - Real in-game compatibility tests on Windows. Compiler and WinForms runtime tests have **not** been run in this environment.

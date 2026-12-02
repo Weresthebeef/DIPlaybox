@@ -21,6 +21,7 @@ public sealed class MainForm : Form
         AddButton(bar, "Open", (_, _) => PickOpen());
         AddButton(bar, "Character mod builder", (_, _) => { using var builder = new CharacterBuilderForm(); builder.ShowDialog(this); });
         AddButton(bar, "Open Lua", (_, _) => PickLua());
+        AddButton(bar, "Gateway Editor", (_, _) => { using var editor = new GatewayEditorForm(); editor.ShowDialog(this); });
         AddButton(bar, "View Lua", (_, _) => ViewSelectedLua());
         AddButton(bar, "Open BENT / MTB", (_, _) => PickResource());
         AddButton(bar, "View BENT / MTB", (_, _) => ViewSelectedResource());

@@ -31,6 +31,7 @@ public sealed class LuaBytecodeStringsForm : Form
         Width = 1200; Height = 790; StartPosition = FormStartPosition.CenterParent;
         var bar = new FlowLayoutPanel { Dock = DockStyle.Top, Height = 44, AutoScroll = true, WrapContents = false };
         AddButton(bar, "Open compiled Lua", (_, _) => PickOpen());
+        AddButton(bar, "Browse DI2 characters", (_, _) => BrowseRecords());
         AddButton(bar, "Replace selected constant", (_, _) => ReplaceSelected());
         AddButton(bar, "Export patched bytecode", (_, _) => Export());
         AddButton(bar, "Clear changes", (_, _) => { pending.Clear(); Render(); });
@@ -88,6 +89,27 @@ public sealed class LuaBytecodeStringsForm : Form
         var button = new Button { Text = label, AutoSize = true, Height = 29 };
         button.Click += clicked;
         control.Controls.Add(button);
+    }
+
+    private void BrowseRecords()
+    {
+        if (original == null) { MessageBox.Show(this, "Open a compiled gateway.lua first."); return; }
+        var records = GatewayDi2Registry.Extract(entries, decodedDi2);
+        using var dialog = new GatewayDi2BrowserForm(records);
+        if (dialog.ShowDialog(this) != DialogResult.OK || dialog.SelectedConstantOffset == null) return;
+        filter.Clear();
+        foreach (DataGridViewRow row in grid.Rows)
+        {
+            if (row.Tag is Lua51StringEditor.Entry entry &&
+                entry.ConstantOffset == dialog.SelectedConstantOffset.Value)
+            {
+                grid.ClearSelection();
+                row.Selected = true;
+                grid.FirstDisplayedScrollingRowIndex = row.Index;
+                ShowSelection();
+                break;
+            }
+        }
     }
 
     private void PickOpen()

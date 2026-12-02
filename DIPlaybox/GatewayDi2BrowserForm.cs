@@ -15,7 +15,7 @@ public sealed class GatewayDi2BrowserForm : Form
         SelectionMode = DataGridViewSelectionMode.FullRowSelect, MultiSelect = false
     };
     private readonly TextBox search = new() { Width = 270, PlaceholderText = "Search name, display key, SKU, ID…" };
-    private readonly CheckBox characters = new() { Text = "Entries with internal names", AutoSize = true, Checked = true };
+    private readonly CheckBox characters = new() { Text = "Characters only", AutoSize = true, Checked = true };
     private readonly Label status = new() { Dock = DockStyle.Bottom, Height = 26, Padding = new Padding(6) };
     private readonly IReadOnlyList<GatewayDi2Registry.Row> entries;
 
@@ -32,7 +32,7 @@ public sealed class GatewayDi2BrowserForm : Form
         bar.Controls.Add(select); bar.Controls.Add(search); bar.Controls.Add(characters);
         search.TextChanged += (_, _) => RefreshRows();
         characters.CheckedChanged += (_, _) => RefreshRows();
-        list.Columns.Add("Group", "Group");
+        list.Columns.Add("Group", "Lua PC");
         list.Columns.Add("Iv", "Record IV");
         list.Columns.Add("Id", "ID / SKU ID");
         list.Columns.Add("Name", "Internal name");
@@ -60,8 +60,8 @@ public sealed class GatewayDi2BrowserForm : Form
                 entry.InternalName, entry.DisplayName, entry.Type);
             list.Rows[i].Tag = entry;
         }
-        status.Text = $"Showing {list.Rows.Count:N0} of {entries.Count:N0} reconstructed records. "
-            + "Names are registry identifiers; displayName is usually a localization key.";
+        status.Text = $"Showing {list.Rows.Count:N0} of {entries.Count:N0} opcode-reconstructed characters. "
+            + "ID is the figure ID; sku is a separate field (shown in decoded properties). displayName is a localization key.";
     }
 
     private void Choose()

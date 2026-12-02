@@ -9,5 +9,7 @@
     <Compile Include="../../DIPlaybox/Core/Lua51StringEditor.cs" Link="Lua51StringEditor.cs" />
     <Compile Include="../../DIPlaybox/Core/GatewayDi2Codec.cs" Link="GatewayDi2Codec.cs" />
     <Compile Include="../../DIPlaybox/Core/GatewayDi2Registry.cs" Link="GatewayDi2Registry.cs" />
+    <Compile Include="../../DIPlaybox/Core/ArchiveService.cs" Link="ArchiveService.cs" />
+    <Compile Include="../../DIPlaybox/Core/LocalizationDiscovery.cs" Link="LocalizationDiscovery.cs" />
   </ItemGroup>
 </Project>

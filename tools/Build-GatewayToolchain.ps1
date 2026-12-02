@@ -35,8 +35,14 @@ try {
    $bin = Get-ChildItem $binaryWork -Recurse -File | Where-Object {$_.Name -in @('luac5.1.exe','luac51.exe','luac.exe')} | Select-Object -First 1
    if (!$bin) { throw 'LuaBinaries ZIP has no Lua 5.1 compiler' }
    Copy-Item $bin.FullName (Join-Path $destination 'luac5.1.exe') -Force
-   Get-ChildItem $bin.DirectoryName -Filter '*.dll' -File | ForEach-Object {
+   # LuaBinaries Win32 uses side-by-side VC80 runtime and manifest files.
+   # Retain package structure so the compiler starts on a clean Windows install.
+   Get-ChildItem $bin.DirectoryName -File | Where-Object { $_.Extension -in @('.dll','.manifest') } | ForEach-Object {
       Copy-Item $_.FullName (Join-Path $destination $_.Name) -Force
+   }
+   $vc80 = Join-Path $bin.DirectoryName 'Microsoft.VC80.CRT'
+   if (Test-Path $vc80) {
+      Copy-Item $vc80 (Join-Path $destination 'Microsoft.VC80.CRT') -Recurse -Force
    }
  } else {
    if (!(Get-Command cl.exe -ErrorAction SilentlyContinue)) {throw 'Run in Visual Studio x86 Native Tools prompt or provide -LuaBinariesZip'}

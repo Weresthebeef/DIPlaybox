@@ -51,6 +51,7 @@ public sealed class GatewayEditorForm : Form
         };
         Add(toolbar, "Open Lua", (_, _) => OpenLua());
         Add(toolbar, "Decompile (unluac)", async (_, _) => await DecompileAsync());
+        Add(toolbar, "Edit compiled constants (native)", (_, _) => { using var editor = new LuaBytecodeStringsForm(openedPath); editor.ShowDialog(this); });
         Add(toolbar, "Toolchain setup", (_, _) => ToolchainSetup());
         Add(toolbar, "Save source as", (_, _) => SaveSource());
         Add(toolbar, "Compile with luac", async (_, _) => await CompileAsync());

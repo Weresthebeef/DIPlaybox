@@ -25,10 +25,11 @@ conservative rule; 74 constants remain unresolved, including the plaintext
 Windows C# build test**.
 
 Use **Gateway Editor → Edit compiled constants (native)**, then **Browse DI2
-characters**. The browser groups decoded fields by contiguous record-IV
-runs and displays any recovered `name`, `id`, `type`, and `displayName`
-values. It does not execute Lua and may not recover every runtime table
-relationship. Choose an entry to select its displayName's compiled string
+characters**. The character browser now **follows actual Lua 5.1 instructions** (`LOADK`,
+`NEWTABLE`, and `SETTABLE`) and associates encrypted field keys with
+their values within the same allocated table. It does **not** merely group
+adjacent constants or IV runs. For safety it rejects unsupported control-flow
+opcodes rather than guessing. It does not execute Lua. Choose an entry to select its displayName's compiled string
 constant. The displayed `displayName` is often a **localization key**, not
 the text rendered to players.
 
@@ -54,7 +55,7 @@ Automated smoke tests are checked into `Tests/GatewayNative`:
     dotnet run --project Tests/GatewayNative/GatewayNative.csproj
     dotnet run --project Tests/GatewayNative/GatewayNative.csproj -- "C:\path\to\gateway.lua"
 
-The second command runs non-destructive parsing and byte-for-byte no-op reproduction on your compiled file. This environment does not have the .NET SDK, so the C# smoke tests have **not** been executed. A separate format-level Python probe confirmed that the supplied DI2 gateway.lua contains 3,161 Lua string constants and four trailing zero bytes; that is why the editor explicitly preserves the trailer.
+The second command runs non-destructive parsing and byte-for-byte no-op reproduction on your compiled file, plus verifies that three character records have matching IDs and names. This environment does not have the .NET SDK, so the C# smoke tests have **not** been executed. A separate format-level Python probe confirmed that the supplied DI2 gateway.lua contains 3,161 Lua string constants and four trailing zero bytes; that is why the editor explicitly preserves the trailer.
 
 ## Available now
 
@@ -88,7 +89,7 @@ From your lua-5.1.5_Win32_bin.zip archive, extract **the whole package** to a lo
 
 ## Not yet implemented / verified
 
-- Complete DI2 Gateway mapping (unresolved constants and dynamic table relationships).
+- Complete DI2 Gateway mapping for unsupported Lua control-flow functions and the remaining undecoded constants; the supplied DI2 file uses only supported table-building opcodes.
 - Full runtime-accurate character table browser, structured property editing, cloning and SKU allocation. A conservative decoded-name browser is available now.
 - Patching inside Disney Infinity encrypted archives.
 - Lua bytecode semantic equivalence (the compiler currently compares only 12-byte headers).
@@ -106,3 +107,29 @@ For a portable self-contained Windows app:
     dotnet publish DIPlaybox/DIPlaybox.csproj -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true -o publish
 
 **Important:** Recompilation alone does not prove that game files are safely re-encrypted or compatible. A valid Lua 5.1 chunk can still differ in semantics or required asset packaging.
+
+
+## December 2026: opcode-based parser correction
+
+The original grouping-by-IV prototype produced incorrect blank fields for most
+character rows. The new `GatewayDi2Registry.Extract(bytecode, decoded)` explicitly
+reconstructs each Lua table from bytecode instructions. A separate
+**independent Python static-instruction probe** against the uploaded 103,048-byte
+`gateway.lua` confirmed:
+
+| Property | Result |
+| --- | --- |
+| Lua constants | 3,161 |
+| Allocated tables | 304 |
+| Tables with a character `name` | 90 |
+| Named character tables with `id` | 90 |
+| Named character tables with `displayName` | 90 |
+| `TRN_Clu` | ID `1000152`, SKU `3`, displayName `IGP_Clu` |
+| `FRO_Elsa` | ID `1000025`, displayName `IGP_Elsa` |
+| `BHS_Baymax_MarkOne` | ID `1000148`, displayName `IGP_Baymax` |
+
+These observations are from a separate Python validation of the opcode
+algorithm, **not** proof that the new C# implementation compiles or runs.
+Native C# smoke assertions have been added to
+`Tests/GatewayNative/Program.cs` for these known records. Run them on Windows
+before attempting edits. This fix is still in a draft pull request.

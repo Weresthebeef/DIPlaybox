@@ -1,4 +1,5 @@
 using System.Diagnostics;
+using System.IO.Compression;
 using System.Text;
 using DIPlaybox.Core;
 
@@ -20,7 +21,7 @@ public sealed class GatewayEditorForm : Form
     private readonly TextBox plain = new() { Dock = DockStyle.Fill, Multiline = true, ScrollBars = ScrollBars.Vertical };
     private readonly TextBox result = new() { Dock = DockStyle.Fill, Multiline = true, ScrollBars = ScrollBars.Vertical, ReadOnly = true };
     private readonly TextBox output = new() { Dock = DockStyle.Fill, Multiline = true, ScrollBars = ScrollBars.Vertical, ReadOnly = true };
-    private readonly TextBox compilerPath = new() { Width = 350, PlaceholderText = "Path to luac5.1.exe" };
+    private readonly TextBox compilerPath = new() { Width = 350, PlaceholderText = "Bundled Tools\\luac5.1.exe (or choose a compiler)" };
     private readonly ComboBox profile = new() { Width = 280, DropDownStyle = ComboBoxStyle.DropDownList };
     private readonly Label fileLabel = new() { Dock = DockStyle.Top, Height = 43, Padding = new Padding(8) };
     private string? openedPath;
@@ -50,6 +51,7 @@ public sealed class GatewayEditorForm : Form
         };
         Add(toolbar, "Open Lua", (_, _) => OpenLua());
         Add(toolbar, "Decompile (unluac)", async (_, _) => await DecompileAsync());
+        Add(toolbar, "Toolchain setup", (_, _) => ToolchainSetup());
         Add(toolbar, "Save source as", (_, _) => SaveSource());
         Add(toolbar, "Compile with luac", async (_, _) => await CompileAsync());
         Add(toolbar, "Select luac", (_, _) => SelectCompiler());
@@ -148,12 +150,17 @@ public sealed class GatewayEditorForm : Form
     {
         if (busy) return;
         if (originalBytecode == null) { MessageBox.Show(this, "Open a compiled Lua 5.1 file first."); return; }
-        using var dialog = new OpenFileDialog { Filter = "unluac JAR|*.jar|All files|*.*", Title = "Select trusted unluac.jar" };
-        if (dialog.ShowDialog(this) != DialogResult.OK) return;
+        string? jar = FindDecompiler();
+        if (jar == null)
+        {
+            using var dialog = new OpenFileDialog { Filter = "unluac JAR|*.jar|All files|*.*", Title = "Select unluac.jar (or run Toolchain setup)" };
+            if (dialog.ShowDialog(this) != DialogResult.OK) return;
+            jar = dialog.FileName;
+        }
         SetBusy(true);
         try
         {
-            source.Text = await ExternalLuaDecompiler.RunAsync(originalBytecode, dialog.FileName);
+            source.Text = await ExternalLuaDecompiler.RunAsync(originalBytecode, jar);
             output.AppendText("\r\nDecompilation returned source. Review control flow and binary string literals before recompiling.\r\n");
             fileLabel.Text = $"Decompiled in memory: {openedPath} — original unchanged";
         }
@@ -178,6 +185,27 @@ public sealed class GatewayEditorForm : Form
     {
         using var dialog = new OpenFileDialog { Filter = "Windows Lua compiler|*.exe|All files|*.*", Title = "Select luac5.1.exe" };
         if (dialog.ShowDialog(this) == DialogResult.OK) compilerPath.Text = dialog.FileName;
+    }
+
+    private static string? FindDecompiler()
+    {
+        foreach (string name in new[] { "unluac.jar", "unluac-1.3.0.jar" })
+        {
+            string path = Path.Combine(AppContext.BaseDirectory, "Tools", name);
+            if (File.Exists(path)) return path;
+        }
+        return null;
+    }
+
+    private void ToolchainSetup()
+    {
+        string folder = Path.Combine(AppContext.BaseDirectory, "Tools");
+        string instructions = $"Integrated toolchain folder:\r\n{folder}\r\n\r\n"
+            + "Build tools from your unluac-1.3.0.zip and lua-5.1.tar.gz using tools\\Build-GatewayToolchain.ps1 in the DIPlaybox source repository. "
+            + "The script compiles unluac.jar using javac and luac5.1.exe using an x86 Visual Studio Developer Command Prompt.\r\n\r\n"
+            + "DIPlaybox automatically discovers both outputs in Tools after rebuilding or copying them beside DIPlaybox.exe. " 
+            + "Java is still needed to run unluac.jar. There is no dependency on the original archive at runtime.";
+        MessageBox.Show(this, instructions, "Gateway toolchain setup");
     }
 
     private static string? FindCompiler()

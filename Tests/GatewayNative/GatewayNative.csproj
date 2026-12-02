@@ -6,6 +6,8 @@
     <Nullable>enable</Nullable>
   </PropertyGroup>
   <ItemGroup>
-    <Compile Include="../DIPlaybox/Core/Lua51StringEditor.cs" Link="Lua51StringEditor.cs" />
+    <Compile Include="../../DIPlaybox/Core/Lua51StringEditor.cs" Link="Lua51StringEditor.cs" />
+    <Compile Include="../../DIPlaybox/Core/GatewayDi2Codec.cs" Link="GatewayDi2Codec.cs" />
+    <Compile Include="../../DIPlaybox/Core/GatewayDi2Registry.cs" Link="GatewayDi2Registry.cs" />
   </ItemGroup>
 </Project>

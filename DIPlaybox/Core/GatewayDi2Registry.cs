@@ -126,6 +126,10 @@ public static class GatewayDi2Registry
 
             var registers = new object?[256];
             var tables = new List<Table>();
+            // GETGLOBAL _G refers to the environment, not a NEWTABLE instruction.
+            // Some generated Gateway bytecode later registers whole tables in _G.
+            // Model that global container separately so SETTABLE does not throw.
+            var globals = new Table { CreatedAt = -1 };
             object? Rk(int rk)
                 => rk >= 256 ? (rk - 256 < constants.Length ? constants[rk - 256] : null)
                              : registers[rk];
@@ -151,11 +155,21 @@ public static class GatewayDi2Registry
                         for (int reg = a; reg <= b; reg++) registers[reg] = null;
                         break;
                     case 5: // GETGLOBAL
-                        // Global _G is not read during static reconstruction.
-                        registers[a] = null; break;
+                        // _G is the global environment. It can receive an
+                        // entire registry table, not just scalar properties.
+                        if (bx >= constants.Length || constants[bx].Value is not string global ||
+                            global != "_G")
+                            throw new NotSupportedException($"Unsupported global at instruction {pc}.");
+                        registers[a] = globals;
+                        break;
                     case 9: // SETTABLE
                         if (registers[a] is not Table target)
-                            throw new NotSupportedException("SETTABLE refers to a nonliteral table.");
+                            throw new NotSupportedException($"SETTABLE at instruction {pc} refers to an unresolved table.");
+                        // Character properties contain typed scalar values.
+                        // Registry registration in _G may instead store a Table;
+                        // that assignment is valid and does not require a field.
+                        if (ReferenceEquals(target, globals))
+                            break;
                         var key = Field(Rk(b));
                         var val = Field(Rk(c));
                         if (key?.Value is string field && val != null)

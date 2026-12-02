@@ -25,6 +25,14 @@ void Test(bool pass, string message)
     Console.WriteLine("PASS: " + message);
 }
 
+byte[] sample = Convert.FromHexString("1E3650B0E1B48E466DD1DE6597AA59CA");
+Test(GatewayDi2Codec.TryDecode(sample, out var value) && value != null, "DI2 AES record IV auto-detected");
+Test(value!.Record == 1 && value.Type == 2 && value.Display == "keysum", "DI2 known Gateway key recovered");
+Test(GatewayDi2Codec.Verify(sample, value), "DI2 original ciphertext reencrypts identically");
+Test(GatewayDi2Codec.Encrypt(value, "keysum").AsSpan().SequenceEqual(sample), "DI2 no-change edit is identical");
+Test(GatewayDi2Codec.TryDecode(GatewayDi2Codec.Encrypt(value, "newName"), out var changedValue)
+    && changedValue!.Display == "newName", "DI2 edited value decodes correctly");
+
 byte[] original = Chunk();
 var inspected = Lua51StringEditor.Inspect(original);
 Test(inspected.Count == 2, "inspects Lua 5.1 strings");
@@ -47,6 +55,17 @@ if (args.Length != 0)
     byte[] supplied = File.ReadAllBytes(args[0]);
     var strings = Lua51StringEditor.Inspect(supplied);
     Test(strings.Count > 0, "inspects supplied compiled gateway");
+    int decodedCount = 0; var found = new Dictionary<int, GatewayDi2Codec.Value>();
+    foreach (var e in strings)
+        if (GatewayDi2Codec.TryDecode(e.Value, out var decoded) && decoded != null)
+        {
+            Test(GatewayDi2Codec.Verify(e.Value, decoded), "decoded Gateway constant roundtrip " + e.Index);
+            found[e.ConstantOffset] = decoded;
+            decodedCount++;
+        }
+    var records = GatewayDi2Registry.Extract(strings, found);
+    Test(records.Count > 0, "reconstructs Gateway records");
+    Console.WriteLine($"Decoded {decodedCount} constants, reconstructed {records.Count} records.");
     Test(Lua51StringEditor.Replace(supplied, new Dictionary<int, byte[]>()).AsSpan().SequenceEqual(supplied),
         "preserves supplied gateway byte-for-byte without edits");
     Console.WriteLine($"Inspected supplied Gateway: {strings.Count} string constants");

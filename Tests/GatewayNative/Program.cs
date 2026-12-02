@@ -33,6 +33,27 @@ Test(GatewayDi2Codec.Encrypt(value, "keysum").AsSpan().SequenceEqual(sample), "D
 Test(GatewayDi2Codec.TryDecode(GatewayDi2Codec.Encrypt(value, "newName"), out var changedValue)
     && changedValue!.Display == "newName", "DI2 edited value decodes correctly");
 
+
+string discoveryRoot = Path.Combine(Path.GetTempPath(), "DIPlaybox-loc-test-" + Guid.NewGuid().ToString("N"));
+Directory.CreateDirectory(discoveryRoot);
+try
+{
+    string loose = Path.Combine(discoveryRoot, "names.txt");
+    File.WriteAllText(loose, "IGP_CaptainAmerica=Captain America\n", System.Text.Encoding.UTF8);
+    string packed = Path.Combine(discoveryRoot, "lang.zip");
+    using (var zip = System.IO.Compression.ZipFile.Open(packed, System.IO.Compression.ZipArchiveMode.Create))
+    {
+        var member = zip.CreateEntry("english/strings.txt");
+        using var stream = new StreamWriter(member.Open());
+        stream.Write("IGP_Clu=Clu");
+    }
+    var matches = LocalizationDiscovery.Scan(discoveryRoot, new[] { "IGP_CaptainAmerica", "IGP_Clu" });
+    Test(matches.Matches.Any(x => x.Key == "IGP_CaptainAmerica" && x.ArchiveMember == null), "finds loose-file localization key");
+    Test(matches.Matches.Any(x => x.Key == "IGP_Clu" && x.ArchiveMember == "english/strings.txt"), "finds localization key inside ZIP");
+    Test(matches.ArchivesExamined == 1, "counts scanned archives");
+}
+finally { Directory.Delete(discoveryRoot, recursive: true); }
+
 byte[] original = Chunk();
 var inspected = Lua51StringEditor.Inspect(original);
 Test(inspected.Count == 2, "inspects Lua 5.1 strings");

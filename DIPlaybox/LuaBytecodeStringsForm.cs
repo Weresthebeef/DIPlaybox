@@ -23,6 +23,7 @@ public sealed class LuaBytecodeStringsForm : Form
     private byte[]? original;
     private IReadOnlyList<Lua51StringEditor.Entry> entries = Array.Empty<Lua51StringEditor.Entry>();
     private readonly Dictionary<int, byte[]> pending = new();
+    private readonly Dictionary<int, GatewayDi2Codec.Value> decodedDi2 = new();
 
     public LuaBytecodeStringsForm(string? initialFile = null)
     {
@@ -36,9 +37,10 @@ public sealed class LuaBytecodeStringsForm : Form
         bar.Controls.Add(filter);
         filter.TextChanged += (_, _) => Render();
         bar.Controls.Add(new Label { Text = "String encryption: ", AutoSize = true, Padding = new Padding(4, 7, 0, 0) });
-        profile.Items.Add("DI3 research codec (experimental)");
-        profile.Items.Add("DI2 (not verified)");
+        profile.Items.Add("DI2 Gateway (record IV, research)");
+        profile.Items.Add("DI3 (experimental)");
         profile.SelectedIndex = 0;
+        profile.SelectedIndexChanged += (_, _) => Render();
         bar.Controls.Add(profile);
 
         grid.Columns.Add("Offset", "Offset");
@@ -46,11 +48,13 @@ public sealed class LuaBytecodeStringsForm : Form
         grid.Columns.Add("Index", "Constant #");
         grid.Columns.Add("Bytes", "Bytes");
         grid.Columns.Add("Value", "String preview");
+        grid.Columns.Add("Decrypted", "Decoded / record IV");
         grid.Columns[0].Width = 95;
         grid.Columns[1].Width = 125;
         grid.Columns[2].Width = 90;
         grid.Columns[3].Width = 65;
-        grid.Columns[4].AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill;
+        grid.Columns[4].Width = 290;
+        grid.Columns[5].AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill;
         grid.SelectionChanged += (_, _) => ShowSelection();
 
         var detail = new TableLayoutPanel { Dock = DockStyle.Fill, ColumnCount = 1, RowCount = 3 };
@@ -68,7 +72,7 @@ public sealed class LuaBytecodeStringsForm : Form
         split.Panel1.Controls.Add(grid);
         split.Panel2.Controls.Add(detail);
         Controls.Add(split); Controls.Add(status); Controls.Add(bar);
-        status.Text = "Edit only string constants; no Lua compiler or Java required. Back up originals. DI2 crypto is NOT verified.";
+        status.Text = "DI2 uses a candidate record IV. Only verified decoded values are editable; always test a copy.";
         if (!string.IsNullOrEmpty(initialFile)) Shown += (_, _) => LoadFile(initialFile);
     }
 
@@ -97,7 +101,10 @@ public sealed class LuaBytecodeStringsForm : Form
         {
             byte[] raw = File.ReadAllBytes(path);
             var found = Lua51StringEditor.Inspect(raw);
-            inputFile = path; original = raw; entries = found; pending.Clear();
+            inputFile = path; original = raw; entries = found; pending.Clear(); decodedDi2.Clear();
+            foreach (var e in found)
+                if (GatewayDi2Codec.TryDecode(e.Value, out var value) && value != null && GatewayDi2Codec.Verify(e.Value, value))
+                    decodedDi2[e.ConstantOffset] = value;
             Render();
             status.Text = $"Loaded {Path.GetFileName(path)}: {found.Count:N0} string constants, {raw.Length:N0} bytes. Original protected.";
         }
@@ -116,14 +123,19 @@ public sealed class LuaBytecodeStringsForm : Form
         {
             byte[] bytes = pending.TryGetValue(e.ConstantOffset, out var patch) ? patch : e.Value;
             string preview = Encoding.Latin1.GetString(bytes).Replace("\0", "·").Replace("\r", "\\r").Replace("\n", "\\n");
+            var decodedValue = decodedDi2.GetValueOrDefault(e.ConstantOffset);
+            string decodedLabel = decodedValue == null ? "(unresolved)" :
+                $"[IV #{decodedValue.Record}] {decodedValue.Display}";
             if (filter.TextLength != 0 && !preview.Contains(filter.Text, StringComparison.OrdinalIgnoreCase)
+                && !decodedLabel.Contains(filter.Text, StringComparison.OrdinalIgnoreCase)
                 && !e.Prototype.Contains(filter.Text, StringComparison.OrdinalIgnoreCase)) continue;
             int row = grid.Rows.Add($"0x{e.ConstantOffset:X8}", e.Prototype, e.Index, bytes.Length,
-                (pending.ContainsKey(e.ConstantOffset) ? "* " : "") + preview[..Math.Min(preview.Length, 150)]);
+                (pending.ContainsKey(e.ConstantOffset) ? "* " : "") + preview[..Math.Min(preview.Length, 150)],
+                profile.SelectedIndex == 0 ? decodedLabel : "(DI3 requires manual decrypt)");
             grid.Rows[row].Tag = e;
             if (keep == e.ConstantOffset) grid.Rows[row].Selected = true;
         }
-        status.Text = $"{entries.Count:N0} string constants | {pending.Count:N0} staged changes. Export writes a separate bytecode file.";
+        status.Text = $"{entries.Count:N0} constants | {decodedDi2.Count:N0} uniquely decoded DI2 entries | {pending.Count:N0} staged changes. Export writes a separate file.";
     }
 
     private void ShowSelection()
@@ -132,7 +144,9 @@ public sealed class LuaBytecodeStringsForm : Form
         if (entry == null) return;
         byte[] value = pending.TryGetValue(entry.ConstantOffset, out var patch) ? patch : entry.Value;
         ciphertext.Text = Convert.ToHexString(value);
-        cleartext.Clear();
+        if (profile.SelectedIndex == 0 && decodedDi2.TryGetValue(entry.ConstantOffset, out var decoded))
+            cleartext.Text = decoded.Display;
+        else cleartext.Clear();
     }
     private void ReplaceSelected()
     {
@@ -141,6 +155,14 @@ public sealed class LuaBytecodeStringsForm : Form
         try
         {
             byte[] raw = GatewayStringCodec.ParseCiphertext(ciphertext.Text);
+            if (profile.SelectedIndex == 0)
+            {
+                if (!decodedDi2.TryGetValue(entry.ConstantOffset, out var originalDecoded) || originalDecoded.Type != 2)
+                    throw new InvalidOperationException("Only uniquely decoded DI2 text values can be edited.");
+                byte[] expected = GatewayDi2Codec.Encrypt(originalDecoded, cleartext.Text);
+                if (!raw.AsSpan().SequenceEqual(expected))
+                    throw new InvalidOperationException("New encrypted bytes do not match the expected DI2 record-IV encryption. Use Encrypt readable text first.");
+            }
             if (raw.AsSpan().SequenceEqual(entry.Value)) pending.Remove(entry.ConstantOffset);
             else pending[entry.ConstantOffset] = raw;
             Render();
@@ -149,18 +171,37 @@ public sealed class LuaBytecodeStringsForm : Form
     }
     private void DecodeSelected()
     {
-        if (profile.SelectedIndex != 0) { MessageBox.Show(this, "DI2 encryption has not been established."); return; }
         try
         {
             byte[] raw = GatewayStringCodec.ParseCiphertext(ciphertext.Text);
-            cleartext.Text = GatewayStringCodec.Describe(GatewayStringCodec.Decrypt(raw));
+            if (profile.SelectedIndex == 0)
+            {
+                var entry = Selected();
+                if (entry == null || !decodedDi2.TryGetValue(entry.ConstantOffset, out var decoded))
+                    throw new InvalidOperationException("This value cannot be uniquely decoded with the verified DI2 profile.");
+                if (pending.ContainsKey(entry.ConstantOffset))
+                    throw new InvalidOperationException("Clear staged changes before decrypting original data.");
+                if (!entry.Value.AsSpan().SequenceEqual(raw))
+                    throw new InvalidOperationException("Ciphertext differs from the selected original. Clear edits first.");
+                cleartext.Text = decoded.Display;
+            }
+            else cleartext.Text = GatewayStringCodec.Describe(GatewayStringCodec.Decrypt(raw));
         }
         catch (Exception ex) { Error(ex); }
     }
     private void EncodeText()
     {
-        if (profile.SelectedIndex != 0) { MessageBox.Show(this, "DI2 encryption has not been established."); return; }
-        try { ciphertext.Text = Convert.ToHexString(GatewayStringCodec.EncryptString(cleartext.Text)); }
+        try
+        {
+            if (profile.SelectedIndex == 0)
+            {
+                var selected = Selected();
+                if (selected == null || !decodedDi2.TryGetValue(selected.ConstantOffset, out var decoded))
+                    throw new InvalidOperationException("Select an unambiguously decoded DI2 value.");
+                ciphertext.Text = Convert.ToHexString(GatewayDi2Codec.Encrypt(decoded, cleartext.Text));
+            }
+            else ciphertext.Text = Convert.ToHexString(GatewayStringCodec.EncryptString(cleartext.Text));
+        }
         catch (Exception ex) { Error(ex); }
     }
     private void Export()
@@ -185,7 +226,7 @@ public sealed class LuaBytecodeStringsForm : Form
             status.Text = $"Patched {pending.Count} bytecode constants. Output: {dialog.FileName}. Not tested in game.";
             MessageBox.Show(this, "Saved compiled bytecode without external Lua tools.\r\n"
                 + "All original instruction words and untouched constants were preserved.\r\n"
-                + "This does NOT establish game compatibility or validate DI2 encryption.", "Export complete");
+                + "This does NOT establish game compatibility. DI2 field relationships and localization still require validation.", "Export complete");
         }
         catch (Exception ex) { Error(ex); }
     }

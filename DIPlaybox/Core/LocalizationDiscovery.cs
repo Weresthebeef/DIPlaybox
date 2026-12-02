@@ -19,7 +19,10 @@ public static class LocalizationDiscovery
     private const long MaxEntry = 8L * 1024 * 1024;
     private const int MaxMatches = 3000;
     private const int MaxWarnings = 100;
-    private const int MaxFileCount = 12000;
+    // Guard scans by relevant candidate files, not by every asset visited.
+    // A Disney Infinity install can contain tens of thousands of unrelated
+    // textures, sound chunks and other assets before its language resources.
+    private const int MaxCandidateFiles = 100000;
     private static readonly string[] CandidateExtensions =
     {
         ".lua", ".txt", ".xml", ".json", ".csv", ".tsv", ".loc", ".lang",
@@ -44,6 +47,7 @@ public static class LocalizationDiscovery
         var matches = new List<Match>();
         var warnings = new List<string>();
         int files = 0, archives = 0, skipped = 0;
+        int visited = 0;
         void Warn(string message) { skipped++; if (warnings.Count < MaxWarnings) warnings.Add(message); }
 
         // Keep filename discovery safe when a tree contains inaccessible directories.
@@ -68,16 +72,23 @@ public static class LocalizationDiscovery
             foreach (string path in paths)
             {
                 cancel.ThrowIfCancellationRequested();
-                if (++files > MaxFileCount)
-                {
-                    warnings.Add("Stopped at the 12,000-file safety limit.");
-                    return new Report(matches, files - 1, archives, skipped, warnings);
-                }
+                visited++;
                 string ext = Path.GetExtension(path);
+                bool archiveCandidate = ext.Equals(".zip", StringComparison.OrdinalIgnoreCase);
+                bool looseCandidate = CandidateExtensions.Contains(ext, StringComparer.OrdinalIgnoreCase);
+                // Skipping irrelevant files must not count toward the scan cap.
+                if (!archiveCandidate && !looseCandidate) continue;
+                if (files >= MaxCandidateFiles)
+                {
+                    warnings.Add($"Stopped at the {MaxCandidateFiles:N0} candidate-file limit " +
+                        $"after visiting {visited:N0} file paths. Search a smaller folder for complete results.");
+                    return new Report(matches, files, archives, skipped, warnings);
+                }
+                files++;
                 try
                 {
                     long size = new FileInfo(path).Length;
-                    if (ext.Equals(".zip", StringComparison.OrdinalIgnoreCase))
+                    if (archiveCandidate)
                     {
                         if (++archives % 25 == 1) progress?.Report($"Scanning archive {archives}: {Path.GetFileName(path)}");
                         using var archive = new ArchiveService(path);
@@ -85,7 +96,6 @@ public static class LocalizationDiscovery
                         {
                             cancel.ThrowIfCancellationRequested();
                             if (item.Name.EndsWith('/') || item.Size <= 0) continue;
-                            string memberExt = Path.GetExtension(item.Name);
                             // Check all small entries because some localization formats
                             // are binary and have no recognized extension.
                             if (item.Size > MaxEntry) { skipped++; continue; }
@@ -95,10 +105,9 @@ public static class LocalizationDiscovery
                             { Warn(path + " :: " + item.Name + ": " + ex.Message); }
                         }
                     }
-                    else if (CandidateExtensions.Contains(ext, StringComparer.OrdinalIgnoreCase)
-                             && size > 0 && size <= MaxLooseFile)
+                    else if (looseCandidate && size > 0 && size <= MaxLooseFile)
                     {
-                        if (files % 100 == 0) progress?.Report($"Scanned {files:N0} files...");
+                        if (files % 100 == 0) progress?.Report($"Scanned {files:N0} candidates from {visited:N0} paths...");
                         SearchBytes(File.ReadAllBytes(path), path, null, needles, matches);
                     }
                 }

@@ -2,6 +2,31 @@
 
 The **Gateway Editor** button in DIPlaybox opens a non-destructive Windows Forms research workbench. This is a first-stage implementation, **not** a confirmed Disney Infinity 2.0 or 3.0 Gateway round-trip editor.
 
+## Localization Browser — read-only first stage
+
+The Gateway character browser now has a **Find localization key** button.
+Select a character such as Captain America (`IGP_CaptainAmerica`), click
+**Find localization key**, choose the installed Disney Infinity 2.0 game
+directory or its `assets` folder, and click **Search**.
+
+This scans both loose candidate resource files and entries inside normal
+ZIP / supported DI archives, looking for the exact key as UTF-8/ASCII,
+UTF-16LE and UTF-16BE. Each hit includes its source path, ZIP member,
+encoding, byte offset, and a small preview. Results can be exported as
+CSV for audit. The scan is **read-only**, cancellable and bounded (small
+files only, 12,000 loose-file paths, 3,000 matches).
+
+**Important:** A string hit is not necessarily the localization *definition*:
+it may be a script reference. The scanner does not yet interpret or write
+Disney Infinity 2.0's locale file format. Do not edit or replace resources
+until we verify which file contains the actual translated text and how it is
+encoded/loaded. This stage is intentionally discovery, not an unsupported
+localization file writer.
+
+Smoke tests are included in `Tests/GatewayNative` for loose text files
+and ZIP member searching. Windows builds and real-game searches have not
+yet been run here.
+
 ## DI2 Gateway decoder and character browser (new)
 
 The provided DI2 `gateway.lua` was analyzed against the provided decompiled

@@ -34,14 +34,16 @@ public sealed class GatewayDi2BrowserForm : Form
         characters.CheckedChanged += (_, _) => RefreshRows();
         list.Columns.Add("Group", "Lua PC");
         list.Columns.Add("Iv", "Record IV");
-        list.Columns.Add("Id", "ID / SKU ID");
+        list.Columns.Add("Id", "Figure ID");
+        list.Columns.Add("Sku", "SKU");
         list.Columns.Add("Name", "Internal name");
         list.Columns.Add("Display", "displayName / localization key");
         list.Columns.Add("Type", "Type");
         list.Columns[0].Width = 65; list.Columns[1].Width = 85;
-        list.Columns[2].Width = 120; list.Columns[3].Width = 225;
-        list.Columns[4].AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill;
-        list.Columns[5].Width = 105;
+        list.Columns[2].Width = 110; list.Columns[3].Width = 70;
+        list.Columns[4].Width = 220;
+        list.Columns[5].AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill;
+        list.Columns[6].Width = 105;
         list.DoubleClick += (_, _) => Choose();
         Controls.Add(list); Controls.Add(status); Controls.Add(bar);
         RefreshRows();
@@ -54,10 +56,10 @@ public sealed class GatewayDi2BrowserForm : Form
         {
             if (characters.Checked && string.IsNullOrEmpty(entry.InternalName)) continue;
             string searchText = string.Join(" ", entry.Id, entry.InternalName, entry.DisplayName,
-                entry.Type, entry.RecordIv);
+                entry.Type, entry.RecordIv, entry.Properties.GetValueOrDefault("sku"));
             if (!searchText.Contains(search.Text, StringComparison.OrdinalIgnoreCase)) continue;
             int i = list.Rows.Add(entry.Group, entry.RecordIv, entry.Id,
-                entry.InternalName, entry.DisplayName, entry.Type);
+                entry.Properties.GetValueOrDefault("sku"), entry.InternalName, entry.DisplayName, entry.Type);
             list.Rows[i].Tag = entry;
         }
         status.Text = $"Showing {list.Rows.Count:N0} of {entries.Count:N0} opcode-reconstructed characters. "

@@ -13,4 +13,8 @@
     <None Remove="Preview/**/*" />
     <ProjectReference Include="Preview/DIPlaybox.Preview.csproj" />
   </ItemGroup>
+  <!-- Optional locally-built Lua toolchain; copyright notices included with outputs. -->
+  <ItemGroup>
+    <None Include="Tools/**/*" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+  </ItemGroup>
 </Project>

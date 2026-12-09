@@ -1,90 +1,67 @@
-# DIPlaybox
+# DI Playbox
 
-A Windows desktop archive browser for Disney Infinity modding and asset research.
-
-DIPlaybox provides a simple interface for browsing and extracting ordinary ZIP files and supported Disney Infinity encrypted `PK-FFFF` archives. It is a standalone C# application built with Windows Forms and .NET 8; Unity and QuickBMS are not required.
-
-**Status: early prototype.** Archive support is limited, and compatibility with every game version or platform has not been established. This source package has not been independently build- or gameplay-tested as part of its GitHub preparation.
-
-## Features
-
-- Browse archive filenames, original sizes, packed sizes, and compression methods.
-- Filter entries by filename.
-- Extract selected entries or an entire archive.
-- Test supported DI entries using decompression, size, and CRC checks.
-- Create ordinary ZIP files and add or delete files in them.
-- Open an archive through the file picker, drag and drop, or a command-line path.
-
-**Disney Infinity archives are read-only.** ZIP creation and editing apply to ordinary ZIP files, not encrypted DI containers. DIPlaybox does not currently repack DI archives or convert models, textures, or animations.
-
-## Requirements
-
-- Windows.
-- [.NET 8 SDK](https://dotnet.microsoft.com/download/dotnet/8.0) to build from source.
-
-No external NuGet packages are declared in the project.
+DI Playbox is a Windows desktop tool for browsing Disney Infinity archives, inspecting game resources, building native PC character mods for CrabeLoader, and researching Gateway data. It uses .NET 8, with a Windows Forms interface and WPF previews. Unity and QuickBMS are optional tools outside this workflow.
 
 ## Build and run
 
-Clone or download the repository, open a terminal in the directory containing `DIPlaybox.csproj`, and run:
+Install the .NET 8 SDK for Windows. From the repository root, run:
 
-```powershell
-dotnet build -c Release
-dotnet run -c Release
-```
+~~~powershell
+dotnet build DIPlaybox/DIPlaybox.csproj -c Release
+dotnet run --project DIPlaybox/DIPlaybox.csproj -c Release
+~~~
 
-To open an archive at startup:
+Pass a file path after `--` to open it at startup. To publish a self-contained Windows x64 build:
 
-```powershell
-dotnet run -c Release -- "C:\path\to\archive.zip"
-```
+~~~powershell
+dotnet publish DIPlaybox/DIPlaybox.csproj -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true -o publish
+~~~
 
-To publish a self-contained 64-bit Windows application:
+Launch `publish\DIPlaybox.exe`. Keep any optional toolchain files included in the publish folder alongside the app.
 
-```powershell
-dotnet publish -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true -o publish
-```
+## Browse and extract archives
 
-The output is `publish\DIPlaybox.exe`. A self-contained build includes the runtime; users do not need the .NET SDK to run that published application.
+1. Click **Open** or drag an archive onto the window. DI Playbox shows filenames, unpacked and packed sizes, and compression methods.
+2. Filter by filename and select entries. Use **Extract Selected** or **Extract All** and choose an output folder.
+3. Use **Test** to check whether entries can be read, including size and CRC checks for supported Disney Infinity entries.
+4. Use **New ZIP**, **Add Files**, or **Delete Selected** to edit an ordinary ZIP.
 
-## Using DIPlaybox
+The archive browser opens standard ZIPs and supported encrypted Disney Infinity `PK-FFFF` archives. Encrypted DI archives are read-only in the browser. The character builder can rewrite supported members in exported archive copies as part of its own workflow.
 
-1. Select **Open** or drag an archive onto the window.
-2. Browse the entries or enter a filename filter.
-3. Select entries and choose **Extract Selected**, or use **Extract All**.
-4. Use **Test** to check extraction of supported entries.
+## Inspect loose files or archive members
 
-For ordinary ZIP editing, use **New ZIP**, **Add Files**, and **Delete Selected**. Work on copies when modifying archives.
+Open a loose resource with the corresponding **Open** button, or double-click a supported entry in an open archive.
 
-## Current limitations
+| Resource | What you can do |
+| --- | --- |
+| Lua, LUAC, DNAX, SX | View highlighted source and inspect supported Lua 5.1 bytecode or literal tables. Optional external decompilation uses unluac and Java. See [Lua viewer](DIPlaybox/LUA_VIEWER.md). |
+| BENT and MTB | Search read-only trees for supported records, sections, materials, and sampler bindings. Inspect offsets and hex. See [BENT and MTB viewers](DIPlaybox/BENT_MTB_VIEWERS.md). |
+| TBODY, TSTREAM, DDS, PNG | Preview supported PC and Wii U texture formats and export a PNG copy. |
+| Model OCT | Orbit and zoom supported PC and Wii U models in bind pose, with available textures and a skeleton overlay. Use **Texture assets folder** to point lookup at a game, assets, or extracted texture folder. See [texture and model previews](DIPlaybox/TEXTURE_MODEL_VIEWERS.md). |
 
-- DI decompression supports methods **0 (stored)** and **8 (deflate)** only.
-- Alternate-key `psx_` archives and special full-payload `.dct` encryption handling are not implemented.
-- Plaintext proprietary DI containers and other platform/archive variants are not guaranteed to work.
-- Password-protected ordinary ZIPs are not supported.
-- Extraction limits are 512 MiB per entry and 4 GiB total.
-- ZIP creation currently adds selected top-level files; recursive folder import is not implemented.
-- The DI reader's encryption/header handling still needs validation across representative archives. A failed read does not necessarily mean the source archive is corrupt.
+## Build a character mod
 
-## Project layout
+1. Open **Character mod builder** and select your installed PC game folder. You can also point it at an extracted assets folder.
+2. Choose the Luigi or Chick Hicks preset, or enter the native actor, DNA, model, and progression references. Review the preload includes and files.
+3. Choose a portrait resource or supply a custom image. Use **Preview portrait** to check it before export. Set the existing audio bank, dialogue ID, and any **Audio dependencies**.
+4. Save and validate the project, then click **Export mod ZIP**.
+5. Close the game and use **Install exported ZIP** with the same installation and mods configuration. This applies startup audio dependencies listed in the installation plan. Restart, enter a Toy Box, and look for the character's entry in CrabeLoader's **F5** menu.
 
-```text
-DIPlaybox.csproj          Project and build settings
-Program.cs               Application entry point
-MainForm.cs              Archive browser and ZIP editing interface
-Core/ArchiveService.cs   Format detection, DI reading, extraction, and CRC checks
-```
+The builder targets existing native PC character assets and supported Lua 5.1 table layouts. The Cars presets use shared McQueen audio as an experimental starting point. Exported archive copies are specific to the source installation. Re-export if the source archives change. To undo an install, use **Restore backup** and select its `installation.json` under the game's `.di-playbox-backups` folder.
 
-The repository contains tool source only. Game archives, extracted assets, IDE caches, and build output are excluded.
+## Work with Gateway and localization
 
-## Reporting issues and contributing
+- **Inspect compiled Gateway data.** Open **Gateway Editor**, load a compiled `gateway.lua`, and choose **Edit compiled constants (native)**. In DI2 mode, use **Browse DI2 characters** to inspect character records and select a display-name constant. Supported edits can be exported to a new bytecode file without external Lua tools.
+- **Work with Lua source.** The Gateway Editor can open and save source, decompile with unluac and Java, and compile with a Lua 5.1 compiler. The DI3 ciphertext tools are experimental. A bytecode header match or encryption round trip does not establish in-game compatibility.
+- **Find localization references.** Open **Localization Browser**, or choose **Find localization key** from a DI2 character record. Select the game or assets folder, enter a key such as `IGP_CaptainAmerica`, and click **Search**. Results from loose files and supported archives can be exported as CSV. A match may be a reference to the key. The browser searches without editing localization files.
 
-Useful contributions include archive-format fixes, additional compression support, extraction validation, and interface improvements.
+See the [Gateway Editor guide](DIPlaybox/GATEWAY_EDITOR.md) for the native editing workflow, external tool setup, and current compatibility limits.
 
-When reporting an issue, include the tool revision, game/platform/version, archive type, operation attempted, and complete error message. Small synthetic reproductions or diagnostic details are preferable to uploading game assets. Do not include account data or private files.
+## Compatibility and issue reports
 
-## Credits and licensing
+- Supported DI entry compression is stored or deflate. Alternate-key `psx_` and special `.dct` variants may fail. Password-protected standard ZIPs are unsupported.
+- Extraction limits are 512 MiB per entry and 4 GiB total. Standard ZIP creation adds individual files.
+- Model previews show static geometry. Animation, cloth, and game shader effects are outside the preview scope.
+- For an issue report, include the tool revision, game version and platform, file type, operation, and complete error message. Share diagnostic details or a synthetic sample where possible.
 
-Disney Infinity and its game assets belong to their respective rights holders. DIPlaybox is an unofficial project and is not affiliated with or endorsed by Disney or Avalanche Software.
-
-The initial DI reader was adapted from `DI3Archives.cs`, as recorded in the original project README. Upstream authorship and licensing should be documented before assigning a repository-wide license. No license grant is implied by this README.
+DI Playbox is an unofficial project. See [LICENSE](LICENSE) for the repository license. Disney Infinity and its assets belong to their respective rights holders.

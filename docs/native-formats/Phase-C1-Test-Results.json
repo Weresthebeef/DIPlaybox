@@ -1,0 +1,1502 @@
+{
+  "schemaVersion": 1,
+  "phase": "C.1",
+  "status": "passed",
+  "build": {
+    "status": "passed",
+    "errors": 0,
+    "warnings": 0,
+    "configuration": "Release"
+  },
+  "suites": [
+    {
+      "name": "ArchiveEditor",
+      "status": "passed",
+      "checks": 147,
+      "results": [
+        {
+          "name": "synthetic-zip central/index/member/MD5 validation",
+          "status": "passed"
+        },
+        {
+          "name": "synthetic-zip tested structural profile writable",
+          "status": "passed"
+        },
+        {
+          "name": "synthetic-zip no-op identical",
+          "status": "passed"
+        },
+        {
+          "name": "synthetic-zip staged replace",
+          "status": "passed"
+        },
+        {
+          "name": "synthetic-zip undo",
+          "status": "passed"
+        },
+        {
+          "name": "synthetic-zip redo",
+          "status": "passed"
+        },
+        {
+          "name": "synthetic-zip single replacement readback",
+          "status": "passed"
+        },
+        {
+          "name": "synthetic-zip atomic replacement backup recovery",
+          "status": "passed"
+        },
+        {
+          "name": "synthetic-zip rebuilt index and directory",
+          "status": "passed"
+        },
+        {
+          "name": "synthetic-zip first replacement",
+          "status": "passed"
+        },
+        {
+          "name": "synthetic-zip second replacement",
+          "status": "passed"
+        },
+        {
+          "name": "synthetic-zip renamed content exact",
+          "status": "passed"
+        },
+        {
+          "name": "synthetic-zip rename preserves original compressed stream",
+          "status": "passed"
+        },
+        {
+          "name": "synthetic-zip removed member",
+          "status": "passed"
+        },
+        {
+          "name": "synthetic-zip added member",
+          "status": "passed"
+        },
+        {
+          "name": "synthetic-zip unchanged local record byte exact",
+          "status": "passed"
+        },
+        {
+          "name": "synthetic-zip untouched central metadata exact except offset",
+          "status": "passed"
+        },
+        {
+          "name": "synthetic-zip cancel staged edits",
+          "status": "passed"
+        },
+        {
+          "name": "synthetic-zip source overwrite rejected",
+          "status": "passed"
+        },
+        {
+          "name": "synthetic-zip source SHA256 unchanged",
+          "status": "passed"
+        },
+        {
+          "name": "duplicate names disable writing",
+          "status": "passed"
+        },
+        {
+          "name": "MurmurHash3 independent known vector",
+          "status": "passed"
+        },
+        {
+          "name": "truncated ZIP rejected",
+          "status": "passed"
+        },
+        {
+          "name": "unknown profile rejected",
+          "status": "passed"
+        },
+        {
+          "name": "128 MiB stored archive streamed no-op",
+          "status": "passed"
+        },
+        {
+          "name": "DI1-PC-standard central/index/member/MD5 validation",
+          "status": "passed"
+        },
+        {
+          "name": "DI1-PC-standard tested structural profile writable",
+          "status": "passed"
+        },
+        {
+          "name": "DI1-PC-standard no-op identical",
+          "status": "passed"
+        },
+        {
+          "name": "DI1-PC-standard staged replace",
+          "status": "passed"
+        },
+        {
+          "name": "DI1-PC-standard undo",
+          "status": "passed"
+        },
+        {
+          "name": "DI1-PC-standard redo",
+          "status": "passed"
+        },
+        {
+          "name": "DI1-PC-standard single replacement readback",
+          "status": "passed"
+        },
+        {
+          "name": "DI1-PC-standard atomic replacement backup recovery",
+          "status": "passed"
+        },
+        {
+          "name": "DI1-PC-standard rebuilt index and directory",
+          "status": "passed"
+        },
+        {
+          "name": "DI1-PC-standard first replacement",
+          "status": "passed"
+        },
+        {
+          "name": "DI1-PC-standard second replacement",
+          "status": "passed"
+        },
+        {
+          "name": "DI1-PC-standard renamed content exact",
+          "status": "passed"
+        },
+        {
+          "name": "DI1-PC-standard rename preserves original compressed stream",
+          "status": "passed"
+        },
+        {
+          "name": "DI1-PC-standard removed member",
+          "status": "passed"
+        },
+        {
+          "name": "DI1-PC-standard added member",
+          "status": "passed"
+        },
+        {
+          "name": "DI1-PC-standard unchanged local record byte exact",
+          "status": "passed"
+        },
+        {
+          "name": "DI1-PC-standard untouched central metadata exact except offset",
+          "status": "passed"
+        },
+        {
+          "name": "DI1-PC-standard cancel staged edits",
+          "status": "passed"
+        },
+        {
+          "name": "DI1-PC-standard source overwrite rejected",
+          "status": "passed"
+        },
+        {
+          "name": "DI1-PC-standard source SHA256 unchanged",
+          "status": "passed"
+        },
+        {
+          "name": "DI2-PC-standard central/index/member/MD5 validation",
+          "status": "passed"
+        },
+        {
+          "name": "DI2-PC-standard tested structural profile writable",
+          "status": "passed"
+        },
+        {
+          "name": "DI2-PC-standard no-op identical",
+          "status": "passed"
+        },
+        {
+          "name": "DI2-PC-standard staged replace",
+          "status": "passed"
+        },
+        {
+          "name": "DI2-PC-standard undo",
+          "status": "passed"
+        },
+        {
+          "name": "DI2-PC-standard redo",
+          "status": "passed"
+        },
+        {
+          "name": "DI2-PC-standard single replacement readback",
+          "status": "passed"
+        },
+        {
+          "name": "DI2-PC-standard atomic replacement backup recovery",
+          "status": "passed"
+        },
+        {
+          "name": "DI2-PC-standard rebuilt index and directory",
+          "status": "passed"
+        },
+        {
+          "name": "DI2-PC-standard first replacement",
+          "status": "passed"
+        },
+        {
+          "name": "DI2-PC-standard second replacement",
+          "status": "passed"
+        },
+        {
+          "name": "DI2-PC-standard renamed content exact",
+          "status": "passed"
+        },
+        {
+          "name": "DI2-PC-standard rename preserves original compressed stream",
+          "status": "passed"
+        },
+        {
+          "name": "DI2-PC-standard removed member",
+          "status": "passed"
+        },
+        {
+          "name": "DI2-PC-standard added member",
+          "status": "passed"
+        },
+        {
+          "name": "DI2-PC-standard unchanged local record byte exact",
+          "status": "passed"
+        },
+        {
+          "name": "DI2-PC-standard untouched central metadata exact except offset",
+          "status": "passed"
+        },
+        {
+          "name": "DI2-PC-standard cancel staged edits",
+          "status": "passed"
+        },
+        {
+          "name": "DI2-PC-standard source overwrite rejected",
+          "status": "passed"
+        },
+        {
+          "name": "DI2-PC-standard source SHA256 unchanged",
+          "status": "passed"
+        },
+        {
+          "name": "DI3-PC-DCT central/index/member/MD5 validation",
+          "status": "passed"
+        },
+        {
+          "name": "DI3-PC-DCT tested structural profile writable",
+          "status": "passed"
+        },
+        {
+          "name": "DI3-PC-DCT no-op identical",
+          "status": "passed"
+        },
+        {
+          "name": "DI3-PC-DCT staged replace",
+          "status": "passed"
+        },
+        {
+          "name": "DI3-PC-DCT undo",
+          "status": "passed"
+        },
+        {
+          "name": "DI3-PC-DCT redo",
+          "status": "passed"
+        },
+        {
+          "name": "DI3-PC-DCT single replacement readback",
+          "status": "passed"
+        },
+        {
+          "name": "DI3-PC-DCT atomic replacement backup recovery",
+          "status": "passed"
+        },
+        {
+          "name": "DI3-PC-DCT rebuilt index and directory",
+          "status": "passed"
+        },
+        {
+          "name": "DI3-PC-DCT first replacement",
+          "status": "passed"
+        },
+        {
+          "name": "DI3-PC-DCT second replacement",
+          "status": "passed"
+        },
+        {
+          "name": "DI3-PC-DCT renamed content exact",
+          "status": "passed"
+        },
+        {
+          "name": "DI3-PC-DCT rename preserves original compressed stream",
+          "status": "passed"
+        },
+        {
+          "name": "DI3-PC-DCT removed member",
+          "status": "passed"
+        },
+        {
+          "name": "DI3-PC-DCT added member",
+          "status": "passed"
+        },
+        {
+          "name": "DI3-PC-DCT unchanged local record byte exact",
+          "status": "passed"
+        },
+        {
+          "name": "DI3-PC-DCT untouched central metadata exact except offset",
+          "status": "passed"
+        },
+        {
+          "name": "corrupt central MD5 rejected",
+          "status": "passed"
+        },
+        {
+          "name": "corrupt index name hash disables writing",
+          "status": "passed"
+        },
+        {
+          "name": "DI3-PC-DCT cancel staged edits",
+          "status": "passed"
+        },
+        {
+          "name": "DI3-PC-DCT source overwrite rejected",
+          "status": "passed"
+        },
+        {
+          "name": "DI3-PC-DCT source SHA256 unchanged",
+          "status": "passed"
+        },
+        {
+          "name": "DI3-PC-alternate central/index/member/MD5 validation",
+          "status": "passed"
+        },
+        {
+          "name": "DI3-PC-alternate tested structural profile writable",
+          "status": "passed"
+        },
+        {
+          "name": "DI3-PC-alternate no-op identical",
+          "status": "passed"
+        },
+        {
+          "name": "DI3-PC-alternate staged replace",
+          "status": "passed"
+        },
+        {
+          "name": "DI3-PC-alternate undo",
+          "status": "passed"
+        },
+        {
+          "name": "DI3-PC-alternate redo",
+          "status": "passed"
+        },
+        {
+          "name": "DI3-PC-alternate single replacement readback",
+          "status": "passed"
+        },
+        {
+          "name": "DI3-PC-alternate atomic replacement backup recovery",
+          "status": "passed"
+        },
+        {
+          "name": "DI3-PC-alternate rebuilt index and directory",
+          "status": "passed"
+        },
+        {
+          "name": "DI3-PC-alternate first replacement",
+          "status": "passed"
+        },
+        {
+          "name": "DI3-PC-alternate second replacement",
+          "status": "passed"
+        },
+        {
+          "name": "DI3-PC-alternate renamed content exact",
+          "status": "passed"
+        },
+        {
+          "name": "DI3-PC-alternate rename preserves original compressed stream",
+          "status": "passed"
+        },
+        {
+          "name": "DI3-PC-alternate removed member",
+          "status": "passed"
+        },
+        {
+          "name": "DI3-PC-alternate added member",
+          "status": "passed"
+        },
+        {
+          "name": "DI3-PC-alternate unchanged local record byte exact",
+          "status": "passed"
+        },
+        {
+          "name": "DI3-PC-alternate untouched central metadata exact except offset",
+          "status": "passed"
+        },
+        {
+          "name": "DI3-PC-alternate cancel staged edits",
+          "status": "passed"
+        },
+        {
+          "name": "DI3-PC-alternate source overwrite rejected",
+          "status": "passed"
+        },
+        {
+          "name": "DI3-PC-alternate source SHA256 unchanged",
+          "status": "passed"
+        },
+        {
+          "name": "psx_grimm_pieces central/index/member/MD5 validation",
+          "status": "passed"
+        },
+        {
+          "name": "psx_grimm_pieces tested structural profile writable",
+          "status": "passed"
+        },
+        {
+          "name": "psx_grimm_pieces no-op identical",
+          "status": "passed"
+        },
+        {
+          "name": "psx_grimm_pieces staged replace",
+          "status": "passed"
+        },
+        {
+          "name": "psx_grimm_pieces undo",
+          "status": "passed"
+        },
+        {
+          "name": "psx_grimm_pieces redo",
+          "status": "passed"
+        },
+        {
+          "name": "psx_grimm_pieces single replacement readback",
+          "status": "passed"
+        },
+        {
+          "name": "psx_grimm_pieces atomic replacement backup recovery",
+          "status": "passed"
+        },
+        {
+          "name": "psx_grimm_pieces rebuilt index and directory",
+          "status": "passed"
+        },
+        {
+          "name": "psx_grimm_pieces first replacement",
+          "status": "passed"
+        },
+        {
+          "name": "psx_grimm_pieces second replacement",
+          "status": "passed"
+        },
+        {
+          "name": "psx_grimm_pieces renamed content exact",
+          "status": "passed"
+        },
+        {
+          "name": "psx_grimm_pieces rename preserves original compressed stream",
+          "status": "passed"
+        },
+        {
+          "name": "psx_grimm_pieces removed member",
+          "status": "passed"
+        },
+        {
+          "name": "psx_grimm_pieces added member",
+          "status": "passed"
+        },
+        {
+          "name": "psx_grimm_pieces unchanged local record byte exact",
+          "status": "passed"
+        },
+        {
+          "name": "psx_grimm_pieces untouched central metadata exact except offset",
+          "status": "passed"
+        },
+        {
+          "name": "psx_grimm_pieces cancel staged edits",
+          "status": "passed"
+        },
+        {
+          "name": "psx_grimm_pieces source overwrite rejected",
+          "status": "passed"
+        },
+        {
+          "name": "psx_grimm_pieces source SHA256 unchanged",
+          "status": "passed"
+        },
+        {
+          "name": "psx_loc2_freighterconsole_debris central/index/member/MD5 validation",
+          "status": "passed"
+        },
+        {
+          "name": "psx_loc2_freighterconsole_debris tested structural profile writable",
+          "status": "passed"
+        },
+        {
+          "name": "psx_loc2_freighterconsole_debris no-op identical",
+          "status": "passed"
+        },
+        {
+          "name": "psx_loc2_freighterconsole_debris staged replace",
+          "status": "passed"
+        },
+        {
+          "name": "psx_loc2_freighterconsole_debris undo",
+          "status": "passed"
+        },
+        {
+          "name": "psx_loc2_freighterconsole_debris redo",
+          "status": "passed"
+        },
+        {
+          "name": "psx_loc2_freighterconsole_debris single replacement readback",
+          "status": "passed"
+        },
+        {
+          "name": "psx_loc2_freighterconsole_debris atomic replacement backup recovery",
+          "status": "passed"
+        },
+        {
+          "name": "psx_loc2_freighterconsole_debris rebuilt index and directory",
+          "status": "passed"
+        },
+        {
+          "name": "psx_loc2_freighterconsole_debris first replacement",
+          "status": "passed"
+        },
+        {
+          "name": "psx_loc2_freighterconsole_debris second replacement",
+          "status": "passed"
+        },
+        {
+          "name": "psx_loc2_freighterconsole_debris renamed content exact",
+          "status": "passed"
+        },
+        {
+          "name": "psx_loc2_freighterconsole_debris rename preserves original compressed stream",
+          "status": "passed"
+        },
+        {
+          "name": "psx_loc2_freighterconsole_debris removed member",
+          "status": "passed"
+        },
+        {
+          "name": "psx_loc2_freighterconsole_debris added member",
+          "status": "passed"
+        },
+        {
+          "name": "psx_loc2_freighterconsole_debris unchanged local record byte exact",
+          "status": "passed"
+        },
+        {
+          "name": "psx_loc2_freighterconsole_debris untouched central metadata exact except offset",
+          "status": "passed"
+        },
+        {
+          "name": "psx_loc2_freighterconsole_debris cancel staged edits",
+          "status": "passed"
+        },
+        {
+          "name": "psx_loc2_freighterconsole_debris source overwrite rejected",
+          "status": "passed"
+        },
+        {
+          "name": "psx_loc2_freighterconsole_debris source SHA256 unchanged",
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "name": "ArchiveProfiles (Phase B regression)",
+      "status": "passed",
+      "checks": 205,
+      "results": [
+        {
+          "name": "StandardDi independently verified AES magic",
+          "status": "passed"
+        },
+        {
+          "name": "StandardDi hashed filename signature detection",
+          "status": "passed"
+        },
+        {
+          "name": "StandardDi data.bin CRC/size/readback",
+          "status": "passed"
+        },
+        {
+          "name": "StandardDi compressed.bin CRC/size/readback",
+          "status": "passed"
+        },
+        {
+          "name": "StandardDi lang/strings.DCT CRC/size/readback",
+          "status": "passed"
+        },
+        {
+          "name": "StandardDi lang/packed.dct CRC/size/readback",
+          "status": "passed"
+        },
+        {
+          "name": "StandardDi extracted archive member",
+          "status": "passed"
+        },
+        {
+          "name": "StandardDi truncated member rejected",
+          "status": "passed"
+        },
+        {
+          "name": "StandardDi truncated index rejected",
+          "status": "passed"
+        },
+        {
+          "name": "StandardDi overlapping index rejected",
+          "status": "passed"
+        },
+        {
+          "name": "StandardDi wrong index/member key rejected",
+          "status": "passed"
+        },
+        {
+          "name": "StandardDi corrupted stored payload CRC rejected",
+          "status": "passed"
+        },
+        {
+          "name": "PcAlternate independently verified AES magic",
+          "status": "passed"
+        },
+        {
+          "name": "PcAlternate hashed filename signature detection",
+          "status": "passed"
+        },
+        {
+          "name": "PcAlternate data.bin CRC/size/readback",
+          "status": "passed"
+        },
+        {
+          "name": "PcAlternate compressed.bin CRC/size/readback",
+          "status": "passed"
+        },
+        {
+          "name": "PcAlternate lang/strings.DCT CRC/size/readback",
+          "status": "passed"
+        },
+        {
+          "name": "PcAlternate lang/packed.dct CRC/size/readback",
+          "status": "passed"
+        },
+        {
+          "name": "PcAlternate extracted archive member",
+          "status": "passed"
+        },
+        {
+          "name": "PcAlternate truncated member rejected",
+          "status": "passed"
+        },
+        {
+          "name": "PcAlternate truncated index rejected",
+          "status": "passed"
+        },
+        {
+          "name": "PcAlternate overlapping index rejected",
+          "status": "passed"
+        },
+        {
+          "name": "PcAlternate wrong index/member key rejected",
+          "status": "passed"
+        },
+        {
+          "name": "PcAlternate corrupted stored payload CRC rejected",
+          "status": "passed"
+        },
+        {
+          "name": "ConsoleAlternate independently verified AES magic",
+          "status": "passed"
+        },
+        {
+          "name": "ConsoleAlternate hashed filename signature detection",
+          "status": "passed"
+        },
+        {
+          "name": "ConsoleAlternate data.bin CRC/size/readback",
+          "status": "passed"
+        },
+        {
+          "name": "ConsoleAlternate compressed.bin CRC/size/readback",
+          "status": "passed"
+        },
+        {
+          "name": "ConsoleAlternate lang/strings.DCT CRC/size/readback",
+          "status": "passed"
+        },
+        {
+          "name": "ConsoleAlternate lang/packed.dct CRC/size/readback",
+          "status": "passed"
+        },
+        {
+          "name": "ConsoleAlternate extracted archive member",
+          "status": "passed"
+        },
+        {
+          "name": "ConsoleAlternate truncated member rejected",
+          "status": "passed"
+        },
+        {
+          "name": "ConsoleAlternate truncated index rejected",
+          "status": "passed"
+        },
+        {
+          "name": "ConsoleAlternate overlapping index rejected",
+          "status": "passed"
+        },
+        {
+          "name": "ConsoleAlternate wrong index/member key rejected",
+          "status": "passed"
+        },
+        {
+          "name": "ConsoleAlternate corrupted stored payload CRC rejected",
+          "status": "passed"
+        },
+        {
+          "name": "Standard ZIP signature",
+          "status": "passed"
+        },
+        {
+          "name": "Standard ZIP stored.bin",
+          "status": "passed"
+        },
+        {
+          "name": "Standard ZIP sub/compressed.bin",
+          "status": "passed"
+        },
+        {
+          "name": "Standard ZIP extraction",
+          "status": "passed"
+        },
+        {
+          "name": "Standard ZIP CRC corruption rejected",
+          "status": "passed"
+        },
+        {
+          "name": "DI1-PC-standard detected original profile",
+          "status": "passed"
+        },
+        {
+          "name": "DI1-PC-standard member CRC/size arabic_xbox360.dct",
+          "status": "passed"
+        },
+        {
+          "name": "DI1-PC-standard member CRC/size brazilianportuguese_win32.dct",
+          "status": "passed"
+        },
+        {
+          "name": "DI1-PC-standard member CRC/size brazilianportuguese_xbox360.dct",
+          "status": "passed"
+        },
+        {
+          "name": "DI1-PC-standard member CRC/size castilianspanish_win32.dct",
+          "status": "passed"
+        },
+        {
+          "name": "DI1-PC-standard member CRC/size castilianspanish_xbox360.dct",
+          "status": "passed"
+        },
+        {
+          "name": "DI1-PC-standard member CRC/size danish_xbox360.dct",
+          "status": "passed"
+        },
+        {
+          "name": "DI1-PC-standard member CRC/size dutch_xbox360.dct",
+          "status": "passed"
+        },
+        {
+          "name": "DI1-PC-standard member CRC/size english_ntsc_win32.dct",
+          "status": "passed"
+        },
+        {
+          "name": "DI1-PC-standard member CRC/size english_ntsc_xbox360.dct",
+          "status": "passed"
+        },
+        {
+          "name": "DI1-PC-standard member CRC/size english_pal_win32.dct",
+          "status": "passed"
+        },
+        {
+          "name": "DI1-PC-standard member CRC/size english_pal_xbox360.dct",
+          "status": "passed"
+        },
+        {
+          "name": "DI1-PC-standard member CRC/size finnish_xbox360.dct",
+          "status": "passed"
+        },
+        {
+          "name": "DI1-PC-standard member CRC/size frenchcanada_win32.dct",
+          "status": "passed"
+        },
+        {
+          "name": "DI1-PC-standard member CRC/size frenchcanada_xbox360.dct",
+          "status": "passed"
+        },
+        {
+          "name": "DI1-PC-standard member CRC/size frenchparisian_win32.dct",
+          "status": "passed"
+        },
+        {
+          "name": "DI1-PC-standard member CRC/size frenchparisian_xbox360.dct",
+          "status": "passed"
+        },
+        {
+          "name": "DI1-PC-standard member CRC/size german_win32.dct",
+          "status": "passed"
+        },
+        {
+          "name": "DI1-PC-standard member CRC/size german_xbox360.dct",
+          "status": "passed"
+        },
+        {
+          "name": "DI1-PC-standard member CRC/size italian_xbox360.dct",
+          "status": "passed"
+        },
+        {
+          "name": "DI1-PC-standard member CRC/size norwegian_xbox360.dct",
+          "status": "passed"
+        },
+        {
+          "name": "DI1-PC-standard member CRC/size polish_xbox360.dct",
+          "status": "passed"
+        },
+        {
+          "name": "DI1-PC-standard member CRC/size russian_xbox360.dct",
+          "status": "passed"
+        },
+        {
+          "name": "DI1-PC-standard member CRC/size spanishlatinamerica_win32.dct",
+          "status": "passed"
+        },
+        {
+          "name": "DI1-PC-standard member CRC/size spanishlatinamerica_xbox360.dct",
+          "status": "passed"
+        },
+        {
+          "name": "DI1-PC-standard member CRC/size stringids_win32.dct",
+          "status": "passed"
+        },
+        {
+          "name": "DI1-PC-standard member CRC/size stringids_xbox360.dct",
+          "status": "passed"
+        },
+        {
+          "name": "DI1-PC-standard member CRC/size swedish_xbox360.dct",
+          "status": "passed"
+        },
+        {
+          "name": "DI1-PC-standard original SHA256 unchanged",
+          "status": "passed"
+        },
+        {
+          "name": "DI2-PC-standard detected original profile",
+          "status": "passed"
+        },
+        {
+          "name": "DI2-PC-standard member CRC/size arabic_pc_con.dct",
+          "status": "passed"
+        },
+        {
+          "name": "DI2-PC-standard member CRC/size arabic_win32.dct",
+          "status": "passed"
+        },
+        {
+          "name": "DI2-PC-standard member CRC/size brazilianportuguese_pc_con.dct",
+          "status": "passed"
+        },
+        {
+          "name": "DI2-PC-standard member CRC/size brazilianportuguese_win32.dct",
+          "status": "passed"
+        },
+        {
+          "name": "DI2-PC-standard member CRC/size castilianspanish_pc_con.dct",
+          "status": "passed"
+        },
+        {
+          "name": "DI2-PC-standard member CRC/size castilianspanish_win32.dct",
+          "status": "passed"
+        },
+        {
+          "name": "DI2-PC-standard member CRC/size chinesesimple_pc_con.dct",
+          "status": "passed"
+        },
+        {
+          "name": "DI2-PC-standard member CRC/size chinesesimple_win32.dct",
+          "status": "passed"
+        },
+        {
+          "name": "DI2-PC-standard member CRC/size danish_pc_con.dct",
+          "status": "passed"
+        },
+        {
+          "name": "DI2-PC-standard member CRC/size danish_win32.dct",
+          "status": "passed"
+        },
+        {
+          "name": "DI2-PC-standard member CRC/size dutch_pc_con.dct",
+          "status": "passed"
+        },
+        {
+          "name": "DI2-PC-standard member CRC/size dutch_win32.dct",
+          "status": "passed"
+        },
+        {
+          "name": "DI2-PC-standard member CRC/size english_ntsc_pc_con.dct",
+          "status": "passed"
+        },
+        {
+          "name": "DI2-PC-standard member CRC/size english_ntsc_win32.dct",
+          "status": "passed"
+        },
+        {
+          "name": "DI2-PC-standard member CRC/size english_pal_pc_con.dct",
+          "status": "passed"
+        },
+        {
+          "name": "DI2-PC-standard member CRC/size english_pal_win32.dct",
+          "status": "passed"
+        },
+        {
+          "name": "DI2-PC-standard member CRC/size englishuk_win32.dct",
+          "status": "passed"
+        },
+        {
+          "name": "DI2-PC-standard member CRC/size finnish_pc_con.dct",
+          "status": "passed"
+        },
+        {
+          "name": "DI2-PC-standard member CRC/size finnish_win32.dct",
+          "status": "passed"
+        },
+        {
+          "name": "DI2-PC-standard member CRC/size frenchcanada_pc_con.dct",
+          "status": "passed"
+        },
+        {
+          "name": "DI2-PC-standard member CRC/size frenchcanada_win32.dct",
+          "status": "passed"
+        },
+        {
+          "name": "DI2-PC-standard member CRC/size frenchparisian_pc_con.dct",
+          "status": "passed"
+        },
+        {
+          "name": "DI2-PC-standard member CRC/size frenchparisian_win32.dct",
+          "status": "passed"
+        },
+        {
+          "name": "DI2-PC-standard member CRC/size german_pc_con.dct",
+          "status": "passed"
+        },
+        {
+          "name": "DI2-PC-standard member CRC/size german_win32.dct",
+          "status": "passed"
+        },
+        {
+          "name": "DI2-PC-standard member CRC/size italian_pc_con.dct",
+          "status": "passed"
+        },
+        {
+          "name": "DI2-PC-standard member CRC/size italian_win32.dct",
+          "status": "passed"
+        },
+        {
+          "name": "DI2-PC-standard member CRC/size japanese_pc_con.dct",
+          "status": "passed"
+        },
+        {
+          "name": "DI2-PC-standard member CRC/size japanese_win32.dct",
+          "status": "passed"
+        },
+        {
+          "name": "DI2-PC-standard member CRC/size norwegian_pc_con.dct",
+          "status": "passed"
+        },
+        {
+          "name": "DI2-PC-standard member CRC/size norwegian_win32.dct",
+          "status": "passed"
+        },
+        {
+          "name": "DI2-PC-standard member CRC/size polish_pc_con.dct",
+          "status": "passed"
+        },
+        {
+          "name": "DI2-PC-standard member CRC/size polish_win32.dct",
+          "status": "passed"
+        },
+        {
+          "name": "DI2-PC-standard member CRC/size readonlyrights_pc_con.dct",
+          "status": "passed"
+        },
+        {
+          "name": "DI2-PC-standard member CRC/size readonlyrights_win32.dct",
+          "status": "passed"
+        },
+        {
+          "name": "DI2-PC-standard member CRC/size russian_pc_con.dct",
+          "status": "passed"
+        },
+        {
+          "name": "DI2-PC-standard member CRC/size russian_win32.dct",
+          "status": "passed"
+        },
+        {
+          "name": "DI2-PC-standard member CRC/size spanishlatinamerica_pc_con.dct",
+          "status": "passed"
+        },
+        {
+          "name": "DI2-PC-standard member CRC/size spanishlatinamerica_win32.dct",
+          "status": "passed"
+        },
+        {
+          "name": "DI2-PC-standard member CRC/size stringids_pc_con.dct",
+          "status": "passed"
+        },
+        {
+          "name": "DI2-PC-standard member CRC/size stringids_win32.dct",
+          "status": "passed"
+        },
+        {
+          "name": "DI2-PC-standard member CRC/size swedish_pc_con.dct",
+          "status": "passed"
+        },
+        {
+          "name": "DI2-PC-standard member CRC/size swedish_win32.dct",
+          "status": "passed"
+        },
+        {
+          "name": "DI2-PC-standard original SHA256 unchanged",
+          "status": "passed"
+        },
+        {
+          "name": "DI3-PC-DCT detected original profile",
+          "status": "passed"
+        },
+        {
+          "name": "DI3-PC-DCT member CRC/size polish_win32.dct",
+          "status": "passed"
+        },
+        {
+          "name": "DI3-PC-DCT member CRC/size norwegian_xbox360.dct",
+          "status": "passed"
+        },
+        {
+          "name": "DI3-PC-DCT member CRC/size stringids_plala.dct",
+          "status": "passed"
+        },
+        {
+          "name": "DI3-PC-DCT member CRC/size frenchcanada_win32.dct",
+          "status": "passed"
+        },
+        {
+          "name": "DI3-PC-DCT member CRC/size japanese_win32.dct",
+          "status": "passed"
+        },
+        {
+          "name": "DI3-PC-DCT member CRC/size castilianspanish_win32.dct",
+          "status": "passed"
+        },
+        {
+          "name": "DI3-PC-DCT member CRC/size stringids_xbox360.dct",
+          "status": "passed"
+        },
+        {
+          "name": "DI3-PC-DCT member CRC/size english_ntsc_win32.dct",
+          "status": "passed"
+        },
+        {
+          "name": "DI3-PC-DCT member CRC/size castilianspanish_xbox360.dct",
+          "status": "passed"
+        },
+        {
+          "name": "DI3-PC-DCT member CRC/size japanese_plala.dct",
+          "status": "passed"
+        },
+        {
+          "name": "DI3-PC-DCT member CRC/size frenchparisian_win32.dct",
+          "status": "passed"
+        },
+        {
+          "name": "DI3-PC-DCT member CRC/size italian_pc_con.dct",
+          "status": "passed"
+        },
+        {
+          "name": "DI3-PC-DCT member CRC/size spanishlatinamerica_pc_con.dct",
+          "status": "passed"
+        },
+        {
+          "name": "DI3-PC-DCT member CRC/size swedish_xbox360.dct",
+          "status": "passed"
+        },
+        {
+          "name": "DI3-PC-DCT member CRC/size finnish_win32.dct",
+          "status": "passed"
+        },
+        {
+          "name": "DI3-PC-DCT member CRC/size italian_win32.dct",
+          "status": "passed"
+        },
+        {
+          "name": "DI3-PC-DCT member CRC/size english_pal_xbox360.dct",
+          "status": "passed"
+        },
+        {
+          "name": "DI3-PC-DCT member CRC/size stringids_pc_con.dct",
+          "status": "passed"
+        },
+        {
+          "name": "DI3-PC-DCT member CRC/size spanishlatinamerica_win32.dct",
+          "status": "passed"
+        },
+        {
+          "name": "DI3-PC-DCT member CRC/size french_win32.dct",
+          "status": "passed"
+        },
+        {
+          "name": "DI3-PC-DCT member CRC/size dutch_pc_con.dct",
+          "status": "passed"
+        },
+        {
+          "name": "DI3-PC-DCT member CRC/size japanese_pc_con.dct",
+          "status": "passed"
+        },
+        {
+          "name": "DI3-PC-DCT member CRC/size polish_xbox360.dct",
+          "status": "passed"
+        },
+        {
+          "name": "DI3-PC-DCT member CRC/size stringids_win32.dct",
+          "status": "passed"
+        },
+        {
+          "name": "DI3-PC-DCT member CRC/size english_pc_con.dct",
+          "status": "passed"
+        },
+        {
+          "name": "DI3-PC-DCT member CRC/size english_pal_pc_con.dct",
+          "status": "passed"
+        },
+        {
+          "name": "DI3-PC-DCT member CRC/size dutch_win32.dct",
+          "status": "passed"
+        },
+        {
+          "name": "DI3-PC-DCT member CRC/size english_ntsc_xbox360.dct",
+          "status": "passed"
+        },
+        {
+          "name": "DI3-PC-DCT member CRC/size norwegian_win32.dct",
+          "status": "passed"
+        },
+        {
+          "name": "DI3-PC-DCT member CRC/size english_win32.dct",
+          "status": "passed"
+        },
+        {
+          "name": "DI3-PC-DCT member CRC/size german_xbox360.dct",
+          "status": "passed"
+        },
+        {
+          "name": "DI3-PC-DCT member CRC/size japanese_xbox360.dct",
+          "status": "passed"
+        },
+        {
+          "name": "DI3-PC-DCT member CRC/size dutch_xbox360.dct",
+          "status": "passed"
+        },
+        {
+          "name": "DI3-PC-DCT member CRC/size frenchparisian_xbox360.dct",
+          "status": "passed"
+        },
+        {
+          "name": "DI3-PC-DCT member CRC/size english_pal_win32.dct",
+          "status": "passed"
+        },
+        {
+          "name": "DI3-PC-DCT member CRC/size finnish_xbox360.dct",
+          "status": "passed"
+        },
+        {
+          "name": "DI3-PC-DCT member CRC/size english_ntsc_pc_con.dct",
+          "status": "passed"
+        },
+        {
+          "name": "DI3-PC-DCT member CRC/size polish_pc_con.dct",
+          "status": "passed"
+        },
+        {
+          "name": "DI3-PC-DCT member CRC/size german_win32.dct",
+          "status": "passed"
+        },
+        {
+          "name": "DI3-PC-DCT member CRC/size english_ntsc_plala.dct",
+          "status": "passed"
+        },
+        {
+          "name": "DI3-PC-DCT member CRC/size danish_xbox360.dct",
+          "status": "passed"
+        },
+        {
+          "name": "DI3-PC-DCT member CRC/size castilianspanish_pc_con.dct",
+          "status": "passed"
+        },
+        {
+          "name": "DI3-PC-DCT member CRC/size french_pc_con.dct",
+          "status": "passed"
+        },
+        {
+          "name": "DI3-PC-DCT member CRC/size italian_xbox360.dct",
+          "status": "passed"
+        },
+        {
+          "name": "DI3-PC-DCT member CRC/size german_pc_con.dct",
+          "status": "passed"
+        },
+        {
+          "name": "DI3-PC-DCT member CRC/size frenchparisian_pc_con.dct",
+          "status": "passed"
+        },
+        {
+          "name": "DI3-PC-DCT member CRC/size spanishlatinamerica_xbox360.dct",
+          "status": "passed"
+        },
+        {
+          "name": "DI3-PC-DCT member CRC/size swedish_win32.dct",
+          "status": "passed"
+        },
+        {
+          "name": "DI3-PC-DCT member CRC/size danish_win32.dct",
+          "status": "passed"
+        },
+        {
+          "name": "DI3-PC-DCT member CRC/size frenchcanada_xbox360.dct",
+          "status": "passed"
+        },
+        {
+          "name": "DI3-PC-DCT fully encrypted original DCT >512 bytes",
+          "status": "passed"
+        },
+        {
+          "name": "DI3-PC-DCT unchanged archive byte-exact",
+          "status": "passed"
+        },
+        {
+          "name": "DI3-PC-DCT DCT writer copy readback",
+          "status": "passed"
+        },
+        {
+          "name": "DI3-PC-DCT original SHA256 unchanged",
+          "status": "passed"
+        },
+        {
+          "name": "DI3-PC-alternate detected original profile",
+          "status": "passed"
+        },
+        {
+          "name": "DI3-PC-alternate member CRC/size temp_set.btd",
+          "status": "passed"
+        },
+        {
+          "name": "DI3-PC-alternate member CRC/size temp_set.mtc",
+          "status": "passed"
+        },
+        {
+          "name": "DI3-PC-alternate member CRC/size temp_set_0.vbuf",
+          "status": "passed"
+        },
+        {
+          "name": "DI3-PC-alternate member CRC/size temp_set.ap",
+          "status": "passed"
+        },
+        {
+          "name": "DI3-PC-alternate member CRC/size temp_set.merdebug",
+          "status": "passed"
+        },
+        {
+          "name": "DI3-PC-alternate member CRC/size temp_set.mtb",
+          "status": "passed"
+        },
+        {
+          "name": "DI3-PC-alternate member CRC/size temp_set_0.ibuf",
+          "status": "passed"
+        },
+        {
+          "name": "DI3-PC-alternate member CRC/size temp_set.btm",
+          "status": "passed"
+        },
+        {
+          "name": "DI3-PC-alternate member CRC/size temp_set.mer",
+          "status": "passed"
+        },
+        {
+          "name": "DI3-PC-alternate member CRC/size temp_set.oct",
+          "status": "passed"
+        },
+        {
+          "name": "DI3-PC-alternate original SHA256 unchanged",
+          "status": "passed"
+        },
+        {
+          "name": "psx_grimm_pieces detected original profile",
+          "status": "passed"
+        },
+        {
+          "name": "psx_grimm_pieces recorded member SHA256 psx_grimm_pieces.oct",
+          "status": "passed"
+        },
+        {
+          "name": "psx_grimm_pieces recorded member SHA256 psx_grimm_pieces_0.ibuf",
+          "status": "passed"
+        },
+        {
+          "name": "psx_grimm_pieces recorded member SHA256 textures/e25c3ee8978037a4.tbody",
+          "status": "passed"
+        },
+        {
+          "name": "psx_grimm_pieces recorded member SHA256 textures/80771b2707f62cb7.tbody",
+          "status": "passed"
+        },
+        {
+          "name": "psx_grimm_pieces recorded member SHA256 textures/0eae02eb23a0a529.tbody",
+          "status": "passed"
+        },
+        {
+          "name": "psx_grimm_pieces recorded member SHA256 psx_grimm_pieces.mtb",
+          "status": "passed"
+        },
+        {
+          "name": "psx_grimm_pieces recorded member SHA256 textures/4c4b92eb09eb01b4.tbody",
+          "status": "passed"
+        },
+        {
+          "name": "psx_grimm_pieces recorded member SHA256 psx_grimm_pieces_0.vbuf",
+          "status": "passed"
+        },
+        {
+          "name": "psx_grimm_pieces original specimen copied to extensionless hashed filename",
+          "status": "passed"
+        },
+        {
+          "name": "psx_grimm_pieces original SHA256 unchanged",
+          "status": "passed"
+        },
+        {
+          "name": "psx_loc2_freighterconsole_debris detected original profile",
+          "status": "passed"
+        },
+        {
+          "name": "psx_loc2_freighterconsole_debris recorded member SHA256 textures/61bc9303694cb391.tbody",
+          "status": "passed"
+        },
+        {
+          "name": "psx_loc2_freighterconsole_debris recorded member SHA256 psx_loc2_freighterconsole_debris.mtb",
+          "status": "passed"
+        },
+        {
+          "name": "psx_loc2_freighterconsole_debris recorded member SHA256 textures/8598078e4e280c1b.tbody",
+          "status": "passed"
+        },
+        {
+          "name": "psx_loc2_freighterconsole_debris recorded member SHA256 psx_loc2_freighterconsole_debris_0.vbuf",
+          "status": "passed"
+        },
+        {
+          "name": "psx_loc2_freighterconsole_debris recorded member SHA256 textures/b7b15bb73b680d71.tbody",
+          "status": "passed"
+        },
+        {
+          "name": "psx_loc2_freighterconsole_debris recorded member SHA256 textures/e4d56301f288d0b8.tbody",
+          "status": "passed"
+        },
+        {
+          "name": "psx_loc2_freighterconsole_debris recorded member SHA256 psx_loc2_freighterconsole_debris_0.ibuf",
+          "status": "passed"
+        },
+        {
+          "name": "psx_loc2_freighterconsole_debris recorded member SHA256 psx_loc2_freighterconsole_debris.oct",
+          "status": "passed"
+        },
+        {
+          "name": "psx_loc2_freighterconsole_debris recorded member SHA256 textures/af96d3025ef30011.tbody",
+          "status": "passed"
+        },
+        {
+          "name": "psx_loc2_freighterconsole_debris original specimen copied to extensionless hashed filename",
+          "status": "passed"
+        },
+        {
+          "name": "psx_loc2_freighterconsole_debris original SHA256 unchanged",
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "name": "NativeFormats",
+      "status": "passed",
+      "checks": 401,
+      "formats": 24,
+      "archiveProfiles": 5
+    },
+    {
+      "name": "ArchiveEditorUiSmoke",
+      "status": "passed",
+      "checks": 1,
+      "editors": [
+        "OCT",
+        "MER",
+        "FSB5"
+      ],
+      "stagedSaveReadback": true
+    },
+    {
+      "name": "NativeFormatUiSmoke",
+      "status": "passed",
+      "checks": 1
+    },
+    {
+      "name": "GatewayNative",
+      "status": "passed",
+      "checks": 15
+    },
+    {
+      "name": "CommaBeef",
+      "status": "passed",
+      "summaryChecks": 2
+    },
+    {
+      "name": "CharacterBuilder",
+      "status": "passed",
+      "checks": 26
+    }
+  ],
+  "originalAssets": {
+    "archives": 6,
+    "profiles": [
+      "StandardZip",
+      "StandardDi",
+      "PcAlternate",
+      "ConsoleAlternate"
+    ],
+    "consoleOriginalHashesPreserved": true,
+    "unchangedOriginalSha256": 6,
+    "editedCopyValidated": 6,
+    "consoleSpecimens": 2,
+    "unchangedCopyByteExact": 6,
+    "syntheticLargeArchiveMiB": 128
+  },
+  "wiki": {
+    "status": "passed",
+    "internalLinks": 74,
+    "contentPages": 22,
+    "published": false
+  },
+  "limitations": [
+    "ZIP32 only",
+    "Plain indexed unsupported",
+    "Modified Deflate streams not exact zlib memLevel reconstructions",
+    "Unknown extra field semantics unresolved",
+    "Broader console coverage unverified",
+    "C.2+ native structured editors pending"
+  ]
+}

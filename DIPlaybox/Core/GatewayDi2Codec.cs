@@ -37,7 +37,8 @@ public static class GatewayDi2Codec
 
     private static bool ValidTagged(byte[] bytes)
     {
-        if (bytes.Length == 0) return false;
+        if (bytes.Length == 0)
+            return false;
         return bytes[0] switch
         {
             2 => bytes.Length >= 2 && bytes.AsSpan(1).IndexOf((byte)0) < 0 &&
@@ -59,9 +60,11 @@ public static class GatewayDi2Codec
     private static byte[]? RemovePadding(byte[] data)
     {
         byte pad = data[^1];
-        if (pad < 1 || pad > 16) return null;
+        if (pad < 1 || pad > 16)
+            return null;
         for (int i = data.Length - pad; i < data.Length; i++)
-            if (data[i] != pad) return null;
+            if (data[i] != pad)
+                return null;
         return data[..^pad];
     }
 
@@ -76,7 +79,9 @@ public static class GatewayDi2Codec
             return false;
 
         using var aes = Aes.Create();
-        aes.Key = Key; aes.IV = BaseIv; aes.Mode = CipherMode.CBC;
+        aes.Key = Key;
+        aes.IV = BaseIv;
+        aes.Mode = CipherMode.CBC;
         aes.Padding = PaddingMode.None;
         byte[] basePlain;
         using (var dec = aes.CreateDecryptor())
@@ -89,10 +94,16 @@ public static class GatewayDi2Codec
         {
             byte[] trial = basePlain.ToArray();
             byte[] mask = IvFor(record);
-            for (int i = 0; i < 16; i++) trial[i] ^= (byte)(mask[i] ^ BaseIv[i]);
+            for (int i = 0; i < 16; i++)
+                trial[i] ^= (byte)(mask[i] ^ BaseIv[i]);
             byte[]? plain = RemovePadding(trial);
-            if (plain == null || !ValidTagged(plain)) continue;
-            if (value != null) { value = null; return false; }
+            if (plain == null || !ValidTagged(plain))
+                continue;
+            if (value != null)
+            {
+                value = null;
+                return false;
+            }
             value = new Value(record, plain[0], plain);
         }
         return value != null;
@@ -113,7 +124,9 @@ public static class GatewayDi2Codec
         if (counter is < 0 or > 255 || !ValidTagged(taggedPlain))
             throw new InvalidDataException("Invalid Gateway counter or typed payload.");
         using var aes = Aes.Create();
-        aes.Key = Key; aes.IV = IvFor(counter); aes.Mode = CipherMode.CBC;
+        aes.Key = Key;
+        aes.IV = IvFor(counter);
+        aes.Mode = CipherMode.CBC;
         aes.Padding = PaddingMode.PKCS7;
         using var enc = aes.CreateEncryptor();
         return enc.TransformFinalBlock(taggedPlain, 0, taggedPlain.Length);

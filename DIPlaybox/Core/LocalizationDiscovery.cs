@@ -38,36 +38,55 @@ public static class LocalizationDiscovery
         IProgress<string>? progress = null, CancellationToken cancel = default)
     {
         string full = Path.GetFullPath(root);
-        if (!Directory.Exists(full)) throw new DirectoryNotFoundException(full);
+        if (!Directory.Exists(full))
+            throw new DirectoryNotFoundException(full);
         string[] needles = keys.Select(x => x.Trim()).Where(x => x.Length is >= 3 and <= 200)
             .Distinct(StringComparer.Ordinal).ToArray();
-        if (needles.Length == 0) throw new ArgumentException("Provide at least one localization key of 3+ characters.");
-        if (needles.Length > 250) throw new ArgumentException("Search supports at most 250 keys per scan.");
+        if (needles.Length == 0)
+            throw new ArgumentException("Provide at least one localization key of 3+ characters.");
+        if (needles.Length > 250)
+            throw new ArgumentException("Search supports at most 250 keys per scan.");
 
         var matches = new List<Match>();
         var warnings = new List<string>();
         int files = 0, archives = 0, skipped = 0;
         int visited = 0;
-        void Warn(string message) { skipped++; if (warnings.Count < MaxWarnings) warnings.Add(message); }
+        void Warn(string message)
+        {
+            skipped++;
+            if (warnings.Count < MaxWarnings)
+                warnings.Add(message);
+        }
 
         // Keep filename discovery safe when a tree contains inaccessible directories.
-        var queue = new Queue<string>(); queue.Enqueue(full);
+        var queue = new Queue<string>();
+        queue.Enqueue(full);
         while (queue.Count > 0)
         {
             cancel.ThrowIfCancellationRequested();
             string dir = queue.Dequeue();
             string[] subdirs, paths;
-            try { subdirs = Directory.GetDirectories(dir); paths = Directory.GetFiles(dir); }
+            try
+            {
+                subdirs = Directory.GetDirectories(dir);
+                paths = Directory.GetFiles(dir);
+            }
             catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
-            { Warn(dir + ": " + ex.Message); continue; }
+            {
+                Warn(dir + ": " + ex.Message);
+                continue;
+            }
             foreach (string sub in subdirs)
             {
                 try
                 {
-                    if ((File.GetAttributes(sub) & FileAttributes.ReparsePoint) == 0) queue.Enqueue(sub);
+                    if ((File.GetAttributes(sub) & FileAttributes.ReparsePoint) == 0)
+                        queue.Enqueue(sub);
                 }
                 catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
-                { Warn(sub + ": " + ex.Message); }
+                {
+                    Warn(sub + ": " + ex.Message);
+                }
             }
             foreach (string path in paths)
             {
@@ -77,7 +96,8 @@ public static class LocalizationDiscovery
                 bool archiveCandidate = ext.Equals(".zip", StringComparison.OrdinalIgnoreCase);
                 bool looseCandidate = CandidateExtensions.Contains(ext, StringComparer.OrdinalIgnoreCase);
                 // Skipping irrelevant files must not count toward the scan cap.
-                if (!archiveCandidate && !looseCandidate) continue;
+                if (!archiveCandidate && !looseCandidate)
+                    continue;
                 if (files >= MaxCandidateFiles)
                 {
                     warnings.Add($"Stopped at the {MaxCandidateFiles:N0} candidate-file limit " +
@@ -90,30 +110,45 @@ public static class LocalizationDiscovery
                     long size = new FileInfo(path).Length;
                     if (archiveCandidate)
                     {
-                        if (++archives % 25 == 1) progress?.Report($"Scanning archive {archives}: {Path.GetFileName(path)}");
+                        if (++archives % 25 == 1)
+                            progress?.Report($"Scanning archive {archives}: {Path.GetFileName(path)}");
                         using var archive = new ArchiveService(path);
                         foreach (ArchiveItem item in archive.Items)
                         {
                             cancel.ThrowIfCancellationRequested();
-                            if (item.Name.EndsWith('/') || item.Size <= 0) continue;
+                            if (item.Name.EndsWith('/') || item.Size <= 0)
+                                continue;
                             // Check all small entries because some localization formats
                             // are binary and have no recognized extension.
-                            if (item.Size > MaxEntry) { skipped++; continue; }
-                            if (matches.Count >= MaxMatches) break;
-                            try { SearchBytes(archive.Read(item), path, item.Name, needles, matches); }
+                            if (item.Size > MaxEntry)
+                            {
+                                skipped++;
+                                continue;
+                            }
+                            if (matches.Count >= MaxMatches)
+                                break;
+                            try
+                            {
+                                SearchBytes(archive.Read(item), path, item.Name, needles, matches);
+                            }
                             catch (Exception ex) when (ex is IOException or InvalidDataException or NotSupportedException)
-                            { Warn(path + " :: " + item.Name + ": " + ex.Message); }
+                            {
+                                Warn(path + " :: " + item.Name + ": " + ex.Message);
+                            }
                         }
                     }
                     else if (looseCandidate && size > 0 && size <= MaxLooseFile)
                     {
-                        if (files % 100 == 0) progress?.Report($"Scanned {files:N0} candidates from {visited:N0} paths...");
+                        if (files % 100 == 0)
+                            progress?.Report($"Scanned {files:N0} candidates from {visited:N0} paths...");
                         SearchBytes(File.ReadAllBytes(path), path, null, needles, matches);
                     }
                 }
                 catch (Exception ex) when (ex is IOException or InvalidDataException or
                     UnauthorizedAccessException or NotSupportedException)
-                { Warn(path + ": " + ex.Message); }
+                {
+                    Warn(path + ": " + ex.Message);
+                }
                 if (matches.Count >= MaxMatches)
                 {
                     warnings.Add("Stopped at the 3,000-match safety limit.");
@@ -141,7 +176,8 @@ public static class LocalizationDiscovery
                 while (at <= bytes.Length - variant.Data.Length)
                 {
                     int found = bytes.AsSpan(at).IndexOf(variant.Data);
-                    if (found < 0) break;
+                    if (found < 0)
+                        break;
                     found += at;
                     int contextStart = Math.Max(0, found - 48 * variant.Step);
                     int contextEnd = Math.Min(bytes.Length, found + variant.Data.Length + 80 * variant.Step);
@@ -157,7 +193,8 @@ public static class LocalizationDiscovery
                     catch { context = "(binary data)"; }
                     result.Add(new Match(file, member, key, variant.Name, found,
                         context.Length > 210 ? context[..210] : context));
-                    if (result.Count >= MaxMatches) return;
+                    if (result.Count >= MaxMatches)
+                        return;
                     at = found + Math.Max(1, variant.Data.Length);
                 }
             }

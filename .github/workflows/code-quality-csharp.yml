@@ -1,0 +1,23 @@
+name: Code quality
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  quality:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: |
+            8.0.x
+            10.0.x
+      - run: dotnet restore "DIPlaybox/DIPlaybox.slnx"
+      - run: dotnet format whitespace "DIPlaybox/DIPlaybox.slnx" --verify-no-changes --no-restore
+      - run: dotnet build "DIPlaybox/DIPlaybox.slnx" --no-restore
+      - run: dotnet test "DIPlaybox/DIPlaybox.slnx" --no-build
+      - name: Run native format regressions
+        run: |
+          dotnet run --project Tests/NativeTuples/NativeTuples.csproj -c Release
+          dotnet run --project Tests/NativeDictionaries/NativeDictionaries.csproj -c Release
+          dotnet run --project Tests/NativeFormats/NativeFormats.csproj -c Release

@@ -26,7 +26,10 @@ public static class GatewayStringCodec
     public static byte[] Encrypt(byte[] taggedPlaintext)
     {
         using var aes = Aes.Create();
-        aes.Key = Key; aes.IV = Iv; aes.Mode = CipherMode.CBC; aes.Padding = PaddingMode.PKCS7;
+        aes.Key = Key;
+        aes.IV = Iv;
+        aes.Mode = CipherMode.CBC;
+        aes.Padding = PaddingMode.PKCS7;
         using var transform = aes.CreateEncryptor();
         return transform.TransformFinalBlock(taggedPlaintext, 0, taggedPlaintext.Length);
     }
@@ -36,7 +39,9 @@ public static class GatewayStringCodec
         if (ciphertext.Length == 0 || ciphertext.Length % 16 != 0)
             throw new InvalidDataException("Encrypted Gateway value must be a multiple of 16 bytes.");
         using var aes = Aes.Create();
-        aes.Key = Key; aes.IV = Iv; aes.Mode = CipherMode.CBC;
+        aes.Key = Key;
+        aes.IV = Iv;
+        aes.Mode = CipherMode.CBC;
         // The research Python codec accepts incorrect padding. We deliberately
         // reject it so that wrong profiles cannot silently return garbage.
         aes.Padding = PaddingMode.PKCS7;
@@ -46,7 +51,8 @@ public static class GatewayStringCodec
 
     public static string Describe(byte[] taggedPlaintext)
     {
-        if (taggedPlaintext.Length == 0) throw new InvalidDataException("Empty Gateway plaintext.");
+        if (taggedPlaintext.Length == 0)
+            throw new InvalidDataException("Empty Gateway plaintext.");
         return taggedPlaintext[0] switch
         {
             2 => Encoding.Latin1.GetString(taggedPlaintext, 1, taggedPlaintext.Length - 1),
@@ -63,10 +69,14 @@ public static class GatewayStringCodec
         var sb = new StringBuilder("\"");
         foreach (byte value in bytes)
         {
-            if (value == (byte)'"') sb.Append("\\\"");
-            else if (value == (byte)'\\') sb.Append("\\\\");
-            else if (value >= 32 && value <= 126) sb.Append((char)value);
-            else sb.Append('\\').Append(value.ToString("D3", CultureInfo.InvariantCulture));
+            if (value == (byte)'"')
+                sb.Append("\\\"");
+            else if (value == (byte)'\\')
+                sb.Append("\\\\");
+            else if (value >= 32 && value <= 126)
+                sb.Append((char)value);
+            else
+                sb.Append('\\').Append(value.ToString("D3", CultureInfo.InvariantCulture));
         }
         return sb.Append('"').ToString();
     }
@@ -90,24 +100,39 @@ public static class GatewayStringCodec
             char c = input[i];
             if (c != '\\')
             {
-                if (c > 255) throw new FormatException("Non-Latin-1 byte in Lua literal.");
-                output.Add((byte)c); continue;
+                if (c > 255)
+                    throw new FormatException("Non-Latin-1 byte in Lua literal.");
+                output.Add((byte)c);
+                continue;
             }
-            if (++i == input.Length) throw new FormatException("Incomplete Lua escape.");
+            if (++i == input.Length)
+                throw new FormatException("Incomplete Lua escape.");
             c = input[i];
             if (c >= '0' && c <= '9')
             {
                 int n = c - '0', count = 1;
                 while (count < 3 && i + 1 < input.Length && input[i + 1] >= '0' && input[i + 1] <= '9')
-                { n = n * 10 + (input[++i] - '0'); count++; }
-                if (n > 255) throw new FormatException("Lua decimal escape above 255.");
-                output.Add((byte)n); continue;
+                {
+                    n = n * 10 + (input[++i] - '0');
+                    count++;
+                }
+                if (n > 255)
+                    throw new FormatException("Lua decimal escape above 255.");
+                output.Add((byte)n);
+                continue;
             }
             output.Add(c switch
             {
-                'a' => (byte)7, 'b' => (byte)8, 'f' => (byte)12,
-                'n' => (byte)10, 'r' => (byte)13, 't' => (byte)9,
-                'v' => (byte)11, '\\' => (byte)92, '"' => (byte)34, '\'' => (byte)39,
+                'a' => (byte)7,
+                'b' => (byte)8,
+                'f' => (byte)12,
+                'n' => (byte)10,
+                'r' => (byte)13,
+                't' => (byte)9,
+                'v' => (byte)11,
+                '\\' => (byte)92,
+                '"' => (byte)34,
+                '\'' => (byte)39,
                 _ => throw new FormatException("Unsupported Lua escape: \\" + c)
             });
         }

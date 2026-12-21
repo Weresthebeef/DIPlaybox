@@ -1,6 +1,6 @@
 # Lua decoder and viewer
 
-Use Open Lua for a loose Lua/configuration file, View Lua for one selected archive member, or double-click
+Use **Files Toolbox → Lua Viewer (Open Lua)** for a loose Lua/configuration file, **View Selected Archive Entry** for a selected archive member, or double-click
 a .lua, .luac, .dnax or .sx member. Other archive entries retain the existing double-click extraction behavior.
 Lua files also open via drag/drop and the command-line file argument. Archive members are read directly
 without temporary extraction or modification of the game/archive.

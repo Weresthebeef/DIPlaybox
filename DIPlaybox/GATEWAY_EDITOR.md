@@ -1,6 +1,6 @@
 # Gateway Editor (experimental)
 
-The **Gateway Editor** button in DIPlaybox opens a non-destructive Windows Forms research workbench. This is a first-stage implementation, **not** a confirmed Disney Infinity 2.0 or 3.0 Gateway round-trip editor.
+The **Gateway Editor** button in **Files Toolbox** opens a non-destructive Windows Forms research workbench. This is a first-stage implementation, **not** a confirmed Disney Infinity 2.0 or 3.0 Gateway round-trip editor.
 
 ## Localization Browser — read-only first stage
 
@@ -103,7 +103,7 @@ To reproduce from source, run `tools/Build-GatewayToolchain.ps1` with `-UnluacZi
 
 From your lua-5.1.5_Win32_bin.zip archive, extract **the whole package** to a local folder. It contains luac5.1.exe and Lua/Visual C++ runtime support files. Do not separate the EXE from required DLLs.
 
-1. Launch DIPlaybox, then click **Gateway Editor**.
+1. Launch DIPlaybox, then choose **Files Toolbox → Gateway Editor**.
 2. Click **Select luac**, select the extracted luac5.1.exe, then **Check compiler**. It must report Lua 5.1.
 3. Click **Open Lua**, choose the original compiled gateway.lua.
 4. Click **Decompile (unluac)** and choose an unluac.jar, if you have one.

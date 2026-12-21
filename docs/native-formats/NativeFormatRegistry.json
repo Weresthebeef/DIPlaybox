@@ -1,0 +1,974 @@
+{
+  "schemaVersion": 1,
+  "scope": "Disney Infinity native format identification and existing DIPlaybox capabilities",
+  "formats": [
+    {
+      "id": "zip",
+      "name": "Standard ZIP",
+      "extensions": [
+        ".zip"
+      ],
+      "viewer": "None",
+      "reader": "ArchiveService",
+      "writer": "ZIP32 staged save copies and existing ZIP editing",
+      "validation": "CRC/size and central/local integrity",
+      "editor": "Native Archive Editor / Archive Manager",
+      "companions": [],
+      "compatibility": "DI1/DI2 PC observed; standard ZIP is not game-specific",
+      "reference": "https://github.com/Kokonotcu/DisneyInfinityTools/blob/772fc9f5380596bd32820fd613c54bc310b2c1ab/FORMATS.md#2-archives-zip",
+      "gameCandidates": [],
+      "platformCandidates": [],
+      "editorKind": "Archive",
+      "writeCapability": "LimitedEdit",
+      "signatures": "PK 03 04 / PK 05 06 / PK 07 08",
+      "family": "Archive",
+      "byteOrders": [
+        "LittleEndian"
+      ],
+      "validationStatus": "LocalArchiveRegression",
+      "contributors": [
+        "DIPlaybox project contributors",
+        "Kokonotcu / R\u00FCzgar Koray Gen\u00E7"
+      ],
+      "knownLimitations": "Capabilities apply to reviewed variants. A header match alone never authorizes writing."
+    },
+    {
+      "id": "di-archive",
+      "name": "Disney Infinity indexed archive",
+      "extensions": [
+        ".zip"
+      ],
+      "viewer": "None",
+      "reader": "ArchiveService (three AES profiles)",
+      "writer": "Native Archive Editor (validated ZIP32 profiles); existing default-key patch writer",
+      "validation": "Index, local/central consistency, name hash, CRC/size, MD5",
+      "editor": "Native Archive Editor",
+      "companions": [],
+      "compatibility": "DI3 PC default and PC alternate observed; console alternate recovered through RPCS3 and previously validated against two Wii U archives; plain index remains unvalidated",
+      "reference": "https://github.com/Kokonotcu/DisneyInfinityTools/blob/772fc9f5380596bd32820fd613c54bc310b2c1ab/FORMATS.md#2-archives-zip",
+      "gameCandidates": [
+        "DI1",
+        "DI2",
+        "DI3"
+      ],
+      "platformCandidates": [
+        "Pc",
+        "WiiU"
+      ],
+      "editorKind": "Archive",
+      "writeCapability": "LimitedEdit",
+      "signatures": "PK FF FF; encrypted PK-FFFF profiles",
+      "family": "Archive",
+      "byteOrders": [
+        "LittleEndian"
+      ],
+      "validationStatus": "LocalArchiveRegression",
+      "contributors": [
+        "DIPlaybox project contributors",
+        "DI3Archives.cs author (unresolved)",
+        "Luigi Auriemma / QuickBMS and DI BMS contributors",
+        "Kokonotcu / R\u00FCzgar Koray Gen\u00E7",
+        "DI-Texture-Works and local RPCS3 key research contributors"
+      ],
+      "knownLimitations": "Reading and staged copy writing support the three original-specimen-validated AES profiles for reviewed ZIP32 structures. Plain indexed archives, unsupported methods, ZIP64 and broader console coverage remain unresolved."
+    },
+    {
+      "id": "tuple",
+      "name": "Native tuple container",
+      "extensions": [],
+      "viewer": "None",
+      "reader": "NativeTupleDocument \u002B existing specialized readers",
+      "writer": "Fixed-width numeric/name-reference edits for validated named subtypes",
+      "validation": "Shared bitfield, bounds, hierarchy, reference and count validation",
+      "editor": "Universal Tuple Editor",
+      "companions": [
+        ".oct",
+        ".mer",
+        ".bent",
+        ".banm",
+        ".bct"
+      ],
+      "compatibility": "DI1/DI2/DI3 PC little-endian specimens and two Wii U big-endian OCT specimens validated",
+      "reference": "https://github.com/Kokonotcu/DisneyInfinityTools/blob/772fc9f5380596bd32820fd613c54bc310b2c1ab/FORMATS.md#3-tuple-files-oct-mer-merdebug-bent-banm-bct",
+      "gameCandidates": [
+        "DI1",
+        "DI2",
+        "DI3"
+      ],
+      "platformCandidates": [
+        "Pc",
+        "WiiU"
+      ],
+      "editorKind": "Tuple",
+      "writeCapability": "LimitedEdit",
+      "signatures": "0x45017629 (LE / BE tuple); subtype uses context",
+      "family": "Tuple",
+      "byteOrders": [
+        "LittleEndian",
+        "BigEndian"
+      ],
+      "validationStatus": "ExistingCodec",
+      "contributors": [
+        "DIPlaybox project contributors",
+        "zzh8829 and JiroTheOne (tuple research)",
+        "Kokonotcu / R\u00FCzgar Koray Gen\u00E7"
+      ],
+      "knownLimitations": "Shared magic cannot conclusively identify the subtype or platform. Validated six named tuple formats allow fixed-width numeric and existing name-reference edits; unknown subtypes, opaque blobs, structural resizing and unvalidated variants remain read-only."
+    },
+    {
+      "id": "oct",
+      "name": "OCT scene / model",
+      "extensions": [
+        ".oct"
+      ],
+      "viewer": "Preview",
+      "reader": "NativeTupleDocument / OctDocument / PreviewApi",
+      "writer": "Fixed-width numeric and existing name references",
+      "validation": "Shared tuple validation / OCT preview",
+      "editor": "Universal Tuple Editor / Experimental OCT Editor",
+      "companions": [
+        ".mtb",
+        ".vbuf",
+        ".ibuf",
+        ".bent",
+        ".mer"
+      ],
+      "compatibility": "DI1/DI2/DI3 PC and two Wii U big-endian model specimens validated; subtype requires interpretation",
+      "reference": "https://github.com/Kokonotcu/DisneyInfinityTools/blob/772fc9f5380596bd32820fd613c54bc310b2c1ab/FORMATS.md#4-worlds-realms-exploders",
+      "gameCandidates": [
+        "DI1",
+        "DI2",
+        "DI3"
+      ],
+      "platformCandidates": [
+        "Pc",
+        "WiiU"
+      ],
+      "editorKind": "Tuple",
+      "writeCapability": "LimitedEdit",
+      "signatures": "0x45017629 (LE / BE tuple); subtype uses context",
+      "family": "Tuple",
+      "byteOrders": [
+        "LittleEndian",
+        "BigEndian"
+      ],
+      "validationStatus": "ExistingCodec",
+      "contributors": [
+        "DIPlaybox project contributors",
+        "zzh8829 and JiroTheOne (tuple research)",
+        "Kokonotcu / R\u00FCzgar Koray Gen\u00E7"
+      ],
+      "knownLimitations": "Shared magic cannot conclusively identify the subtype or platform. Validated six named tuple formats allow fixed-width numeric and existing name-reference edits; unknown subtypes, opaque blobs, structural resizing and unvalidated variants remain read-only."
+    },
+    {
+      "id": "mer",
+      "name": "Meridian graph",
+      "extensions": [
+        ".mer",
+        ".merdebug",
+        ".mtc"
+      ],
+      "viewer": "None",
+      "reader": "NativeTupleDocument / MeridianDocument (.mer)",
+      "writer": "Fixed-width tuple edits; specialized .mer reference edits",
+      "validation": "Shared tuple and specialized readback",
+      "editor": "Universal Tuple Editor / Meridian Editor (.mer)",
+      "companions": [
+        ".mer",
+        ".merdebug",
+        ".mtc",
+        ".ap"
+      ],
+      "compatibility": "Original PC MER/MERDEBUG specimens validated; MTC and other companion subtypes require separate evidence",
+      "reference": "https://github.com/Kokonotcu/DisneyInfinityTools/blob/772fc9f5380596bd32820fd613c54bc310b2c1ab/FORMATS.md#5-meridian-graphs",
+      "gameCandidates": [
+        "DI1",
+        "DI2",
+        "DI3"
+      ],
+      "platformCandidates": [
+        "Pc"
+      ],
+      "editorKind": "Tuple",
+      "writeCapability": "LimitedEdit",
+      "signatures": "0x45017629 (LE / BE tuple); subtype uses context",
+      "family": "Tuple",
+      "byteOrders": [
+        "LittleEndian",
+        "BigEndian"
+      ],
+      "validationStatus": "ExistingCodec",
+      "contributors": [
+        "DIPlaybox project contributors",
+        "zzh8829 and JiroTheOne (tuple research)",
+        "Kokonotcu / R\u00FCzgar Koray Gen\u00E7"
+      ],
+      "knownLimitations": "Shared magic cannot conclusively identify the subtype or platform. Validated six named tuple formats allow fixed-width numeric and existing name-reference edits; unknown subtypes, opaque blobs, structural resizing and unvalidated variants remain read-only."
+    },
+    {
+      "id": "bent",
+      "name": "BENT alias table",
+      "extensions": [
+        ".bent"
+      ],
+      "viewer": "Resource",
+      "reader": "NativeTupleDocument / BentDocument",
+      "writer": "Fixed-width tuple numeric and existing name references",
+      "validation": "Shared tuple validation; existing BENT viewer",
+      "editor": "Universal Tuple Editor / BENT Viewer",
+      "companions": [
+        ".banm",
+        ".bct",
+        ".oct"
+      ],
+      "compatibility": "Original DI3 PC Yoda and Hawkeye BENT specimens validated; other platform layouts require evidence",
+      "reference": "https://github.com/Kokonotcu/DisneyInfinityTools/blob/772fc9f5380596bd32820fd613c54bc310b2c1ab/FORMATS.md#3-tuple-files-oct-mer-merdebug-bent-banm-bct",
+      "gameCandidates": [
+        "DI3"
+      ],
+      "platformCandidates": [
+        "Pc"
+      ],
+      "editorKind": "Tuple",
+      "writeCapability": "LimitedEdit",
+      "signatures": "0x45017629 (LE / BE tuple); subtype uses context",
+      "family": "Tuple",
+      "byteOrders": [
+        "LittleEndian",
+        "BigEndian"
+      ],
+      "validationStatus": "ExistingCodec",
+      "contributors": [
+        "DIPlaybox project contributors",
+        "zzh8829 and JiroTheOne (tuple research)",
+        "Kokonotcu / R\u00FCzgar Koray Gen\u00E7"
+      ],
+      "knownLimitations": "Shared magic cannot conclusively identify the subtype or platform. Validated six named tuple formats allow fixed-width numeric and existing name-reference edits; unknown subtypes, opaque blobs, structural resizing and unvalidated variants remain read-only."
+    },
+    {
+      "id": "animation",
+      "name": "Animation tuple",
+      "extensions": [
+        ".banm",
+        ".bct"
+      ],
+      "viewer": "None",
+      "reader": "NativeTupleDocument",
+      "writer": "Fixed-width tuple numeric and existing name references",
+      "validation": "Shared tuple validation",
+      "editor": "Universal Tuple Editor",
+      "companions": [
+        ".bent",
+        ".oct",
+        ".banm",
+        ".bct"
+      ],
+      "compatibility": "Original DI1/DI2/DI3 PC BCT and DI1 binary BANM specimens validated; text/non-tuple BANM is outside binary writing",
+      "reference": "https://github.com/Kokonotcu/DisneyInfinityTools/blob/772fc9f5380596bd32820fd613c54bc310b2c1ab/FORMATS.md#3-tuple-files-oct-mer-merdebug-bent-banm-bct",
+      "gameCandidates": [
+        "DI1",
+        "DI2",
+        "DI3"
+      ],
+      "platformCandidates": [
+        "Pc"
+      ],
+      "editorKind": "Tuple",
+      "writeCapability": "LimitedEdit",
+      "signatures": "0x45017629 (LE / BE tuple); subtype uses context",
+      "family": "Tuple",
+      "byteOrders": [
+        "LittleEndian",
+        "BigEndian"
+      ],
+      "validationStatus": "ExistingCodec",
+      "contributors": [
+        "DIPlaybox project contributors",
+        "zzh8829 and JiroTheOne (tuple research)",
+        "Kokonotcu / R\u00FCzgar Koray Gen\u00E7"
+      ],
+      "knownLimitations": "Shared magic cannot conclusively identify the subtype or platform. Validated six named tuple formats allow fixed-width numeric and existing name-reference edits; unknown subtypes, opaque blobs, structural resizing and unvalidated variants remain read-only."
+    },
+    {
+      "id": "dct",
+      "name": "Localization dictionary",
+      "extensions": [
+        ".dct"
+      ],
+      "viewer": "None",
+      "reader": "NativeDictionaryDocument / Localization Browser",
+      "writer": "Validated translation-value copy writer",
+      "validation": "Hash probing / UTF-8 pool / exact reconstruction",
+      "editor": "DCT Dictionary Editor / Localization Browser",
+      "companions": [
+        "stringids*.dct"
+      ],
+      "compatibility": "DICT v0x2000 locally validated in DI1/DI2/DI3 PC archives; Xbox 360-labelled dictionaries share layout; legacy DI1 lang.zip variant excluded",
+      "reference": "https://github.com/Kokonotcu/DisneyInfinityTools/blob/772fc9f5380596bd32820fd613c54bc310b2c1ab/FORMATS.md#9-localisation-dct",
+      "gameCandidates": [
+        "DI1",
+        "DI2",
+        "DI3"
+      ],
+      "platformCandidates": [
+        "Pc"
+      ],
+      "editorKind": "Localization",
+      "writeCapability": "LimitedEdit",
+      "signatures": "DICT",
+      "family": "Dictionary",
+      "byteOrders": [
+        "LittleEndian"
+      ],
+      "validationStatus": "ExistingCodec",
+      "contributors": [
+        "DIPlaybox project contributors",
+        "Kokonotcu / R\u00FCzgar Koray Gen\u00E7"
+      ],
+      "knownLimitations": "Canonical DICT v0x2000 only. Translation changes preserve hash slots and rebuild the UTF-8 pool; key addition, reseeding and container variants are unavailable."
+    },
+    {
+      "id": "chd",
+      "name": "Compiled game database",
+      "extensions": [
+        ".chd"
+      ],
+      "viewer": "None",
+      "reader": "Reference only",
+      "writer": "Unavailable",
+      "validation": "Header only",
+      "editor": "Format Inspector",
+      "companions": [
+        ".lua"
+      ],
+      "compatibility": "CHD v0x3000 DI3 PC reference",
+      "reference": "https://github.com/Kokonotcu/DisneyInfinityTools/blob/772fc9f5380596bd32820fd613c54bc310b2c1ab/FORMATS.md#101-chd-compiled-gamedb-tables",
+      "gameCandidates": [
+        "DI3"
+      ],
+      "platformCandidates": [
+        "Pc"
+      ],
+      "editorKind": "Inspector",
+      "writeCapability": "None",
+      "signatures": "0x0123ABCD (LE)",
+      "family": "Database",
+      "byteOrders": [
+        "LittleEndian"
+      ],
+      "validationStatus": "HeaderOnly",
+      "contributors": [
+        "DIPlaybox project contributors",
+        "Kokonotcu / R\u00FCzgar Koray Gen\u00E7"
+      ],
+      "knownLimitations": "Dedicated structured writer is unavailable; profile and semantic validation remain pending."
+    },
+    {
+      "id": "xldb",
+      "name": "XLDB binary database",
+      "extensions": [
+        ".xldb"
+      ],
+      "viewer": "None",
+      "reader": "Reference only",
+      "writer": "Unavailable",
+      "validation": "Signature only",
+      "editor": "Format Inspector",
+      "companions": [],
+      "compatibility": "Reviewed local controls specimens; variant unresolved",
+      "reference": "Local DIPlaybox research and Wiki",
+      "gameCandidates": [],
+      "platformCandidates": [],
+      "editorKind": "Inspector",
+      "writeCapability": "None",
+      "signatures": "XLDB",
+      "family": "Database",
+      "byteOrders": [
+        "Unknown"
+      ],
+      "validationStatus": "HeaderOnly",
+      "contributors": [
+        "DIPlaybox project contributors"
+      ],
+      "knownLimitations": "Dedicated structured writer is unavailable; profile and semantic validation remain pending."
+    },
+    {
+      "id": "mtb",
+      "name": "Material bundle",
+      "extensions": [
+        ".mtb"
+      ],
+      "viewer": "Resource",
+      "reader": "MaterialBundleReader",
+      "writer": "Unavailable",
+      "validation": "Bundle and shader-dependent reader",
+      "editor": "BENT / MTB Viewer",
+      "companions": [
+        ".shd",
+        ".tbody",
+        ".tstream",
+        ".oct"
+      ],
+      "compatibility": "PC and Wii U profile-dependent",
+      "reference": "https://github.com/Kokonotcu/DisneyInfinityTools/blob/772fc9f5380596bd32820fd613c54bc310b2c1ab/FORMATS.md#6-materials-mtb-and-textures-tbody",
+      "gameCandidates": [
+        "DI1",
+        "DI2",
+        "DI3"
+      ],
+      "platformCandidates": [
+        "Pc",
+        "WiiU"
+      ],
+      "editorKind": "Resource",
+      "writeCapability": "None",
+      "signatures": "BNDL / LDNB",
+      "family": "Material",
+      "byteOrders": [
+        "LittleEndian",
+        "BigEndian"
+      ],
+      "validationStatus": "ExistingCodec",
+      "contributors": [
+        "DIPlaybox and DI-Texture-Works contributors",
+        "LucasLhomme / DisneyInfinityCreator contributors",
+        "AssetWiiUdio and OctaneCharacterViewer contributors",
+        "Kokonotcu / R\u00FCzgar Koray Gen\u00E7",
+        "AboodXD and Exzap (GX2 research)"
+      ],
+      "knownLimitations": "Platform-specific companion layouts, codecs and shader profiles limit decoding; preview/export does not authorize native writing."
+    },
+    {
+      "id": "texture",
+      "name": "Native texture body / stream",
+      "extensions": [
+        ".tbody",
+        ".tstream"
+      ],
+      "viewer": "Preview",
+      "reader": "TextureDecoder / PreviewApi",
+      "writer": "PNG export",
+      "validation": "Supported texture decoding",
+      "editor": "Texture / Model Viewer",
+      "companions": [
+        ".tbody",
+        ".tstream",
+        ".mtb"
+      ],
+      "compatibility": "PC DDS and reviewed Wii U GX2",
+      "reference": "https://github.com/Kokonotcu/DisneyInfinityTools/blob/772fc9f5380596bd32820fd613c54bc310b2c1ab/FORMATS.md#63-textures-tbody",
+      "gameCandidates": [
+        "DI1",
+        "DI2",
+        "DI3"
+      ],
+      "platformCandidates": [
+        "Pc",
+        "WiiU"
+      ],
+      "editorKind": "Preview",
+      "writeCapability": "ExportOnly",
+      "signatures": "DDS / Gfx2 where present",
+      "family": "Texture",
+      "byteOrders": [
+        "LittleEndian",
+        "BigEndian"
+      ],
+      "validationStatus": "ExistingCodec",
+      "contributors": [
+        "DIPlaybox and DI-Texture-Works contributors",
+        "LucasLhomme / DisneyInfinityCreator contributors",
+        "AssetWiiUdio and OctaneCharacterViewer contributors",
+        "Kokonotcu / R\u00FCzgar Koray Gen\u00E7",
+        "AboodXD and Exzap (GX2 research)"
+      ],
+      "knownLimitations": "Platform-specific companion layouts, codecs and shader profiles limit decoding; preview/export does not authorize native writing."
+    },
+    {
+      "id": "dds",
+      "name": "DDS texture",
+      "extensions": [
+        ".dds"
+      ],
+      "viewer": "Preview",
+      "reader": "TextureDecoder",
+      "writer": "PNG export",
+      "validation": "Supported DDS decoding",
+      "editor": "Texture / Model Viewer",
+      "companions": [],
+      "compatibility": "Generic image container; game/platform indeterminate",
+      "reference": "Local DIPlaybox research and Wiki",
+      "gameCandidates": [],
+      "platformCandidates": [],
+      "editorKind": "Preview",
+      "writeCapability": "ExportOnly",
+      "signatures": "DDS (with trailing space)",
+      "family": "Texture",
+      "byteOrders": [
+        "LittleEndian"
+      ],
+      "validationStatus": "ExistingCodec",
+      "contributors": [
+        "DIPlaybox project contributors"
+      ],
+      "knownLimitations": "Platform-specific companion layouts, codecs and shader profiles limit decoding; preview/export does not authorize native writing."
+    },
+    {
+      "id": "gx2",
+      "name": "GX2 texture",
+      "extensions": [],
+      "viewer": "Preview",
+      "reader": "TextureDecoder / Gx2ExternalPreview",
+      "writer": "PNG export",
+      "validation": "Supported GX2 decoding",
+      "editor": "Texture / Model Viewer",
+      "companions": [
+        ".tbody",
+        ".tstream"
+      ],
+      "compatibility": "Wii U-style GX2; game indeterminate",
+      "reference": "Local DIPlaybox research and Wiki",
+      "gameCandidates": [],
+      "platformCandidates": [
+        "WiiU"
+      ],
+      "editorKind": "Preview",
+      "writeCapability": "ExportOnly",
+      "signatures": "Gfx2",
+      "family": "Texture",
+      "byteOrders": [
+        "BigEndian"
+      ],
+      "validationStatus": "ExistingCodec",
+      "contributors": [
+        "DIPlaybox and DI-Texture-Works contributors",
+        "LucasLhomme / DisneyInfinityCreator contributors",
+        "AssetWiiUdio and OctaneCharacterViewer contributors",
+        "Kokonotcu / R\u00FCzgar Koray Gen\u00E7",
+        "AboodXD and Exzap (GX2 research)"
+      ],
+      "knownLimitations": "Platform-specific companion layouts, codecs and shader profiles limit decoding; preview/export does not authorize native writing."
+    },
+    {
+      "id": "png",
+      "name": "PNG image",
+      "extensions": [
+        ".png"
+      ],
+      "viewer": "Preview",
+      "reader": "TextureDecoder",
+      "writer": "PNG export",
+      "validation": "Image decoder",
+      "editor": "Texture / Model Viewer",
+      "companions": [],
+      "compatibility": "Generic image container",
+      "reference": "Local DIPlaybox research and Wiki",
+      "gameCandidates": [],
+      "platformCandidates": [],
+      "editorKind": "Preview",
+      "writeCapability": "ExportOnly",
+      "signatures": "89 50 4E 47 0D 0A 1A 0A",
+      "family": "Texture",
+      "byteOrders": [
+        "BigEndian"
+      ],
+      "validationStatus": "ExistingCodec",
+      "contributors": [
+        "DIPlaybox project contributors"
+      ],
+      "knownLimitations": "Capabilities apply to reviewed variants. A header match alone never authorizes writing."
+    },
+    {
+      "id": "geometry",
+      "name": "Vertex / index buffers",
+      "extensions": [
+        ".vbuf",
+        ".ibuf",
+        ".vtxf"
+      ],
+      "viewer": "None",
+      "reader": "NativeVertexData / PreviewApi via OCT",
+      "writer": "Unavailable",
+      "validation": "Companion-dependent preview",
+      "editor": "Format Inspector",
+      "companions": [
+        ".oct",
+        ".mtb",
+        ".vtxf",
+        ".vbuf",
+        ".ibuf"
+      ],
+      "compatibility": "PC/Wii U layouts differ; raw buffers lack unique magic",
+      "reference": "https://github.com/Kokonotcu/DisneyInfinityTools/blob/772fc9f5380596bd32820fd613c54bc310b2c1ab/FORMATS.md#7-shaders-and-vertex-formats",
+      "gameCandidates": [
+        "DI1",
+        "DI2",
+        "DI3"
+      ],
+      "platformCandidates": [
+        "Pc",
+        "WiiU"
+      ],
+      "editorKind": "Inspector",
+      "writeCapability": "None",
+      "signatures": "No validated unique signature; extension and companion context",
+      "family": "Geometry",
+      "byteOrders": [
+        "LittleEndian",
+        "BigEndian"
+      ],
+      "validationStatus": "ExistingCodec",
+      "contributors": [
+        "DIPlaybox and DI-Texture-Works contributors",
+        "LucasLhomme / DisneyInfinityCreator contributors",
+        "AssetWiiUdio and OctaneCharacterViewer contributors",
+        "Kokonotcu / R\u00FCzgar Koray Gen\u00E7",
+        "AboodXD and Exzap (GX2 research)"
+      ],
+      "knownLimitations": "Platform-specific companion layouts, codecs and shader profiles limit decoding; preview/export does not authorize native writing."
+    },
+    {
+      "id": "collision",
+      "name": "Collision data / block table",
+      "extensions": [
+        ".btd",
+        ".btm"
+      ],
+      "viewer": "None",
+      "reader": "Reference only",
+      "writer": "Unavailable",
+      "validation": "Header only",
+      "editor": "Format Inspector",
+      "companions": [
+        ".btd",
+        ".btm",
+        ".oct"
+      ],
+      "compatibility": "DI1 and DI3 PC block-table signatures; variant-specific",
+      "reference": "https://github.com/Kokonotcu/DisneyInfinityTools/blob/772fc9f5380596bd32820fd613c54bc310b2c1ab/FORMATS.md#8-collision-btd-btm",
+      "gameCandidates": [
+        "DI1",
+        "DI3"
+      ],
+      "platformCandidates": [
+        "Pc"
+      ],
+      "editorKind": "Inspector",
+      "writeCapability": "None",
+      "signatures": "0xC001D00D / 0xC007D00D (BTM)",
+      "family": "Collision",
+      "byteOrders": [
+        "LittleEndian"
+      ],
+      "validationStatus": "HeaderOnly",
+      "contributors": [
+        "DIPlaybox project contributors",
+        "Kokonotcu / R\u00FCzgar Koray Gen\u00E7"
+      ],
+      "knownLimitations": "Dedicated structured writer is unavailable; profile and semantic validation remain pending."
+    },
+    {
+      "id": "shader",
+      "name": "Shader metadata / program",
+      "extensions": [
+        ".shd"
+      ],
+      "viewer": "None",
+      "reader": "PC/Wii U shader profiles (via MTB)",
+      "writer": "Unavailable",
+      "validation": "Profile-dependent",
+      "editor": "Format Inspector",
+      "companions": [
+        ".mtb",
+        ".vtxf"
+      ],
+      "compatibility": "DI1/DI2/DI3 PC and Wii U differ",
+      "reference": "https://github.com/Kokonotcu/DisneyInfinityTools/blob/772fc9f5380596bd32820fd613c54bc310b2c1ab/FORMATS.md#7-shaders-and-vertex-formats",
+      "gameCandidates": [
+        "DI1",
+        "DI2",
+        "DI3"
+      ],
+      "platformCandidates": [
+        "Pc",
+        "WiiU"
+      ],
+      "editorKind": "Inspector",
+      "writeCapability": "None",
+      "signatures": "No validated unique signature; extension and companion context",
+      "family": "Shader",
+      "byteOrders": [
+        "LittleEndian",
+        "BigEndian"
+      ],
+      "validationStatus": "HeaderOnly",
+      "contributors": [
+        "DIPlaybox and DI-Texture-Works contributors",
+        "LucasLhomme / DisneyInfinityCreator contributors",
+        "AssetWiiUdio and OctaneCharacterViewer contributors",
+        "Kokonotcu / R\u00FCzgar Koray Gen\u00E7",
+        "AboodXD and Exzap (GX2 research)"
+      ],
+      "knownLimitations": "Dedicated structured writer is unavailable; profile and semantic validation remain pending."
+    },
+    {
+      "id": "lua",
+      "name": "Lua source / bytecode / native script",
+      "extensions": [
+        ".lua",
+        ".luac",
+        ".dnax",
+        ".sx"
+      ],
+      "viewer": "Lua",
+      "reader": "LuaDecoder / Gateway codecs",
+      "writer": "Supported source and constant edits",
+      "validation": "Lua 5.1 parser and targeted readback",
+      "editor": "Lua Viewer / Gateway Editor",
+      "companions": [
+        ".chd",
+        ".dnax",
+        ".sx"
+      ],
+      "compatibility": "Lua header determines byte order; version and platform need context",
+      "reference": "https://github.com/Kokonotcu/DisneyInfinityTools/blob/772fc9f5380596bd32820fd613c54bc310b2c1ab/FORMATS.md#11-lua-bytecode-and-expendables-packages",
+      "gameCandidates": [
+        "DI1",
+        "DI2",
+        "DI3"
+      ],
+      "platformCandidates": [],
+      "editorKind": "Lua",
+      "writeCapability": "LimitedEdit",
+      "signatures": "1B 4C 75 61 (binary); source has no unique magic",
+      "family": "Script",
+      "byteOrders": [
+        "LittleEndian",
+        "BigEndian"
+      ],
+      "validationStatus": "ExistingCodec",
+      "contributors": [
+        "DIPlaybox project contributors",
+        "Kokonotcu / R\u00FCzgar Koray Gen\u00E7"
+      ],
+      "knownLimitations": "Capabilities apply to reviewed variants. A header match alone never authorizes writing."
+    },
+    {
+      "id": "slng",
+      "name": "SLNG engine script",
+      "extensions": [],
+      "viewer": "Lua",
+      "reader": "Lua Viewer identification",
+      "writer": "Unavailable",
+      "validation": "Signature only",
+      "editor": "Lua Viewer",
+      "companions": [
+        ".sx"
+      ],
+      "compatibility": "Reviewed native SX specimens; complete decoding pending",
+      "reference": "Local DIPlaybox research and Wiki",
+      "gameCandidates": [],
+      "platformCandidates": [],
+      "editorKind": "Lua",
+      "writeCapability": "None",
+      "signatures": "SLNG",
+      "family": "Script",
+      "byteOrders": [
+        "Unknown"
+      ],
+      "validationStatus": "HeaderOnly",
+      "contributors": [
+        "DIPlaybox project contributors"
+      ],
+      "knownLimitations": "Capabilities apply to reviewed variants. A header match alone never authorizes writing."
+    },
+    {
+      "id": "fsb",
+      "name": "FMOD sound bank",
+      "extensions": [
+        ".fsb"
+      ],
+      "viewer": "None",
+      "reader": "AudioAsset / FsbPcmBank",
+      "writer": "FSB5 v1 PCM16/MPEG supported profiles",
+      "validation": "Bank parser and supported rebuild",
+      "editor": "FSB5 Sound Bank Editor",
+      "companions": [
+        ".fev",
+        ".fsb"
+      ],
+      "compatibility": "FSB3/4 identified only; FSB5 support codec/flags dependent",
+      "reference": "Local DIPlaybox research and Wiki",
+      "gameCandidates": [
+        "DI1",
+        "DI2",
+        "DI3"
+      ],
+      "platformCandidates": [],
+      "editorKind": "Fsb",
+      "writeCapability": "LimitedEdit",
+      "signatures": "FSB3 / FSB4 / FSB5",
+      "family": "Audio",
+      "byteOrders": [
+        "LittleEndian"
+      ],
+      "validationStatus": "ExistingCodec",
+      "contributors": [
+        "DIPlaybox project contributors"
+      ],
+      "knownLimitations": "Writing limited to supported FSB5 v1 PCM16/MPEG samples and flags; other codecs and FSB3/4 remain unavailable."
+    },
+    {
+      "id": "audio",
+      "name": "Native audio / dialogue container",
+      "extensions": [
+        ".wav",
+        ".wem",
+        ".bnk",
+        ".dbnk",
+        ".ogg",
+        ".flac",
+        ".fev",
+        ".mp3"
+      ],
+      "viewer": "None",
+      "reader": "AudioAsset / AudioConvert",
+      "writer": "Supported conversion/export only",
+      "validation": "Codec-dependent",
+      "editor": "Audio Converter",
+      "companions": [
+        ".bnk",
+        ".dbnk",
+        ".wem",
+        ".fsb",
+        ".fev"
+      ],
+      "compatibility": "PC/console endian and codec profiles vary",
+      "reference": "Local DIPlaybox research and Wiki",
+      "gameCandidates": [
+        "DI1",
+        "DI2",
+        "DI3"
+      ],
+      "platformCandidates": [],
+      "editorKind": "Audio",
+      "writeCapability": "ExportOnly",
+      "signatures": "RIFF/RIFX WAVE, DBNK, BKHD, OggS, fLaC",
+      "family": "Audio",
+      "byteOrders": [
+        "LittleEndian",
+        "BigEndian"
+      ],
+      "validationStatus": "ExistingCodec",
+      "contributors": [
+        "DIPlaybox project contributors"
+      ],
+      "knownLimitations": "Capabilities apply to reviewed variants. A header match alone never authorizes writing."
+    },
+    {
+      "id": "save",
+      "name": "PC / console save container",
+      "extensions": [],
+      "viewer": "None",
+      "reader": "Reference only",
+      "writer": "Unavailable",
+      "validation": "Header only",
+      "editor": "Format Inspector",
+      "companions": [
+        "slot",
+        "header",
+        "/",
+        "screenshot"
+      ],
+      "compatibility": "DI3 PC CMP1 reference; console encrypted variants unresolved",
+      "reference": "https://github.com/Kokonotcu/DisneyInfinityTools/blob/772fc9f5380596bd32820fd613c54bc310b2c1ab/FORMATS.md#12-save-files",
+      "gameCandidates": [
+        "DI3"
+      ],
+      "platformCandidates": [
+        "Pc"
+      ],
+      "editorKind": "Inspector",
+      "writeCapability": "None",
+      "signatures": "0x207 \u002B CMP1 at 0x40 (PC candidate)",
+      "family": "Save",
+      "byteOrders": [
+        "LittleEndian"
+      ],
+      "validationStatus": "HeaderOnly",
+      "contributors": [
+        "DIPlaybox project contributors",
+        "Kokonotcu / R\u00FCzgar Koray Gen\u00E7"
+      ],
+      "knownLimitations": "Dedicated structured writer is unavailable; profile and semantic validation remain pending."
+    },
+    {
+      "id": "table",
+      "name": "Delimited text table",
+      "extensions": [
+        ".csv",
+        ".tsv",
+        ".psv"
+      ],
+      "viewer": "None",
+      "reader": "DelimitedTable",
+      "writer": "Supported text editing",
+      "validation": "DelimitedTable parser",
+      "editor": "CommaBeef",
+      "companions": [],
+      "compatibility": "Generic text; extension hint",
+      "reference": "Local DIPlaybox research and Wiki",
+      "gameCandidates": [],
+      "platformCandidates": [],
+      "editorKind": "Table",
+      "writeCapability": "LimitedEdit",
+      "signatures": "No validated unique signature; extension and companion context",
+      "family": "Table",
+      "byteOrders": [
+        "Unknown"
+      ],
+      "validationStatus": "ExistingCodec",
+      "contributors": [
+        "DIPlaybox project contributors"
+      ],
+      "knownLimitations": "Capabilities apply to reviewed variants. A header match alone never authorizes writing."
+    }
+  ],
+  "archiveProfiles": [
+    {
+      "profile": "StandardZip",
+      "signature": "504B0304",
+      "readSupported": true,
+      "copyWriterSupported": true,
+      "limitations": "ZIP also accepts empty/split signatures; ordinary ZIP editing and validated ZIP32 staged copies are available."
+    },
+    {
+      "profile": "StandardDi",
+      "signature": "149763EA",
+      "readSupported": true,
+      "copyWriterSupported": true,
+      "limitations": "Existing patch-copy writer and dedicated staged ZIP32 archive editor."
+    },
+    {
+      "profile": "PcAlternate",
+      "signature": "BD8374C0",
+      "readSupported": true,
+      "copyWriterSupported": true,
+      "limitations": "Validated PC ZIP32 specimen; staged copies only after full validation."
+    },
+    {
+      "profile": "ConsoleAlternate",
+      "signature": "1181FD42",
+      "readSupported": true,
+      "copyWriterSupported": true,
+      "limitations": "Recovered via RPCS3 PS3 runtime; two Wii U archives and edited copies validated. Universal console compatibility unverified."
+    },
+    {
+      "profile": "PlainIndexed",
+      "signature": "504BFFFF",
+      "readSupported": false,
+      "copyWriterSupported": false,
+      "limitations": "Index signature recognized; member profile unresolved."
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup><OutputType>Exe</OutputType><TargetFramework>net8.0</TargetFramework><ImplicitUsings>enable</ImplicitUsings><Nullable>enable</Nullable></PropertyGroup>
+  <ItemGroup>
+    <Compile Include="../../DIPlaybox/Core/NativeTupleDocument.cs" Link="NativeTupleDocument.cs" />
+    <Compile Include="../../DIPlaybox/Core/ArchiveEncryption.cs" Link="ArchiveEncryption.cs" />
+    <Compile Include="../../DIPlaybox/Core/ArchiveService.cs" Link="ArchiveService.cs" />
+  </ItemGroup>
+</Project>

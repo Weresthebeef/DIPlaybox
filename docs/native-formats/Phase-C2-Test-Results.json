@@ -1,0 +1,2211 @@
+{
+  "phase": "C.2",
+  "status": "passed",
+  "build": {
+    "configuration": "Release",
+    "warnings": 0,
+    "errors": 0
+  },
+  "tuple": {
+    "status": "passed",
+    "checks": 377,
+    "originalParsed": 64,
+    "originalEditable": 64,
+    "observedTypes": [
+      "0x001",
+      "0x005",
+      "0x00A",
+      "0x00B",
+      "0x00F",
+      "0x012",
+      "0x013",
+      "0x017",
+      "0x01A",
+      "0x01B",
+      "0x01F",
+      "0x023",
+      "0x027",
+      "0x04A",
+      "0x056",
+      "0x05A",
+      "0x063",
+      "0x11A",
+      "0x11B",
+      "0x15A",
+      "0x21A",
+      "0x21B",
+      "0x31B",
+      "0x35E"
+    ],
+    "observedExtensions": [
+      ".banm",
+      ".bct",
+      ".bent",
+      ".mer",
+      ".merdebug",
+      ".oct"
+    ],
+    "specimens": [
+      {
+        "game": "DI1 PC",
+        "member": "_proxy.oct",
+        "status": "exact",
+        "endian": "LE",
+        "records": 1772,
+        "sha256": "52B58E8B0878AEAFF5CC36E796EBEF916D39D12261492267106CBD7543EDCB71"
+      },
+      {
+        "game": "DI1 PC",
+        "member": "biped_mnstr_bm_walkrun.banm",
+        "status": "exact",
+        "endian": "LE",
+        "records": 14,
+        "sha256": "3884B2EE4A698635CBF972FF7F51E41540D10A9F9A17114CE6EBA60AAC046FA4"
+      },
+      {
+        "game": "DI1 PC",
+        "member": "biped_rct_bloat_add.oct",
+        "status": "exact",
+        "endian": "LE",
+        "records": 41,
+        "sha256": "9927CFF9D00DDA4B56AFA51644984E12A2BF96A2A48AC79000EE6353A739391C"
+      },
+      {
+        "game": "DI1 PC",
+        "member": "biped_rct_scared_faint.oct",
+        "status": "exact",
+        "endian": "LE",
+        "records": 41,
+        "sha256": "DEDA3C5B112B66732C4A3E7AB18B93A378A5D4945226FACB46B9C0250DCDDB92"
+      },
+      {
+        "game": "DI1 PC",
+        "member": "biped_rct_scared_jumpback.oct",
+        "status": "exact",
+        "endian": "LE",
+        "records": 41,
+        "sha256": "ED7CFE4E5BC791DDEC68BAABF8D1E297A6AA489BBBDAF45E2DBADD27E9D256B3"
+      },
+      {
+        "game": "DI1 PC",
+        "member": "biped_rct_scared_jumpback_angry.oct",
+        "status": "exact",
+        "endian": "LE",
+        "records": 41,
+        "sha256": "53EF6BA813BBCD5167431870C0FF1AD366B4ABAB1660C311D2BB82177FCB53D1"
+      },
+      {
+        "game": "DI1 PC",
+        "member": "biped_rct_scared_knockdown.oct",
+        "status": "exact",
+        "endian": "LE",
+        "records": 41,
+        "sha256": "E24A98966031C2F91E863716E92B39D43E6856F7F888DFFDE8E63E5CA7A789C9"
+      },
+      {
+        "game": "DI1 PC",
+        "member": "biped_rct_scared_knockdown_getup.oct",
+        "status": "exact",
+        "endian": "LE",
+        "records": 41,
+        "sha256": "48D00CD2F92E7B121758D71D1EACB0665EE3098F02A228B19246F12732E82811"
+      },
+      {
+        "game": "DI1 PC",
+        "member": "biped_rct_scared_small.oct",
+        "status": "exact",
+        "endian": "LE",
+        "records": 41,
+        "sha256": "F4F9185EF485FD660CC63D7513D6DECE091980EAAABFA59169052005719C95B8"
+      },
+      {
+        "game": "DI1 PC",
+        "member": "wooden_destructable_gate_single.oct",
+        "status": "exact",
+        "endian": "LE",
+        "records": 966,
+        "sha256": "CA801564B79AE395EC7E885B3E8C78E6B9B3584ABA158F975F418D68E0EC2623"
+      },
+      {
+        "game": "DI1 PC",
+        "member": "ts_master.oct",
+        "status": "exact",
+        "endian": "LE",
+        "records": 189,
+        "sha256": "37C6D3061CFAA4E8EC69E4AE7B1D208A4999D8F76FF181AA4D064AD5055BBD59"
+      },
+      {
+        "game": "DI1 PC",
+        "member": "ts_master.mer",
+        "status": "exact",
+        "endian": "LE",
+        "records": 251,
+        "sha256": "F36928939525B96975B2CC77B9E96549A04B503AD81FD02CFD8AB9308E216F76"
+      },
+      {
+        "game": "DI1 PC",
+        "member": "tbx_wir_skydome.oct",
+        "status": "exact",
+        "endian": "LE",
+        "records": 668,
+        "sha256": "3B1C42B4A28C92B7FF89C30CBCC95BF71A1933FB989F289ECF5752AEB523B734"
+      },
+      {
+        "game": "DI2 PC",
+        "member": "avg_sif.oct",
+        "status": "exact",
+        "endian": "LE",
+        "records": 10053,
+        "sha256": "D85B7B873B54289A469EB52A991375681D179A9175B4F40E4F50EFEF8AC65297"
+      },
+      {
+        "game": "DI2 PC",
+        "member": "twnla_0_clip.oct",
+        "status": "exact",
+        "endian": "LE",
+        "records": 8,
+        "sha256": "F1ED0A0EA23FFF3E1E84046216DCC3A545706739D50AF2AE1120F922DF9B4F0A"
+      },
+      {
+        "game": "DI2 PC",
+        "member": "flyingmonkey.oct",
+        "status": "exact",
+        "endian": "LE",
+        "records": 588,
+        "sha256": "8F48FD5BA635F0ED00BD19A5C954D96741C186FD78EF87082511219D675CA38A"
+      },
+      {
+        "game": "DI2 PC",
+        "member": "wooden_destructable_gate_single.oct",
+        "status": "exact",
+        "endian": "LE",
+        "records": 962,
+        "sha256": "A04CFEE02744634C18CC795B1A81BE55FB01C0E76014DFBC0FB03A92DC40584E"
+      },
+      {
+        "game": "DI2 PC",
+        "member": "tbx_transition.oct",
+        "status": "exact",
+        "endian": "LE",
+        "records": 884,
+        "sha256": "F3510207BE0202896EE4BB4E9FB6A34D3E07430D7749498C884636CED33F7839"
+      },
+      {
+        "game": "DI2 PC",
+        "member": "tbx_transition.mer",
+        "status": "exact",
+        "endian": "LE",
+        "records": 50,
+        "sha256": "61829F21F460567B6098E40743C445CC8043F69ACC8ACDEEED4ED131089C7DCF"
+      },
+      {
+        "game": "DI2 PC",
+        "member": "tbx_transition.merdebug",
+        "status": "exact",
+        "endian": "LE",
+        "records": 56,
+        "sha256": "C6B525FD5C91429A1B7F4CADFD16041216B690FA564470DC0AFC0FEFEB723B42"
+      },
+      {
+        "game": "DI2 PC",
+        "member": "tbx_wir_skydome.oct",
+        "status": "exact",
+        "endian": "LE",
+        "records": 572,
+        "sha256": "D43C525C20E7B3C53D5F84010293B972D00B81518ABF1B3314E3849C202AF7AB"
+      },
+      {
+        "game": "DI3 PC",
+        "member": "avg_hawkeye_pieces.oct",
+        "status": "exact",
+        "endian": "LE",
+        "records": 859,
+        "sha256": "5E9076AF9A35ECF3A9EDA1FE9E754B48A1AF943D5558D146D6856E1CEFFCF4A9"
+      },
+      {
+        "game": "DI3 PC",
+        "member": "aaa_test_scenesettingsref_in3.merdebug",
+        "status": "exact",
+        "endian": "LE",
+        "records": 652,
+        "sha256": "03492D8CC5E9BC09B0C9E6FB6E51CB85DB9B8CF50F33DAC1637561F03AC5E277"
+      },
+      {
+        "game": "DI3 PC",
+        "member": "aaa_test_scenesettingsref_in3.oct",
+        "status": "exact",
+        "endian": "LE",
+        "records": 4872,
+        "sha256": "EB4E57164EE463DB4C0AF4EEC83497F545B5884496BE7DCB84254E9BFB9F20DC"
+      },
+      {
+        "game": "DI3 PC",
+        "member": "aaa_test_scenesettingsref_in3.mer",
+        "status": "exact",
+        "endian": "LE",
+        "records": 341,
+        "sha256": "C9D3D7C2F83731AE8DD7B9945BBABDDB5008308895995F4AC543A3EC3707E145"
+      },
+      {
+        "game": "DI3 PC",
+        "member": "zoo_nick_popsicle.oct",
+        "status": "exact",
+        "endian": "LE",
+        "records": 201,
+        "sha256": "80441C9F4D38C226A5EDC56F539B218F54B04036A9F407C6143C3456CBBC0830"
+      },
+      {
+        "game": "DI3 PC",
+        "member": "zonetransitions_mastera.oct",
+        "status": "exact",
+        "endian": "LE",
+        "records": 179,
+        "sha256": "41734F2CE29C31DFB7022A4A651960EF23905E98F4467D963A32F9F90F055A1A"
+      },
+      {
+        "game": "DI3 PC",
+        "member": "zonetransitions_mastera.mer",
+        "status": "exact",
+        "endian": "LE",
+        "records": 3238,
+        "sha256": "10A12311D2EF991470917B9F08A08C1777A864EB797B2E79BE3EBE87B8B59795"
+      },
+      {
+        "game": "DI3 PC",
+        "member": "zonetransitions_mastera.merdebug",
+        "status": "exact",
+        "endian": "LE",
+        "records": 5022,
+        "sha256": "234BAE9E952D3FAEF92F5012F9BEBE722B69F1778A28B9C0416EB1C60CB5D05E"
+      },
+      {
+        "game": "DI3 PC",
+        "member": "tbx_zot_skydome.oct",
+        "status": "exact",
+        "endian": "LE",
+        "records": 1564,
+        "sha256": "979925EC6C4B27A16D419F54C64A6D222F5A10C72135BCC1D3702E61F5EF1987"
+      },
+      {
+        "game": "Wii U console specimen",
+        "member": "psx_grimm_pieces.oct",
+        "status": "exact",
+        "endian": "BE",
+        "records": 1118,
+        "sha256": "A7324F868F54A58AAD329CF028AB5BD88749DE8011E4A749C70AE3E73079D64B"
+      },
+      {
+        "game": "Wii U console specimen",
+        "member": "psx_loc2_freighterconsole_debris.oct",
+        "status": "exact",
+        "endian": "BE",
+        "records": 790,
+        "sha256": "FAC371F63C7BFCF312A72CA6E7073268412EF6629F7D0CD6AB5C5972041719B0"
+      },
+      {
+        "game": "DI1 PC",
+        "member": "biped.bct",
+        "status": "exact",
+        "endian": "LE",
+        "records": 52,
+        "sha256": "6BDFD1D0F1E22FBCD316003C6CBC6E1A58F2C79250CA6C6A997D31E1C7FAA2FE"
+      },
+      {
+        "game": "DI1 PC",
+        "member": "biped.oct",
+        "status": "exact",
+        "endian": "LE",
+        "records": 7217,
+        "sha256": "03BC615578AA16A523FB7F48E90FD4C74CA1291756811682047EFC0567984750"
+      },
+      {
+        "game": "DI2 PC",
+        "member": "biped.bct",
+        "status": "exact",
+        "endian": "LE",
+        "records": 93,
+        "sha256": "BA0CA15FB623A15303DFF55835C63475243C022CF16E68054C94F3B02D5FB80D"
+      },
+      {
+        "game": "DI2 PC",
+        "member": "biped.oct",
+        "status": "exact",
+        "endian": "LE",
+        "records": 6928,
+        "sha256": "ED8B4CCC6321978614370113B82A2457595A6AA5C8158E7B42BA45EE04717FEB"
+      },
+      {
+        "game": "DI3 PC",
+        "member": "biped.oct",
+        "status": "exact",
+        "endian": "LE",
+        "records": 6541,
+        "sha256": "A6E513B6081AE55C9FB997438F90CE5040DD219856B8EF2C671F429125A53A28"
+      },
+      {
+        "game": "DI3 PC",
+        "member": "characters/biped/biped.bct",
+        "status": "exact",
+        "endian": "LE",
+        "records": 97,
+        "sha256": "E47D4936ACC1AEF4F21F69CD577124DB46C67E1189135E327FF46B4C96A93BCD"
+      },
+      {
+        "game": "DI3 PC",
+        "member": "characters/human/motions/human_gglider_proc_cntr_pose.oct",
+        "status": "exact",
+        "endian": "LE",
+        "records": 61,
+        "sha256": "B762A153E98A0F594EDAF31509DC71C50327C37EC269755DFE9AE21B91F5A87B"
+      },
+      {
+        "game": "DI3 PC",
+        "member": "characters/psx_enemies/motions/psx_strmtrp_shd_bm_shield_pose.oct",
+        "status": "exact",
+        "endian": "LE",
+        "records": 61,
+        "sha256": "E0BC9831E04BD6988AF44A7F906CB25E981A5B4AE7A038CFD1D0913F4AC34C06"
+      },
+      {
+        "game": "DI3 PC",
+        "member": "characters/human/motions/human_rct_getupf.oct",
+        "status": "exact",
+        "endian": "LE",
+        "records": 61,
+        "sha256": "FE647FD2F896A5D99E8801259E165457354443BCD2FAAEFADE85DC45915E38C6"
+      },
+      {
+        "game": "DI3 PC",
+        "member": "characters/tcw_anakin/motions/anakin_force_world_aim_forward.oct",
+        "status": "exact",
+        "endian": "LE",
+        "records": 61,
+        "sha256": "1C0E4CCBC496D22A1F47E924DA359C4A295C397C5470B83E5EB94C1CAD6A456B"
+      },
+      {
+        "game": "DI3 PC",
+        "member": "characters/gog_groot/motions/groot_crd_rarm_over_throw.oct",
+        "status": "exact",
+        "endian": "LE",
+        "records": 61,
+        "sha256": "694CD686224A145D62884285379B2B49EA3162E634DF333FA33BA0D282030482"
+      },
+      {
+        "game": "DI3 PC",
+        "member": "characters/biped/motions/biped_cannon_mount.oct",
+        "status": "exact",
+        "endian": "LE",
+        "records": 61,
+        "sha256": "DC74EE40C7FF9AD6716D93D73CB8CB7CC159C58F76D86FE37920979AA30F4A73"
+      },
+      {
+        "game": "DI3 PC",
+        "member": "characters/biped/motions/biped_mnt_saddle_addsprint_back_rl.oct",
+        "status": "exact",
+        "endian": "LE",
+        "records": 61,
+        "sha256": "5A7D17A7A54E0175982C77EA9138399D15D52AE484DB95425B8BDD50460358D8"
+      },
+      {
+        "game": "DI3 PC",
+        "member": "characters/tcw_yoda/motions/yoda_rct_block_start.oct",
+        "status": "exact",
+        "endian": "LE",
+        "records": 61,
+        "sha256": "DB77278A06A817CBE583AD0862858F4EEC4F50FE36687347E71DEA0B910F826A"
+      },
+      {
+        "game": "DI3 PC",
+        "member": "characters/tcw_yoda/motions/yoda_atk_complex_combo_yyy.oct",
+        "status": "exact",
+        "endian": "LE",
+        "records": 61,
+        "sha256": "295D999CF2D1EFD156CA409659F6535D108DDE8BC37514F8879D3435818FDB51"
+      },
+      {
+        "game": "DI3 PC",
+        "member": "characters/biped/motions/biped_mnt_saddle_bls_rearup.oct",
+        "status": "exact",
+        "endian": "LE",
+        "records": 61,
+        "sha256": "0824B3DE7C8230E840D00E4F348F888A8896CB494A0E3E967F8ED9A5B3B1AC7A"
+      },
+      {
+        "game": "DI3 PC",
+        "member": "characters/human/motions/human_atk_block_loop_add.oct",
+        "status": "exact",
+        "endian": "LE",
+        "records": 61,
+        "sha256": "669B1488C41763A491A6990B31C1B5F525A04965D00263F45AA24E877D81837E"
+      },
+      {
+        "game": "DI3 PC",
+        "member": "characters/biped/motions/biped_crd_rarm_slammed_air.oct",
+        "status": "exact",
+        "endian": "LE",
+        "records": 61,
+        "sha256": "EADCEA2349803C417A56C90F3603523615D31E816F3DFEA677518E1D06C8B3C0"
+      },
+      {
+        "game": "DI3 PC",
+        "member": "characters/human/motions/human_mnt_seat_impact.banm",
+        "status": "non-tuple signature"
+      },
+      {
+        "game": "DI3 PC",
+        "member": "characters/human/motions/human_gglider_impact.banm",
+        "status": "non-tuple signature"
+      },
+      {
+        "game": "DI3 PC",
+        "member": "characters/human/motions/human_rct_shakeoff_small.banm",
+        "status": "non-tuple signature"
+      },
+      {
+        "game": "DI3 PC",
+        "member": "characters/tcw_yoda/motions/tcw_yoda_bm_walkrun.banm",
+        "status": "non-tuple signature"
+      },
+      {
+        "game": "DI3 PC",
+        "member": "characters/human/motions/human_cr_rarm_runstop.banm",
+        "status": "non-tuple signature"
+      },
+      {
+        "game": "DI3 PC",
+        "member": "characters/human/motions/human_crd_underarm_release.banm",
+        "status": "non-tuple signature"
+      },
+      {
+        "game": "DI3 PC",
+        "member": "characters/tcw_yoda/motions/tcw_yoda_bm_jumpdoub.banm",
+        "status": "non-tuple signature"
+      },
+      {
+        "game": "DI3 PC",
+        "member": "characters/tcw_yoda/motions/tcw_yoda_rct_splatb.banm",
+        "status": "non-tuple signature"
+      },
+      {
+        "game": "DI3 PC",
+        "member": "characters/gog_rocketraccoon/motions/rck_crd_special_walkrun_stop.banm",
+        "status": "non-tuple signature"
+      },
+      {
+        "game": "DI3 PC",
+        "member": "characters/tcw_yoda/motions/tcw_yoda_rct_stumbleb.banm",
+        "status": "non-tuple signature"
+      },
+      {
+        "game": "DI3 PC",
+        "member": "characters/biped/motions/biped_mnt_saddle_walkrun.banm",
+        "status": "non-tuple signature"
+      },
+      {
+        "game": "DI3 PC",
+        "member": "characters/human/motions/human_mnt_seat_idle_passive.banm",
+        "status": "non-tuple signature"
+      },
+      {
+        "game": "DI3 PC",
+        "member": "tcw_yoda.bent",
+        "status": "exact",
+        "endian": "LE",
+        "records": 3118,
+        "sha256": "363A45AE4D84B6DF724B1A9DD65AA1DAB7B09171C731458202F3A1BF758CC71F"
+      },
+      {
+        "game": "DI3 PC",
+        "member": "characters/psx_enemies/motions/psx_strmtrp_shd_bm_shield_pose.oct",
+        "status": "exact",
+        "endian": "LE",
+        "records": 61,
+        "sha256": "E0BC9831E04BD6988AF44A7F906CB25E981A5B4AE7A038CFD1D0913F4AC34C06"
+      },
+      {
+        "game": "DI3 PC",
+        "member": "characters/biped/motions/biped_mnt_seat_impct_lft_add.oct",
+        "status": "exact",
+        "endian": "LE",
+        "records": 61,
+        "sha256": "282C118AA46F552844B0CC0D2800164DB473A46882F359491119F8958E4934D6"
+      },
+      {
+        "game": "DI3 PC",
+        "member": "characters/gog_groot/motions/groot_crd_rarm_over_throw.oct",
+        "status": "exact",
+        "endian": "LE",
+        "records": 61,
+        "sha256": "694CD686224A145D62884285379B2B49EA3162E634DF333FA33BA0D282030482"
+      },
+      {
+        "game": "DI3 PC",
+        "member": "characters/class_herosmall/motions/herosm_hvr_mount_land.oct",
+        "status": "exact",
+        "endian": "LE",
+        "records": 61,
+        "sha256": "2CA305B775393BE68A121479EBCC5F5B516B1C655C23107A7E35ECE0792867E1"
+      },
+      {
+        "game": "DI3 PC",
+        "member": "characters/biped/motions/biped_mnt_saddle_addsprint_back_rl.oct",
+        "status": "exact",
+        "endian": "LE",
+        "records": 61,
+        "sha256": "5A7D17A7A54E0175982C77EA9138399D15D52AE484DB95425B8BDD50460358D8"
+      },
+      {
+        "game": "DI3 PC",
+        "member": "characters/class_herosmall/motions/herosm_rct_stmb_lower_l_sml_add.oct",
+        "status": "exact",
+        "endian": "LE",
+        "records": 61,
+        "sha256": "FCA2EB9BBC4860A3DC26B498DCBCC81E69F1788E37F67E0D0E4EC6D45768347F"
+      },
+      {
+        "game": "DI3 PC",
+        "member": "characters/class_herosmall/motions/herosm_wall_ldgr_clamber_fast.oct",
+        "status": "exact",
+        "endian": "LE",
+        "records": 61,
+        "sha256": "9DFD758BF2CB81E5615BFB64C429EF40526BB19CE53968D57213EF973BBC5A76"
+      },
+      {
+        "game": "DI3 PC",
+        "member": "characters/class_herosmall/motions/herosm_cp_glide.oct",
+        "status": "exact",
+        "endian": "LE",
+        "records": 61,
+        "sha256": "87BF0256048CA566057BB34A4CB830F080610222CD4254E9842BF66810EA5331"
+      },
+      {
+        "game": "DI3 PC",
+        "member": "characters/biped/motions/biped_mnt_ride_impct_bck_add.oct",
+        "status": "exact",
+        "endian": "LE",
+        "records": 61,
+        "sha256": "0BCE637E2A05D3B161F245149FF77F7B4C3AEE51350A1B4339EA5392CF0B017E"
+      },
+      {
+        "game": "DI3 PC",
+        "member": "characters/class_herosmall/motions/herosm_jp_hover.oct",
+        "status": "exact",
+        "endian": "LE",
+        "records": 61,
+        "sha256": "CC0DC137D168DCEFFA2A2A11F3D3DEEE3535B1D442845587DE75BCD38C8A57C0"
+      },
+      {
+        "game": "DI3 PC",
+        "member": "characters/class_herosmall/motions/herosm_bm_walklf.oct",
+        "status": "exact",
+        "endian": "LE",
+        "records": 61,
+        "sha256": "A1D7786D8D088325A04E79CCF286DAB7002545EAFB4FE4AA66012A1B69E5886C"
+      },
+      {
+        "game": "DI3 PC",
+        "member": "characters/class_herosmall/motions/herosm_wall_ldgr_corner.oct",
+        "status": "exact",
+        "endian": "LE",
+        "records": 61,
+        "sha256": "0EDDE9C61C8CBE5FE461827D437DA43CE64D6A66EA5E6CD64784B5C1D91B5E88"
+      },
+      {
+        "game": "DI3 PC",
+        "member": "characters/class_herosmall/motions/herosm_mnt_mtrcyc_norm_land.banm",
+        "status": "non-tuple signature"
+      },
+      {
+        "game": "DI3 PC",
+        "member": "characters/class_herosmall/motions/herosm_rct_stmb_lower_r.banm",
+        "status": "non-tuple signature"
+      },
+      {
+        "game": "DI3 PC",
+        "member": "characters/class_herosmall/motions/herosm_mnt_ride_idle_look.banm",
+        "status": "non-tuple signature"
+      },
+      {
+        "game": "DI3 PC",
+        "member": "characters/class_herosmall/motions/herosm_mnt_seat_impact.banm",
+        "status": "non-tuple signature"
+      },
+      {
+        "game": "DI3 PC",
+        "member": "characters/class_herosmall/motions/herosm_bm_idle_listen.banm",
+        "status": "non-tuple signature"
+      },
+      {
+        "game": "DI3 PC",
+        "member": "characters/gog_rocketraccoon/motions/rck_crd_special_walkrun_stop.banm",
+        "status": "non-tuple signature"
+      },
+      {
+        "game": "DI3 PC",
+        "member": "characters/class_herosmall/motions/herosm_rct_small_lower_r.banm",
+        "status": "non-tuple signature"
+      },
+      {
+        "game": "DI3 PC",
+        "member": "characters/biped/motions/biped_mnt_saddle_walkrun.banm",
+        "status": "non-tuple signature"
+      },
+      {
+        "game": "DI3 PC",
+        "member": "characters/class_herosmall/motions/herosm_rct_stmb_lower_b.banm",
+        "status": "non-tuple signature"
+      },
+      {
+        "game": "DI3 PC",
+        "member": "characters/class_herosmall/motions/herosm_bm_idle_active.banm",
+        "status": "non-tuple signature"
+      },
+      {
+        "game": "DI3 PC",
+        "member": "characters/class_herosmall/motions/herosm_mnt_mtrcyc_norm_drive.banm",
+        "status": "non-tuple signature"
+      },
+      {
+        "game": "DI3 PC",
+        "member": "characters/biped/motions/biped_mnt_saddle_jump.banm",
+        "status": "non-tuple signature"
+      },
+      {
+        "game": "DI3 PC",
+        "member": "avg_hawkeye.bent",
+        "status": "exact",
+        "endian": "LE",
+        "records": 2709,
+        "sha256": "AAAE1D9CCE88B2ACCF9D1D28D71DDADE4D320711A44CAB181AC4883CBA0EDF3B"
+      }
+    ],
+    "results": [
+      {
+        "name": "LE full shared bitfield parse",
+        "status": "passed"
+      },
+      {
+        "name": "LE raw Latin-1 name table",
+        "status": "passed"
+      },
+      {
+        "name": "LE hierarchy and pool",
+        "status": "passed"
+      },
+      {
+        "name": "LE signed int16",
+        "status": "passed"
+      },
+      {
+        "name": "LE signed int32 keyed list",
+        "status": "passed"
+      },
+      {
+        "name": "LE keyed float",
+        "status": "passed"
+      },
+      {
+        "name": "LE opaque keyed blob",
+        "status": "passed"
+      },
+      {
+        "name": "LE untouched exact",
+        "status": "passed"
+      },
+      {
+        "name": "LE no-op values 0x11B",
+        "status": "passed"
+      },
+      {
+        "name": "LE no-op values 0x17",
+        "status": "passed"
+      },
+      {
+        "name": "LE no-op values 0x4A",
+        "status": "passed"
+      },
+      {
+        "name": "LE no-op values 0x35E",
+        "status": "passed"
+      },
+      {
+        "name": "LE no-op values 0x92",
+        "status": "passed"
+      },
+      {
+        "name": "LE no-op values 0xF",
+        "status": "passed"
+      },
+      {
+        "name": "LE fixed-width hex integer",
+        "status": "passed"
+      },
+      {
+        "name": "LE unknown/unmodified bytes preserved",
+        "status": "passed"
+      },
+      {
+        "name": "LE edit readback",
+        "status": "passed"
+      },
+      {
+        "name": "LE undo exact",
+        "status": "passed"
+      },
+      {
+        "name": "LE redo exact",
+        "status": "passed"
+      },
+      {
+        "name": "LE width overflow",
+        "status": "passed"
+      },
+      {
+        "name": "LE fixed array size",
+        "status": "passed"
+      },
+      {
+        "name": "LE existing name-reference edit",
+        "status": "passed"
+      },
+      {
+        "name": "LE invalid name reference",
+        "status": "passed"
+      },
+      {
+        "name": "LE keyed node reference edit",
+        "status": "passed"
+      },
+      {
+        "name": "LE invalid key",
+        "status": "passed"
+      },
+      {
+        "name": "LE discard exact",
+        "status": "passed"
+      },
+      {
+        "name": "LE zero count sentinel",
+        "status": "passed"
+      },
+      {
+        "name": "LE record count mismatch disables writing",
+        "status": "passed"
+      },
+      {
+        "name": "LE unknown record preserves remainder",
+        "status": "passed"
+      },
+      {
+        "name": "LE unknown type write refused",
+        "status": "passed"
+      },
+      {
+        "name": "LE invalid reference disables writing",
+        "status": "passed"
+      },
+      {
+        "name": "LE enormous array rejected",
+        "status": "passed"
+      },
+      {
+        "name": "LE truncated declared section rejected",
+        "status": "passed"
+      },
+      {
+        "name": "LE undeclared trailing bytes retained read-only",
+        "status": "passed"
+      },
+      {
+        "name": "BE full shared bitfield parse",
+        "status": "passed"
+      },
+      {
+        "name": "BE raw Latin-1 name table",
+        "status": "passed"
+      },
+      {
+        "name": "BE hierarchy and pool",
+        "status": "passed"
+      },
+      {
+        "name": "BE signed int16",
+        "status": "passed"
+      },
+      {
+        "name": "BE signed int32 keyed list",
+        "status": "passed"
+      },
+      {
+        "name": "BE keyed float",
+        "status": "passed"
+      },
+      {
+        "name": "BE opaque keyed blob",
+        "status": "passed"
+      },
+      {
+        "name": "BE untouched exact",
+        "status": "passed"
+      },
+      {
+        "name": "BE no-op values 0x11B",
+        "status": "passed"
+      },
+      {
+        "name": "BE no-op values 0x17",
+        "status": "passed"
+      },
+      {
+        "name": "BE no-op values 0x4A",
+        "status": "passed"
+      },
+      {
+        "name": "BE no-op values 0x35E",
+        "status": "passed"
+      },
+      {
+        "name": "BE no-op values 0x92",
+        "status": "passed"
+      },
+      {
+        "name": "BE no-op values 0xF",
+        "status": "passed"
+      },
+      {
+        "name": "BE fixed-width hex integer",
+        "status": "passed"
+      },
+      {
+        "name": "BE unknown/unmodified bytes preserved",
+        "status": "passed"
+      },
+      {
+        "name": "BE edit readback",
+        "status": "passed"
+      },
+      {
+        "name": "BE undo exact",
+        "status": "passed"
+      },
+      {
+        "name": "BE redo exact",
+        "status": "passed"
+      },
+      {
+        "name": "BE width overflow",
+        "status": "passed"
+      },
+      {
+        "name": "BE fixed array size",
+        "status": "passed"
+      },
+      {
+        "name": "BE existing name-reference edit",
+        "status": "passed"
+      },
+      {
+        "name": "BE invalid name reference",
+        "status": "passed"
+      },
+      {
+        "name": "BE keyed node reference edit",
+        "status": "passed"
+      },
+      {
+        "name": "BE invalid key",
+        "status": "passed"
+      },
+      {
+        "name": "BE discard exact",
+        "status": "passed"
+      },
+      {
+        "name": "BE zero count sentinel",
+        "status": "passed"
+      },
+      {
+        "name": "BE record count mismatch disables writing",
+        "status": "passed"
+      },
+      {
+        "name": "BE unknown record preserves remainder",
+        "status": "passed"
+      },
+      {
+        "name": "BE unknown type write refused",
+        "status": "passed"
+      },
+      {
+        "name": "BE invalid reference disables writing",
+        "status": "passed"
+      },
+      {
+        "name": "BE enormous array rejected",
+        "status": "passed"
+      },
+      {
+        "name": "BE truncated declared section rejected",
+        "status": "passed"
+      },
+      {
+        "name": "BE undeclared trailing bytes retained read-only",
+        "status": "passed"
+      },
+      {
+        "name": "unrecognized signature rejected",
+        "status": "passed"
+      },
+      {
+        "name": "DI1 PC byte-exact _proxy.oct",
+        "status": "passed"
+      },
+      {
+        "name": "DI1 PC unchanged scalar _proxy.oct",
+        "status": "passed"
+      },
+      {
+        "name": "DI1 PC fixed scalar edit _proxy.oct",
+        "status": "passed"
+      },
+      {
+        "name": "DI1 PC preserve other bytes _proxy.oct",
+        "status": "passed"
+      },
+      {
+        "name": "DI1 PC scalar undo _proxy.oct",
+        "status": "passed"
+      },
+      {
+        "name": "DI1 PC byte-exact biped_mnstr_bm_walkrun.banm",
+        "status": "passed"
+      },
+      {
+        "name": "DI1 PC unchanged scalar biped_mnstr_bm_walkrun.banm",
+        "status": "passed"
+      },
+      {
+        "name": "DI1 PC fixed scalar edit biped_mnstr_bm_walkrun.banm",
+        "status": "passed"
+      },
+      {
+        "name": "DI1 PC preserve other bytes biped_mnstr_bm_walkrun.banm",
+        "status": "passed"
+      },
+      {
+        "name": "DI1 PC scalar undo biped_mnstr_bm_walkrun.banm",
+        "status": "passed"
+      },
+      {
+        "name": "DI1 PC byte-exact biped_rct_bloat_add.oct",
+        "status": "passed"
+      },
+      {
+        "name": "DI1 PC unchanged scalar biped_rct_bloat_add.oct",
+        "status": "passed"
+      },
+      {
+        "name": "DI1 PC fixed scalar edit biped_rct_bloat_add.oct",
+        "status": "passed"
+      },
+      {
+        "name": "DI1 PC preserve other bytes biped_rct_bloat_add.oct",
+        "status": "passed"
+      },
+      {
+        "name": "DI1 PC scalar undo biped_rct_bloat_add.oct",
+        "status": "passed"
+      },
+      {
+        "name": "DI1 PC byte-exact biped_rct_scared_faint.oct",
+        "status": "passed"
+      },
+      {
+        "name": "DI1 PC unchanged scalar biped_rct_scared_faint.oct",
+        "status": "passed"
+      },
+      {
+        "name": "DI1 PC fixed scalar edit biped_rct_scared_faint.oct",
+        "status": "passed"
+      },
+      {
+        "name": "DI1 PC preserve other bytes biped_rct_scared_faint.oct",
+        "status": "passed"
+      },
+      {
+        "name": "DI1 PC scalar undo biped_rct_scared_faint.oct",
+        "status": "passed"
+      },
+      {
+        "name": "DI1 PC byte-exact biped_rct_scared_jumpback.oct",
+        "status": "passed"
+      },
+      {
+        "name": "DI1 PC unchanged scalar biped_rct_scared_jumpback.oct",
+        "status": "passed"
+      },
+      {
+        "name": "DI1 PC fixed scalar edit biped_rct_scared_jumpback.oct",
+        "status": "passed"
+      },
+      {
+        "name": "DI1 PC preserve other bytes biped_rct_scared_jumpback.oct",
+        "status": "passed"
+      },
+      {
+        "name": "DI1 PC scalar undo biped_rct_scared_jumpback.oct",
+        "status": "passed"
+      },
+      {
+        "name": "DI1 PC byte-exact biped_rct_scared_jumpback_angry.oct",
+        "status": "passed"
+      },
+      {
+        "name": "DI1 PC unchanged scalar biped_rct_scared_jumpback_angry.oct",
+        "status": "passed"
+      },
+      {
+        "name": "DI1 PC fixed scalar edit biped_rct_scared_jumpback_angry.oct",
+        "status": "passed"
+      },
+      {
+        "name": "DI1 PC preserve other bytes biped_rct_scared_jumpback_angry.oct",
+        "status": "passed"
+      },
+      {
+        "name": "DI1 PC scalar undo biped_rct_scared_jumpback_angry.oct",
+        "status": "passed"
+      },
+      {
+        "name": "DI1 PC byte-exact biped_rct_scared_knockdown.oct",
+        "status": "passed"
+      },
+      {
+        "name": "DI1 PC unchanged scalar biped_rct_scared_knockdown.oct",
+        "status": "passed"
+      },
+      {
+        "name": "DI1 PC fixed scalar edit biped_rct_scared_knockdown.oct",
+        "status": "passed"
+      },
+      {
+        "name": "DI1 PC preserve other bytes biped_rct_scared_knockdown.oct",
+        "status": "passed"
+      },
+      {
+        "name": "DI1 PC scalar undo biped_rct_scared_knockdown.oct",
+        "status": "passed"
+      },
+      {
+        "name": "DI1 PC byte-exact biped_rct_scared_knockdown_getup.oct",
+        "status": "passed"
+      },
+      {
+        "name": "DI1 PC unchanged scalar biped_rct_scared_knockdown_getup.oct",
+        "status": "passed"
+      },
+      {
+        "name": "DI1 PC fixed scalar edit biped_rct_scared_knockdown_getup.oct",
+        "status": "passed"
+      },
+      {
+        "name": "DI1 PC preserve other bytes biped_rct_scared_knockdown_getup.oct",
+        "status": "passed"
+      },
+      {
+        "name": "DI1 PC scalar undo biped_rct_scared_knockdown_getup.oct",
+        "status": "passed"
+      },
+      {
+        "name": "DI1 PC byte-exact biped_rct_scared_small.oct",
+        "status": "passed"
+      },
+      {
+        "name": "DI1 PC unchanged scalar biped_rct_scared_small.oct",
+        "status": "passed"
+      },
+      {
+        "name": "DI1 PC fixed scalar edit biped_rct_scared_small.oct",
+        "status": "passed"
+      },
+      {
+        "name": "DI1 PC preserve other bytes biped_rct_scared_small.oct",
+        "status": "passed"
+      },
+      {
+        "name": "DI1 PC scalar undo biped_rct_scared_small.oct",
+        "status": "passed"
+      },
+      {
+        "name": "DI1 PC byte-exact wooden_destructable_gate_single.oct",
+        "status": "passed"
+      },
+      {
+        "name": "DI1 PC unchanged scalar wooden_destructable_gate_single.oct",
+        "status": "passed"
+      },
+      {
+        "name": "DI1 PC fixed scalar edit wooden_destructable_gate_single.oct",
+        "status": "passed"
+      },
+      {
+        "name": "DI1 PC preserve other bytes wooden_destructable_gate_single.oct",
+        "status": "passed"
+      },
+      {
+        "name": "DI1 PC scalar undo wooden_destructable_gate_single.oct",
+        "status": "passed"
+      },
+      {
+        "name": "DI1 PC byte-exact ts_master.oct",
+        "status": "passed"
+      },
+      {
+        "name": "DI1 PC unchanged scalar ts_master.oct",
+        "status": "passed"
+      },
+      {
+        "name": "DI1 PC fixed scalar edit ts_master.oct",
+        "status": "passed"
+      },
+      {
+        "name": "DI1 PC preserve other bytes ts_master.oct",
+        "status": "passed"
+      },
+      {
+        "name": "DI1 PC scalar undo ts_master.oct",
+        "status": "passed"
+      },
+      {
+        "name": "DI1 PC byte-exact ts_master.mer",
+        "status": "passed"
+      },
+      {
+        "name": "DI1 PC unchanged scalar ts_master.mer",
+        "status": "passed"
+      },
+      {
+        "name": "DI1 PC fixed scalar edit ts_master.mer",
+        "status": "passed"
+      },
+      {
+        "name": "DI1 PC preserve other bytes ts_master.mer",
+        "status": "passed"
+      },
+      {
+        "name": "DI1 PC scalar undo ts_master.mer",
+        "status": "passed"
+      },
+      {
+        "name": "DI1 PC byte-exact tbx_wir_skydome.oct",
+        "status": "passed"
+      },
+      {
+        "name": "DI1 PC unchanged scalar tbx_wir_skydome.oct",
+        "status": "passed"
+      },
+      {
+        "name": "DI1 PC fixed scalar edit tbx_wir_skydome.oct",
+        "status": "passed"
+      },
+      {
+        "name": "DI1 PC preserve other bytes tbx_wir_skydome.oct",
+        "status": "passed"
+      },
+      {
+        "name": "DI1 PC scalar undo tbx_wir_skydome.oct",
+        "status": "passed"
+      },
+      {
+        "name": "DI2 PC byte-exact avg_sif.oct",
+        "status": "passed"
+      },
+      {
+        "name": "DI2 PC unchanged scalar avg_sif.oct",
+        "status": "passed"
+      },
+      {
+        "name": "DI2 PC fixed scalar edit avg_sif.oct",
+        "status": "passed"
+      },
+      {
+        "name": "DI2 PC preserve other bytes avg_sif.oct",
+        "status": "passed"
+      },
+      {
+        "name": "DI2 PC scalar undo avg_sif.oct",
+        "status": "passed"
+      },
+      {
+        "name": "DI2 PC byte-exact twnla_0_clip.oct",
+        "status": "passed"
+      },
+      {
+        "name": "DI2 PC unchanged scalar twnla_0_clip.oct",
+        "status": "passed"
+      },
+      {
+        "name": "DI2 PC fixed scalar edit twnla_0_clip.oct",
+        "status": "passed"
+      },
+      {
+        "name": "DI2 PC preserve other bytes twnla_0_clip.oct",
+        "status": "passed"
+      },
+      {
+        "name": "DI2 PC scalar undo twnla_0_clip.oct",
+        "status": "passed"
+      },
+      {
+        "name": "DI2 PC byte-exact flyingmonkey.oct",
+        "status": "passed"
+      },
+      {
+        "name": "DI2 PC unchanged scalar flyingmonkey.oct",
+        "status": "passed"
+      },
+      {
+        "name": "DI2 PC fixed scalar edit flyingmonkey.oct",
+        "status": "passed"
+      },
+      {
+        "name": "DI2 PC preserve other bytes flyingmonkey.oct",
+        "status": "passed"
+      },
+      {
+        "name": "DI2 PC scalar undo flyingmonkey.oct",
+        "status": "passed"
+      },
+      {
+        "name": "DI2 PC byte-exact wooden_destructable_gate_single.oct",
+        "status": "passed"
+      },
+      {
+        "name": "DI2 PC unchanged scalar wooden_destructable_gate_single.oct",
+        "status": "passed"
+      },
+      {
+        "name": "DI2 PC fixed scalar edit wooden_destructable_gate_single.oct",
+        "status": "passed"
+      },
+      {
+        "name": "DI2 PC preserve other bytes wooden_destructable_gate_single.oct",
+        "status": "passed"
+      },
+      {
+        "name": "DI2 PC scalar undo wooden_destructable_gate_single.oct",
+        "status": "passed"
+      },
+      {
+        "name": "DI2 PC byte-exact tbx_transition.oct",
+        "status": "passed"
+      },
+      {
+        "name": "DI2 PC unchanged scalar tbx_transition.oct",
+        "status": "passed"
+      },
+      {
+        "name": "DI2 PC fixed scalar edit tbx_transition.oct",
+        "status": "passed"
+      },
+      {
+        "name": "DI2 PC preserve other bytes tbx_transition.oct",
+        "status": "passed"
+      },
+      {
+        "name": "DI2 PC scalar undo tbx_transition.oct",
+        "status": "passed"
+      },
+      {
+        "name": "DI2 PC byte-exact tbx_transition.mer",
+        "status": "passed"
+      },
+      {
+        "name": "DI2 PC unchanged scalar tbx_transition.mer",
+        "status": "passed"
+      },
+      {
+        "name": "DI2 PC fixed scalar edit tbx_transition.mer",
+        "status": "passed"
+      },
+      {
+        "name": "DI2 PC preserve other bytes tbx_transition.mer",
+        "status": "passed"
+      },
+      {
+        "name": "DI2 PC scalar undo tbx_transition.mer",
+        "status": "passed"
+      },
+      {
+        "name": "DI2 PC byte-exact tbx_transition.merdebug",
+        "status": "passed"
+      },
+      {
+        "name": "DI2 PC unchanged scalar tbx_transition.merdebug",
+        "status": "passed"
+      },
+      {
+        "name": "DI2 PC fixed scalar edit tbx_transition.merdebug",
+        "status": "passed"
+      },
+      {
+        "name": "DI2 PC preserve other bytes tbx_transition.merdebug",
+        "status": "passed"
+      },
+      {
+        "name": "DI2 PC scalar undo tbx_transition.merdebug",
+        "status": "passed"
+      },
+      {
+        "name": "DI2 PC byte-exact tbx_wir_skydome.oct",
+        "status": "passed"
+      },
+      {
+        "name": "DI2 PC unchanged scalar tbx_wir_skydome.oct",
+        "status": "passed"
+      },
+      {
+        "name": "DI2 PC fixed scalar edit tbx_wir_skydome.oct",
+        "status": "passed"
+      },
+      {
+        "name": "DI2 PC preserve other bytes tbx_wir_skydome.oct",
+        "status": "passed"
+      },
+      {
+        "name": "DI2 PC scalar undo tbx_wir_skydome.oct",
+        "status": "passed"
+      },
+      {
+        "name": "DI3 PC byte-exact avg_hawkeye_pieces.oct",
+        "status": "passed"
+      },
+      {
+        "name": "DI3 PC unchanged scalar avg_hawkeye_pieces.oct",
+        "status": "passed"
+      },
+      {
+        "name": "DI3 PC fixed scalar edit avg_hawkeye_pieces.oct",
+        "status": "passed"
+      },
+      {
+        "name": "DI3 PC preserve other bytes avg_hawkeye_pieces.oct",
+        "status": "passed"
+      },
+      {
+        "name": "DI3 PC scalar undo avg_hawkeye_pieces.oct",
+        "status": "passed"
+      },
+      {
+        "name": "DI3 PC byte-exact aaa_test_scenesettingsref_in3.merdebug",
+        "status": "passed"
+      },
+      {
+        "name": "DI3 PC unchanged scalar aaa_test_scenesettingsref_in3.merdebug",
+        "status": "passed"
+      },
+      {
+        "name": "DI3 PC fixed scalar edit aaa_test_scenesettingsref_in3.merdebug",
+        "status": "passed"
+      },
+      {
+        "name": "DI3 PC preserve other bytes aaa_test_scenesettingsref_in3.merdebug",
+        "status": "passed"
+      },
+      {
+        "name": "DI3 PC scalar undo aaa_test_scenesettingsref_in3.merdebug",
+        "status": "passed"
+      },
+      {
+        "name": "DI3 PC byte-exact aaa_test_scenesettingsref_in3.oct",
+        "status": "passed"
+      },
+      {
+        "name": "DI3 PC unchanged scalar aaa_test_scenesettingsref_in3.oct",
+        "status": "passed"
+      },
+      {
+        "name": "DI3 PC fixed scalar edit aaa_test_scenesettingsref_in3.oct",
+        "status": "passed"
+      },
+      {
+        "name": "DI3 PC preserve other bytes aaa_test_scenesettingsref_in3.oct",
+        "status": "passed"
+      },
+      {
+        "name": "DI3 PC scalar undo aaa_test_scenesettingsref_in3.oct",
+        "status": "passed"
+      },
+      {
+        "name": "DI3 PC byte-exact aaa_test_scenesettingsref_in3.mer",
+        "status": "passed"
+      },
+      {
+        "name": "DI3 PC unchanged scalar aaa_test_scenesettingsref_in3.mer",
+        "status": "passed"
+      },
+      {
+        "name": "DI3 PC fixed scalar edit aaa_test_scenesettingsref_in3.mer",
+        "status": "passed"
+      },
+      {
+        "name": "DI3 PC preserve other bytes aaa_test_scenesettingsref_in3.mer",
+        "status": "passed"
+      },
+      {
+        "name": "DI3 PC scalar undo aaa_test_scenesettingsref_in3.mer",
+        "status": "passed"
+      },
+      {
+        "name": "DI3 PC byte-exact zoo_nick_popsicle.oct",
+        "status": "passed"
+      },
+      {
+        "name": "DI3 PC unchanged scalar zoo_nick_popsicle.oct",
+        "status": "passed"
+      },
+      {
+        "name": "DI3 PC fixed scalar edit zoo_nick_popsicle.oct",
+        "status": "passed"
+      },
+      {
+        "name": "DI3 PC preserve other bytes zoo_nick_popsicle.oct",
+        "status": "passed"
+      },
+      {
+        "name": "DI3 PC scalar undo zoo_nick_popsicle.oct",
+        "status": "passed"
+      },
+      {
+        "name": "DI3 PC byte-exact zonetransitions_mastera.oct",
+        "status": "passed"
+      },
+      {
+        "name": "DI3 PC unchanged scalar zonetransitions_mastera.oct",
+        "status": "passed"
+      },
+      {
+        "name": "DI3 PC fixed scalar edit zonetransitions_mastera.oct",
+        "status": "passed"
+      },
+      {
+        "name": "DI3 PC preserve other bytes zonetransitions_mastera.oct",
+        "status": "passed"
+      },
+      {
+        "name": "DI3 PC scalar undo zonetransitions_mastera.oct",
+        "status": "passed"
+      },
+      {
+        "name": "DI3 PC byte-exact zonetransitions_mastera.mer",
+        "status": "passed"
+      },
+      {
+        "name": "DI3 PC unchanged scalar zonetransitions_mastera.mer",
+        "status": "passed"
+      },
+      {
+        "name": "DI3 PC fixed scalar edit zonetransitions_mastera.mer",
+        "status": "passed"
+      },
+      {
+        "name": "DI3 PC preserve other bytes zonetransitions_mastera.mer",
+        "status": "passed"
+      },
+      {
+        "name": "DI3 PC scalar undo zonetransitions_mastera.mer",
+        "status": "passed"
+      },
+      {
+        "name": "DI3 PC byte-exact zonetransitions_mastera.merdebug",
+        "status": "passed"
+      },
+      {
+        "name": "DI3 PC unchanged scalar zonetransitions_mastera.merdebug",
+        "status": "passed"
+      },
+      {
+        "name": "DI3 PC fixed scalar edit zonetransitions_mastera.merdebug",
+        "status": "passed"
+      },
+      {
+        "name": "DI3 PC preserve other bytes zonetransitions_mastera.merdebug",
+        "status": "passed"
+      },
+      {
+        "name": "DI3 PC scalar undo zonetransitions_mastera.merdebug",
+        "status": "passed"
+      },
+      {
+        "name": "DI3 PC byte-exact tbx_zot_skydome.oct",
+        "status": "passed"
+      },
+      {
+        "name": "DI3 PC unchanged scalar tbx_zot_skydome.oct",
+        "status": "passed"
+      },
+      {
+        "name": "DI3 PC fixed scalar edit tbx_zot_skydome.oct",
+        "status": "passed"
+      },
+      {
+        "name": "DI3 PC preserve other bytes tbx_zot_skydome.oct",
+        "status": "passed"
+      },
+      {
+        "name": "DI3 PC scalar undo tbx_zot_skydome.oct",
+        "status": "passed"
+      },
+      {
+        "name": "Wii U console specimen byte-exact psx_grimm_pieces.oct",
+        "status": "passed"
+      },
+      {
+        "name": "Wii U console specimen unchanged scalar psx_grimm_pieces.oct",
+        "status": "passed"
+      },
+      {
+        "name": "Wii U console specimen fixed scalar edit psx_grimm_pieces.oct",
+        "status": "passed"
+      },
+      {
+        "name": "Wii U console specimen preserve other bytes psx_grimm_pieces.oct",
+        "status": "passed"
+      },
+      {
+        "name": "Wii U console specimen scalar undo psx_grimm_pieces.oct",
+        "status": "passed"
+      },
+      {
+        "name": "Wii U console specimen byte-exact psx_loc2_freighterconsole_debris.oct",
+        "status": "passed"
+      },
+      {
+        "name": "Wii U console specimen unchanged scalar psx_loc2_freighterconsole_debris.oct",
+        "status": "passed"
+      },
+      {
+        "name": "Wii U console specimen fixed scalar edit psx_loc2_freighterconsole_debris.oct",
+        "status": "passed"
+      },
+      {
+        "name": "Wii U console specimen preserve other bytes psx_loc2_freighterconsole_debris.oct",
+        "status": "passed"
+      },
+      {
+        "name": "Wii U console specimen scalar undo psx_loc2_freighterconsole_debris.oct",
+        "status": "passed"
+      },
+      {
+        "name": "DI1 PC byte-exact biped.bct",
+        "status": "passed"
+      },
+      {
+        "name": "DI1 PC byte-exact biped.oct",
+        "status": "passed"
+      },
+      {
+        "name": "DI1 PC unchanged scalar biped.oct",
+        "status": "passed"
+      },
+      {
+        "name": "DI1 PC fixed scalar edit biped.oct",
+        "status": "passed"
+      },
+      {
+        "name": "DI1 PC preserve other bytes biped.oct",
+        "status": "passed"
+      },
+      {
+        "name": "DI1 PC scalar undo biped.oct",
+        "status": "passed"
+      },
+      {
+        "name": "DI2 PC byte-exact biped.bct",
+        "status": "passed"
+      },
+      {
+        "name": "DI2 PC byte-exact biped.oct",
+        "status": "passed"
+      },
+      {
+        "name": "DI2 PC unchanged scalar biped.oct",
+        "status": "passed"
+      },
+      {
+        "name": "DI2 PC fixed scalar edit biped.oct",
+        "status": "passed"
+      },
+      {
+        "name": "DI2 PC preserve other bytes biped.oct",
+        "status": "passed"
+      },
+      {
+        "name": "DI2 PC scalar undo biped.oct",
+        "status": "passed"
+      },
+      {
+        "name": "DI3 PC byte-exact biped.oct",
+        "status": "passed"
+      },
+      {
+        "name": "DI3 PC unchanged scalar biped.oct",
+        "status": "passed"
+      },
+      {
+        "name": "DI3 PC fixed scalar edit biped.oct",
+        "status": "passed"
+      },
+      {
+        "name": "DI3 PC preserve other bytes biped.oct",
+        "status": "passed"
+      },
+      {
+        "name": "DI3 PC scalar undo biped.oct",
+        "status": "passed"
+      },
+      {
+        "name": "DI3 PC byte-exact characters/biped/biped.bct",
+        "status": "passed"
+      },
+      {
+        "name": "DI3 PC byte-exact characters/human/motions/human_gglider_proc_cntr_pose.oct",
+        "status": "passed"
+      },
+      {
+        "name": "DI3 PC unchanged scalar characters/human/motions/human_gglider_proc_cntr_pose.oct",
+        "status": "passed"
+      },
+      {
+        "name": "DI3 PC fixed scalar edit characters/human/motions/human_gglider_proc_cntr_pose.oct",
+        "status": "passed"
+      },
+      {
+        "name": "DI3 PC preserve other bytes characters/human/motions/human_gglider_proc_cntr_pose.oct",
+        "status": "passed"
+      },
+      {
+        "name": "DI3 PC scalar undo characters/human/motions/human_gglider_proc_cntr_pose.oct",
+        "status": "passed"
+      },
+      {
+        "name": "DI3 PC byte-exact characters/psx_enemies/motions/psx_strmtrp_shd_bm_shield_pose.oct",
+        "status": "passed"
+      },
+      {
+        "name": "DI3 PC unchanged scalar characters/psx_enemies/motions/psx_strmtrp_shd_bm_shield_pose.oct",
+        "status": "passed"
+      },
+      {
+        "name": "DI3 PC fixed scalar edit characters/psx_enemies/motions/psx_strmtrp_shd_bm_shield_pose.oct",
+        "status": "passed"
+      },
+      {
+        "name": "DI3 PC preserve other bytes characters/psx_enemies/motions/psx_strmtrp_shd_bm_shield_pose.oct",
+        "status": "passed"
+      },
+      {
+        "name": "DI3 PC scalar undo characters/psx_enemies/motions/psx_strmtrp_shd_bm_shield_pose.oct",
+        "status": "passed"
+      },
+      {
+        "name": "DI3 PC byte-exact characters/human/motions/human_rct_getupf.oct",
+        "status": "passed"
+      },
+      {
+        "name": "DI3 PC unchanged scalar characters/human/motions/human_rct_getupf.oct",
+        "status": "passed"
+      },
+      {
+        "name": "DI3 PC fixed scalar edit characters/human/motions/human_rct_getupf.oct",
+        "status": "passed"
+      },
+      {
+        "name": "DI3 PC preserve other bytes characters/human/motions/human_rct_getupf.oct",
+        "status": "passed"
+      },
+      {
+        "name": "DI3 PC scalar undo characters/human/motions/human_rct_getupf.oct",
+        "status": "passed"
+      },
+      {
+        "name": "DI3 PC byte-exact characters/tcw_anakin/motions/anakin_force_world_aim_forward.oct",
+        "status": "passed"
+      },
+      {
+        "name": "DI3 PC unchanged scalar characters/tcw_anakin/motions/anakin_force_world_aim_forward.oct",
+        "status": "passed"
+      },
+      {
+        "name": "DI3 PC fixed scalar edit characters/tcw_anakin/motions/anakin_force_world_aim_forward.oct",
+        "status": "passed"
+      },
+      {
+        "name": "DI3 PC preserve other bytes characters/tcw_anakin/motions/anakin_force_world_aim_forward.oct",
+        "status": "passed"
+      },
+      {
+        "name": "DI3 PC scalar undo characters/tcw_anakin/motions/anakin_force_world_aim_forward.oct",
+        "status": "passed"
+      },
+      {
+        "name": "DI3 PC byte-exact characters/gog_groot/motions/groot_crd_rarm_over_throw.oct",
+        "status": "passed"
+      },
+      {
+        "name": "DI3 PC unchanged scalar characters/gog_groot/motions/groot_crd_rarm_over_throw.oct",
+        "status": "passed"
+      },
+      {
+        "name": "DI3 PC fixed scalar edit characters/gog_groot/motions/groot_crd_rarm_over_throw.oct",
+        "status": "passed"
+      },
+      {
+        "name": "DI3 PC preserve other bytes characters/gog_groot/motions/groot_crd_rarm_over_throw.oct",
+        "status": "passed"
+      },
+      {
+        "name": "DI3 PC scalar undo characters/gog_groot/motions/groot_crd_rarm_over_throw.oct",
+        "status": "passed"
+      },
+      {
+        "name": "DI3 PC byte-exact characters/biped/motions/biped_cannon_mount.oct",
+        "status": "passed"
+      },
+      {
+        "name": "DI3 PC unchanged scalar characters/biped/motions/biped_cannon_mount.oct",
+        "status": "passed"
+      },
+      {
+        "name": "DI3 PC fixed scalar edit characters/biped/motions/biped_cannon_mount.oct",
+        "status": "passed"
+      },
+      {
+        "name": "DI3 PC preserve other bytes characters/biped/motions/biped_cannon_mount.oct",
+        "status": "passed"
+      },
+      {
+        "name": "DI3 PC scalar undo characters/biped/motions/biped_cannon_mount.oct",
+        "status": "passed"
+      },
+      {
+        "name": "DI3 PC byte-exact characters/biped/motions/biped_mnt_saddle_addsprint_back_rl.oct",
+        "status": "passed"
+      },
+      {
+        "name": "DI3 PC unchanged scalar characters/biped/motions/biped_mnt_saddle_addsprint_back_rl.oct",
+        "status": "passed"
+      },
+      {
+        "name": "DI3 PC fixed scalar edit characters/biped/motions/biped_mnt_saddle_addsprint_back_rl.oct",
+        "status": "passed"
+      },
+      {
+        "name": "DI3 PC preserve other bytes characters/biped/motions/biped_mnt_saddle_addsprint_back_rl.oct",
+        "status": "passed"
+      },
+      {
+        "name": "DI3 PC scalar undo characters/biped/motions/biped_mnt_saddle_addsprint_back_rl.oct",
+        "status": "passed"
+      },
+      {
+        "name": "DI3 PC byte-exact characters/tcw_yoda/motions/yoda_rct_block_start.oct",
+        "status": "passed"
+      },
+      {
+        "name": "DI3 PC unchanged scalar characters/tcw_yoda/motions/yoda_rct_block_start.oct",
+        "status": "passed"
+      },
+      {
+        "name": "DI3 PC fixed scalar edit characters/tcw_yoda/motions/yoda_rct_block_start.oct",
+        "status": "passed"
+      },
+      {
+        "name": "DI3 PC preserve other bytes characters/tcw_yoda/motions/yoda_rct_block_start.oct",
+        "status": "passed"
+      },
+      {
+        "name": "DI3 PC scalar undo characters/tcw_yoda/motions/yoda_rct_block_start.oct",
+        "status": "passed"
+      },
+      {
+        "name": "DI3 PC byte-exact characters/tcw_yoda/motions/yoda_atk_complex_combo_yyy.oct",
+        "status": "passed"
+      },
+      {
+        "name": "DI3 PC unchanged scalar characters/tcw_yoda/motions/yoda_atk_complex_combo_yyy.oct",
+        "status": "passed"
+      },
+      {
+        "name": "DI3 PC fixed scalar edit characters/tcw_yoda/motions/yoda_atk_complex_combo_yyy.oct",
+        "status": "passed"
+      },
+      {
+        "name": "DI3 PC preserve other bytes characters/tcw_yoda/motions/yoda_atk_complex_combo_yyy.oct",
+        "status": "passed"
+      },
+      {
+        "name": "DI3 PC scalar undo characters/tcw_yoda/motions/yoda_atk_complex_combo_yyy.oct",
+        "status": "passed"
+      },
+      {
+        "name": "DI3 PC byte-exact characters/biped/motions/biped_mnt_saddle_bls_rearup.oct",
+        "status": "passed"
+      },
+      {
+        "name": "DI3 PC unchanged scalar characters/biped/motions/biped_mnt_saddle_bls_rearup.oct",
+        "status": "passed"
+      },
+      {
+        "name": "DI3 PC fixed scalar edit characters/biped/motions/biped_mnt_saddle_bls_rearup.oct",
+        "status": "passed"
+      },
+      {
+        "name": "DI3 PC preserve other bytes characters/biped/motions/biped_mnt_saddle_bls_rearup.oct",
+        "status": "passed"
+      },
+      {
+        "name": "DI3 PC scalar undo characters/biped/motions/biped_mnt_saddle_bls_rearup.oct",
+        "status": "passed"
+      },
+      {
+        "name": "DI3 PC byte-exact characters/human/motions/human_atk_block_loop_add.oct",
+        "status": "passed"
+      },
+      {
+        "name": "DI3 PC unchanged scalar characters/human/motions/human_atk_block_loop_add.oct",
+        "status": "passed"
+      },
+      {
+        "name": "DI3 PC fixed scalar edit characters/human/motions/human_atk_block_loop_add.oct",
+        "status": "passed"
+      },
+      {
+        "name": "DI3 PC preserve other bytes characters/human/motions/human_atk_block_loop_add.oct",
+        "status": "passed"
+      },
+      {
+        "name": "DI3 PC scalar undo characters/human/motions/human_atk_block_loop_add.oct",
+        "status": "passed"
+      },
+      {
+        "name": "DI3 PC byte-exact characters/biped/motions/biped_crd_rarm_slammed_air.oct",
+        "status": "passed"
+      },
+      {
+        "name": "DI3 PC unchanged scalar characters/biped/motions/biped_crd_rarm_slammed_air.oct",
+        "status": "passed"
+      },
+      {
+        "name": "DI3 PC fixed scalar edit characters/biped/motions/biped_crd_rarm_slammed_air.oct",
+        "status": "passed"
+      },
+      {
+        "name": "DI3 PC preserve other bytes characters/biped/motions/biped_crd_rarm_slammed_air.oct",
+        "status": "passed"
+      },
+      {
+        "name": "DI3 PC scalar undo characters/biped/motions/biped_crd_rarm_slammed_air.oct",
+        "status": "passed"
+      },
+      {
+        "name": "DI3 PC byte-exact tcw_yoda.bent",
+        "status": "passed"
+      },
+      {
+        "name": "DI3 PC unchanged scalar tcw_yoda.bent",
+        "status": "passed"
+      },
+      {
+        "name": "DI3 PC fixed scalar edit tcw_yoda.bent",
+        "status": "passed"
+      },
+      {
+        "name": "DI3 PC preserve other bytes tcw_yoda.bent",
+        "status": "passed"
+      },
+      {
+        "name": "DI3 PC scalar undo tcw_yoda.bent",
+        "status": "passed"
+      },
+      {
+        "name": "DI3 PC byte-exact characters/psx_enemies/motions/psx_strmtrp_shd_bm_shield_pose.oct",
+        "status": "passed"
+      },
+      {
+        "name": "DI3 PC unchanged scalar characters/psx_enemies/motions/psx_strmtrp_shd_bm_shield_pose.oct",
+        "status": "passed"
+      },
+      {
+        "name": "DI3 PC fixed scalar edit characters/psx_enemies/motions/psx_strmtrp_shd_bm_shield_pose.oct",
+        "status": "passed"
+      },
+      {
+        "name": "DI3 PC preserve other bytes characters/psx_enemies/motions/psx_strmtrp_shd_bm_shield_pose.oct",
+        "status": "passed"
+      },
+      {
+        "name": "DI3 PC scalar undo characters/psx_enemies/motions/psx_strmtrp_shd_bm_shield_pose.oct",
+        "status": "passed"
+      },
+      {
+        "name": "DI3 PC byte-exact characters/biped/motions/biped_mnt_seat_impct_lft_add.oct",
+        "status": "passed"
+      },
+      {
+        "name": "DI3 PC unchanged scalar characters/biped/motions/biped_mnt_seat_impct_lft_add.oct",
+        "status": "passed"
+      },
+      {
+        "name": "DI3 PC fixed scalar edit characters/biped/motions/biped_mnt_seat_impct_lft_add.oct",
+        "status": "passed"
+      },
+      {
+        "name": "DI3 PC preserve other bytes characters/biped/motions/biped_mnt_seat_impct_lft_add.oct",
+        "status": "passed"
+      },
+      {
+        "name": "DI3 PC scalar undo characters/biped/motions/biped_mnt_seat_impct_lft_add.oct",
+        "status": "passed"
+      },
+      {
+        "name": "DI3 PC byte-exact characters/gog_groot/motions/groot_crd_rarm_over_throw.oct",
+        "status": "passed"
+      },
+      {
+        "name": "DI3 PC unchanged scalar characters/gog_groot/motions/groot_crd_rarm_over_throw.oct",
+        "status": "passed"
+      },
+      {
+        "name": "DI3 PC fixed scalar edit characters/gog_groot/motions/groot_crd_rarm_over_throw.oct",
+        "status": "passed"
+      },
+      {
+        "name": "DI3 PC preserve other bytes characters/gog_groot/motions/groot_crd_rarm_over_throw.oct",
+        "status": "passed"
+      },
+      {
+        "name": "DI3 PC scalar undo characters/gog_groot/motions/groot_crd_rarm_over_throw.oct",
+        "status": "passed"
+      },
+      {
+        "name": "DI3 PC byte-exact characters/class_herosmall/motions/herosm_hvr_mount_land.oct",
+        "status": "passed"
+      },
+      {
+        "name": "DI3 PC unchanged scalar characters/class_herosmall/motions/herosm_hvr_mount_land.oct",
+        "status": "passed"
+      },
+      {
+        "name": "DI3 PC fixed scalar edit characters/class_herosmall/motions/herosm_hvr_mount_land.oct",
+        "status": "passed"
+      },
+      {
+        "name": "DI3 PC preserve other bytes characters/class_herosmall/motions/herosm_hvr_mount_land.oct",
+        "status": "passed"
+      },
+      {
+        "name": "DI3 PC scalar undo characters/class_herosmall/motions/herosm_hvr_mount_land.oct",
+        "status": "passed"
+      },
+      {
+        "name": "DI3 PC byte-exact characters/biped/motions/biped_mnt_saddle_addsprint_back_rl.oct",
+        "status": "passed"
+      },
+      {
+        "name": "DI3 PC unchanged scalar characters/biped/motions/biped_mnt_saddle_addsprint_back_rl.oct",
+        "status": "passed"
+      },
+      {
+        "name": "DI3 PC fixed scalar edit characters/biped/motions/biped_mnt_saddle_addsprint_back_rl.oct",
+        "status": "passed"
+      },
+      {
+        "name": "DI3 PC preserve other bytes characters/biped/motions/biped_mnt_saddle_addsprint_back_rl.oct",
+        "status": "passed"
+      },
+      {
+        "name": "DI3 PC scalar undo characters/biped/motions/biped_mnt_saddle_addsprint_back_rl.oct",
+        "status": "passed"
+      },
+      {
+        "name": "DI3 PC byte-exact characters/class_herosmall/motions/herosm_rct_stmb_lower_l_sml_add.oct",
+        "status": "passed"
+      },
+      {
+        "name": "DI3 PC unchanged scalar characters/class_herosmall/motions/herosm_rct_stmb_lower_l_sml_add.oct",
+        "status": "passed"
+      },
+      {
+        "name": "DI3 PC fixed scalar edit characters/class_herosmall/motions/herosm_rct_stmb_lower_l_sml_add.oct",
+        "status": "passed"
+      },
+      {
+        "name": "DI3 PC preserve other bytes characters/class_herosmall/motions/herosm_rct_stmb_lower_l_sml_add.oct",
+        "status": "passed"
+      },
+      {
+        "name": "DI3 PC scalar undo characters/class_herosmall/motions/herosm_rct_stmb_lower_l_sml_add.oct",
+        "status": "passed"
+      },
+      {
+        "name": "DI3 PC byte-exact characters/class_herosmall/motions/herosm_wall_ldgr_clamber_fast.oct",
+        "status": "passed"
+      },
+      {
+        "name": "DI3 PC unchanged scalar characters/class_herosmall/motions/herosm_wall_ldgr_clamber_fast.oct",
+        "status": "passed"
+      },
+      {
+        "name": "DI3 PC fixed scalar edit characters/class_herosmall/motions/herosm_wall_ldgr_clamber_fast.oct",
+        "status": "passed"
+      },
+      {
+        "name": "DI3 PC preserve other bytes characters/class_herosmall/motions/herosm_wall_ldgr_clamber_fast.oct",
+        "status": "passed"
+      },
+      {
+        "name": "DI3 PC scalar undo characters/class_herosmall/motions/herosm_wall_ldgr_clamber_fast.oct",
+        "status": "passed"
+      },
+      {
+        "name": "DI3 PC byte-exact characters/class_herosmall/motions/herosm_cp_glide.oct",
+        "status": "passed"
+      },
+      {
+        "name": "DI3 PC unchanged scalar characters/class_herosmall/motions/herosm_cp_glide.oct",
+        "status": "passed"
+      },
+      {
+        "name": "DI3 PC fixed scalar edit characters/class_herosmall/motions/herosm_cp_glide.oct",
+        "status": "passed"
+      },
+      {
+        "name": "DI3 PC preserve other bytes characters/class_herosmall/motions/herosm_cp_glide.oct",
+        "status": "passed"
+      },
+      {
+        "name": "DI3 PC scalar undo characters/class_herosmall/motions/herosm_cp_glide.oct",
+        "status": "passed"
+      },
+      {
+        "name": "DI3 PC byte-exact characters/biped/motions/biped_mnt_ride_impct_bck_add.oct",
+        "status": "passed"
+      },
+      {
+        "name": "DI3 PC unchanged scalar characters/biped/motions/biped_mnt_ride_impct_bck_add.oct",
+        "status": "passed"
+      },
+      {
+        "name": "DI3 PC fixed scalar edit characters/biped/motions/biped_mnt_ride_impct_bck_add.oct",
+        "status": "passed"
+      },
+      {
+        "name": "DI3 PC preserve other bytes characters/biped/motions/biped_mnt_ride_impct_bck_add.oct",
+        "status": "passed"
+      },
+      {
+        "name": "DI3 PC scalar undo characters/biped/motions/biped_mnt_ride_impct_bck_add.oct",
+        "status": "passed"
+      },
+      {
+        "name": "DI3 PC byte-exact characters/class_herosmall/motions/herosm_jp_hover.oct",
+        "status": "passed"
+      },
+      {
+        "name": "DI3 PC unchanged scalar characters/class_herosmall/motions/herosm_jp_hover.oct",
+        "status": "passed"
+      },
+      {
+        "name": "DI3 PC fixed scalar edit characters/class_herosmall/motions/herosm_jp_hover.oct",
+        "status": "passed"
+      },
+      {
+        "name": "DI3 PC preserve other bytes characters/class_herosmall/motions/herosm_jp_hover.oct",
+        "status": "passed"
+      },
+      {
+        "name": "DI3 PC scalar undo characters/class_herosmall/motions/herosm_jp_hover.oct",
+        "status": "passed"
+      },
+      {
+        "name": "DI3 PC byte-exact characters/class_herosmall/motions/herosm_bm_walklf.oct",
+        "status": "passed"
+      },
+      {
+        "name": "DI3 PC unchanged scalar characters/class_herosmall/motions/herosm_bm_walklf.oct",
+        "status": "passed"
+      },
+      {
+        "name": "DI3 PC fixed scalar edit characters/class_herosmall/motions/herosm_bm_walklf.oct",
+        "status": "passed"
+      },
+      {
+        "name": "DI3 PC preserve other bytes characters/class_herosmall/motions/herosm_bm_walklf.oct",
+        "status": "passed"
+      },
+      {
+        "name": "DI3 PC scalar undo characters/class_herosmall/motions/herosm_bm_walklf.oct",
+        "status": "passed"
+      },
+      {
+        "name": "DI3 PC byte-exact characters/class_herosmall/motions/herosm_wall_ldgr_corner.oct",
+        "status": "passed"
+      },
+      {
+        "name": "DI3 PC unchanged scalar characters/class_herosmall/motions/herosm_wall_ldgr_corner.oct",
+        "status": "passed"
+      },
+      {
+        "name": "DI3 PC fixed scalar edit characters/class_herosmall/motions/herosm_wall_ldgr_corner.oct",
+        "status": "passed"
+      },
+      {
+        "name": "DI3 PC preserve other bytes characters/class_herosmall/motions/herosm_wall_ldgr_corner.oct",
+        "status": "passed"
+      },
+      {
+        "name": "DI3 PC scalar undo characters/class_herosmall/motions/herosm_wall_ldgr_corner.oct",
+        "status": "passed"
+      },
+      {
+        "name": "DI3 PC byte-exact avg_hawkeye.bent",
+        "status": "passed"
+      },
+      {
+        "name": "DI3 PC unchanged scalar avg_hawkeye.bent",
+        "status": "passed"
+      },
+      {
+        "name": "DI3 PC fixed scalar edit avg_hawkeye.bent",
+        "status": "passed"
+      },
+      {
+        "name": "DI3 PC preserve other bytes avg_hawkeye.bent",
+        "status": "passed"
+      },
+      {
+        "name": "DI3 PC scalar undo avg_hawkeye.bent",
+        "status": "passed"
+      }
+    ]
+  },
+  "upstreamOracle": {
+    "samples": 62,
+    "matched": 62,
+    "failures": []
+  },
+  "regression": {
+    "archiveProfiles": 205,
+    "commaBeef": "passed",
+    "archiveUi": "passed",
+    "archiveEditor": 147,
+    "formatUi": "passed",
+    "tupleUi": "passed",
+    "gateway": 15,
+    "nativeRegistry": 401,
+    "characterBuilder": "passed"
+  },
+  "originalAssetsReadOnly": true,
+  "runtimeModifiedAssetLoad": "unverified"
+}

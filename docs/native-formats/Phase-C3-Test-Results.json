@@ -1,0 +1,265 @@
+{
+  "phase": "C.3",
+  "status": "passed for canonical container-free DICT",
+  "build": {
+    "configuration": "Release",
+    "warnings": 0,
+    "errors": 0
+  },
+  "originalAssetSweep": {
+    "checks": 1904,
+    "originals": 976,
+    "canonical": 945,
+    "failed": 31,
+    "archiveFailures": 0,
+    "names": 6713890,
+    "changed": 945,
+    "outcomes": [
+      {
+        "game": 1,
+        "archive": "lang.zip",
+        "parsed": 0,
+        "exact": 0,
+        "errors": 31,
+        "matchedNames": 0,
+        "edits": 0
+      },
+      {
+        "game": 1,
+        "archive": "ca.zip",
+        "parsed": 27,
+        "exact": 27,
+        "errors": 0,
+        "matchedNames": 69900,
+        "edits": 27
+      },
+      {
+        "game": 1,
+        "archive": "in.zip",
+        "parsed": 27,
+        "exact": 27,
+        "errors": 0,
+        "matchedNames": 68417,
+        "edits": 27
+      },
+      {
+        "game": 1,
+        "archive": "lr.zip",
+        "parsed": 27,
+        "exact": 27,
+        "errors": 0,
+        "matchedNames": 58428,
+        "edits": 27
+      },
+      {
+        "game": 1,
+        "archive": "main.zip",
+        "parsed": 27,
+        "exact": 27,
+        "errors": 0,
+        "matchedNames": 254457,
+        "edits": 27
+      },
+      {
+        "game": 1,
+        "archive": "mu.zip",
+        "parsed": 27,
+        "exact": 27,
+        "errors": 0,
+        "matchedNames": 65825,
+        "edits": 27
+      },
+      {
+        "game": 1,
+        "archive": "pi.zip",
+        "parsed": 27,
+        "exact": 27,
+        "errors": 0,
+        "matchedNames": 57159,
+        "edits": 27
+      },
+      {
+        "game": 1,
+        "archive": "tb.zip",
+        "parsed": 27,
+        "exact": 27,
+        "errors": 0,
+        "matchedNames": 232635,
+        "edits": 27
+      },
+      {
+        "game": 1,
+        "archive": "ts.zip",
+        "parsed": 27,
+        "exact": 27,
+        "errors": 0,
+        "matchedNames": 90153,
+        "edits": 27
+      },
+      {
+        "game": 2,
+        "archive": "avg.zip",
+        "parsed": 43,
+        "exact": 43,
+        "errors": 0,
+        "matchedNames": 17048,
+        "edits": 43
+      },
+      {
+        "game": 2,
+        "archive": "gog.zip",
+        "parsed": 43,
+        "exact": 43,
+        "errors": 0,
+        "matchedNames": 19528,
+        "edits": 43
+      },
+      {
+        "game": 2,
+        "archive": "main.zip",
+        "parsed": 43,
+        "exact": 43,
+        "errors": 0,
+        "matchedNames": 1092966,
+        "edits": 43
+      },
+      {
+        "game": 2,
+        "archive": "meta.zip",
+        "parsed": 43,
+        "exact": 43,
+        "errors": 0,
+        "matchedNames": 4171,
+        "edits": 43
+      },
+      {
+        "game": 2,
+        "archive": "spd.zip",
+        "parsed": 43,
+        "exact": 43,
+        "errors": 0,
+        "matchedNames": 14311,
+        "edits": 43
+      },
+      {
+        "game": 2,
+        "archive": "tb.zip",
+        "parsed": 43,
+        "exact": 43,
+        "errors": 0,
+        "matchedNames": 349477,
+        "edits": 43
+      },
+      {
+        "game": 3,
+        "archive": "atvremote.zip",
+        "parsed": 32,
+        "exact": 32,
+        "errors": 0,
+        "matchedNames": 2720,
+        "edits": 32
+      },
+      {
+        "game": 3,
+        "archive": "emp.zip",
+        "parsed": 50,
+        "exact": 50,
+        "errors": 0,
+        "matchedNames": 129890,
+        "edits": 50
+      },
+      {
+        "game": 3,
+        "archive": "main.zip",
+        "parsed": 58,
+        "exact": 58,
+        "errors": 0,
+        "matchedNames": 2166126,
+        "edits": 58
+      },
+      {
+        "game": 3,
+        "archive": "mba.zip",
+        "parsed": 50,
+        "exact": 50,
+        "errors": 0,
+        "matchedNames": 211767,
+        "edits": 50
+      },
+      {
+        "game": 3,
+        "archive": "meta.zip",
+        "parsed": 50,
+        "exact": 50,
+        "errors": 0,
+        "matchedNames": 10329,
+        "edits": 50
+      },
+      {
+        "game": 3,
+        "archive": "out.zip",
+        "parsed": 50,
+        "exact": 50,
+        "errors": 0,
+        "matchedNames": 73946,
+        "edits": 50
+      },
+      {
+        "game": 3,
+        "archive": "plala_supp.zip",
+        "parsed": 9,
+        "exact": 9,
+        "errors": 0,
+        "matchedNames": 25038,
+        "edits": 9
+      },
+      {
+        "game": 3,
+        "archive": "psx_01.zip",
+        "parsed": 57,
+        "exact": 57,
+        "errors": 0,
+        "matchedNames": 157092,
+        "edits": 57
+      },
+      {
+        "game": 3,
+        "archive": "spd.zip",
+        "parsed": 4,
+        "exact": 4,
+        "errors": 0,
+        "matchedNames": 0,
+        "edits": 4
+      },
+      {
+        "game": 3,
+        "archive": "tb.zip",
+        "parsed": 61,
+        "exact": 61,
+        "errors": 0,
+        "matchedNames": 1409925,
+        "edits": 61
+      },
+      {
+        "game": 3,
+        "archive": "tcw.zip",
+        "parsed": 50,
+        "exact": 50,
+        "errors": 0,
+        "matchedNames": 132582,
+        "edits": 50
+      }
+    ]
+  },
+  "finalSyntheticChecks": 17,
+  "registryChecks": 397,
+  "ui": {
+    "tuple": "passed",
+    "archive": "passed",
+    "format": "passed",
+    "dictionary": "passed"
+  },
+  "excludedReason": "DI1 lang.zip optional container count of one",
+  "originalAssetsReadOnly": true,
+  "runtimeModifiedAssetLoad": "unverified"
+}

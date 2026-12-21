@@ -32,9 +32,12 @@ public static class Lua51StringEditor
                 throw new InvalidDataException("Expected standard Lua 5.1 compiled bytecode.");
             if (bytes[6] > 1 || bytes[7] != 4 || bytes[9] != 4 ||
                 bytes[8] is not (4 or 8) || bytes[10] is not (4 or 8) ||
-                bytes[11] != 0) throw new NotSupportedException("Unsupported Lua 5.1 header layout.");
+                bytes[11] != 0)
+                throw new NotSupportedException("Unsupported Lua 5.1 header layout.");
             little = bytes[6] == 1;
-            integerSize = bytes[7]; sizeT = bytes[8]; numberSize = bytes[10];
+            integerSize = bytes[7];
+            sizeT = bytes[8];
+            numberSize = bytes[10];
             position = 12;
         }
 
@@ -58,7 +61,8 @@ public static class Lua51StringEditor
         private int Count()
         {
             ulong value = Unsigned(integerSize);
-            if (value > 1_000_000) throw new InvalidDataException("Unreasonably large Lua record count.");
+            if (value > 1_000_000)
+                throw new InvalidDataException("Unreasonably large Lua record count.");
             return checked((int)value);
         }
 
@@ -67,7 +71,8 @@ public static class Lua51StringEditor
             int sizeFieldOffset = position;
             ulong n = Unsigned(sizeT);
             int payloadOffset = position;
-            if (n == 0) return (sizeFieldOffset, payloadOffset, 0, null);
+            if (n == 0)
+                return (sizeFieldOffset, payloadOffset, 0, null);
             if (n > 16 * 1024 * 1024 || n > (ulong)(data.Length - position))
                 throw new InvalidDataException("Invalid Lua string length.");
             int size = (int)n;
@@ -93,9 +98,14 @@ public static class Lua51StringEditor
                 byte tag = data[constantOffset];
                 switch (tag)
                 {
-                    case 0: break;
-                    case 1: Skip(1); break;
-                    case 3: Skip(numberSize); break;
+                    case 0:
+                        break;
+                    case 1:
+                        Skip(1);
+                        break;
+                    case 3:
+                        Skip(numberSize);
+                        break;
                     case 4:
                         var item = ReadString();
                         if (item.Value == null)
@@ -103,12 +113,14 @@ public static class Lua51StringEditor
                         Entries.Add(new Entry(constantOffset, item.PayloadOffset, item.Length,
                             item.Offset, sizeT, path, i, item.Value));
                         break;
-                    default: throw new InvalidDataException($"Unknown Lua constant tag: {tag}.");
+                    default:
+                        throw new InvalidDataException($"Unknown Lua constant tag: {tag}.");
                 }
             }
 
             int children = Count();
-            for (int i = 0; i < children; i++) Prototype(path + "/" + i, depth + 1);
+            for (int i = 0; i < children; i++)
+                Prototype(path + "/" + i, depth + 1);
             Skip((long)Count() * integerSize); // source lines
             int locals = Count();
             for (int i = 0; i < locals; i++)
@@ -117,7 +129,8 @@ public static class Lua51StringEditor
                 Skip(integerSize * 2);
             }
             int upvalues = Count();
-            for (int i = 0; i < upvalues; i++) ReadString();
+            for (int i = 0; i < upvalues; i++)
+                ReadString();
         }
 
         internal List<Entry> Run()
@@ -167,7 +180,8 @@ public static class Lua51StringEditor
             for (int i = 0; i < old.SizeFieldWidth; i++)
                 patched[old.SizeFieldWidth - 1 - i] = (byte)(length >> (8 * i));
             bool littleEndian = original[6] == 1;
-            if (littleEndian) Array.Reverse(patched, 0, old.SizeFieldWidth);
+            if (littleEndian)
+                Array.Reverse(patched, 0, old.SizeFieldWidth);
             payload.CopyTo(patched.AsSpan(old.SizeFieldWidth));
             int sectionStart = old.SizeFieldOffset;
             int oldSectionLength = old.SizeFieldWidth + old.ByteCount + 1;

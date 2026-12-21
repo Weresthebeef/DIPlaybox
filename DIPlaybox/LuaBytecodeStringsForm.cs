@@ -11,8 +11,12 @@ public sealed class LuaBytecodeStringsForm : Form
 {
     private readonly DataGridView grid = new()
     {
-        Dock = DockStyle.Fill, ReadOnly = true, SelectionMode = DataGridViewSelectionMode.FullRowSelect,
-        MultiSelect = false, AllowUserToAddRows = false, AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.None
+        Dock = DockStyle.Fill,
+        ReadOnly = true,
+        SelectionMode = DataGridViewSelectionMode.FullRowSelect,
+        MultiSelect = false,
+        AllowUserToAddRows = false,
+        AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.None
     };
     private readonly TextBox filter = new() { Width = 260, PlaceholderText = "Filter bytecode constants..." };
     private readonly TextBox ciphertext = new() { Dock = DockStyle.Fill, Multiline = true, ScrollBars = ScrollBars.Vertical };
@@ -28,7 +32,9 @@ public sealed class LuaBytecodeStringsForm : Form
     public LuaBytecodeStringsForm(string? initialFile = null)
     {
         Text = "DI Playbox — Native Lua 5.1 Bytecode String Editor";
-        Width = 1200; Height = 790; StartPosition = FormStartPosition.CenterParent;
+        Width = 1200;
+        Height = 790;
+        StartPosition = FormStartPosition.CenterParent;
         var bar = new FlowLayoutPanel { Dock = DockStyle.Top, Height = 44, AutoScroll = true, WrapContents = false };
         AddButton(bar, "Open compiled Lua", (_, _) => PickOpen());
         AddButton(bar, "Browse DI2 characters", (_, _) => BrowseRecords());
@@ -72,16 +78,20 @@ public sealed class LuaBytecodeStringsForm : Form
         var split = new SplitContainer { Dock = DockStyle.Fill, Orientation = Orientation.Horizontal, SplitterDistance = 380 };
         split.Panel1.Controls.Add(grid);
         split.Panel2.Controls.Add(detail);
-        Controls.Add(split); Controls.Add(status); Controls.Add(bar);
+        Controls.Add(split);
+        Controls.Add(status);
+        Controls.Add(bar);
         status.Text = "DI2 uses a candidate record IV. Only verified decoded values are editable; always test a copy.";
-        if (!string.IsNullOrEmpty(initialFile)) Shown += (_, _) => LoadFile(initialFile);
+        if (!string.IsNullOrEmpty(initialFile))
+            Shown += (_, _) => LoadFile(initialFile);
     }
 
     private static Control Pane(string caption, Control editor)
     {
         var panel = new Panel { Dock = DockStyle.Fill, Padding = new Padding(3) };
         var label = new Label { Text = caption, Dock = DockStyle.Top, Height = 24 };
-        panel.Controls.Add(editor); panel.Controls.Add(label);
+        panel.Controls.Add(editor);
+        panel.Controls.Add(label);
         return panel;
     }
     private static void AddButton(Control control, string label, EventHandler clicked)
@@ -93,12 +103,17 @@ public sealed class LuaBytecodeStringsForm : Form
 
     private void BrowseRecords()
     {
-        if (original == null) { MessageBox.Show(this, "Open a compiled gateway.lua first."); return; }
+        if (original == null)
+        {
+            MessageBox.Show(this, "Open a compiled gateway.lua first.");
+            return;
+        }
         try
         {
             var records = GatewayDi2Registry.Extract(original, decodedDi2);
             using var dialog = new GatewayDi2BrowserForm(records);
-            if (dialog.ShowDialog(this) != DialogResult.OK || dialog.SelectedConstantOffset == null) return;
+            if (dialog.ShowDialog(this) != DialogResult.OK || dialog.SelectedConstantOffset == null)
+                return;
             filter.Clear();
             foreach (DataGridViewRow row in grid.Rows)
             {
@@ -124,7 +139,8 @@ public sealed class LuaBytecodeStringsForm : Form
     private void PickOpen()
     {
         using var dialog = new OpenFileDialog { Filter = "Compiled Lua|*.lua;*.luac|All files|*.*" };
-        if (dialog.ShowDialog(this) == DialogResult.OK) LoadFile(dialog.FileName);
+        if (dialog.ShowDialog(this) == DialogResult.OK)
+            LoadFile(dialog.FileName);
     }
     private void LoadFile(string path)
     {
@@ -132,7 +148,11 @@ public sealed class LuaBytecodeStringsForm : Form
         {
             byte[] raw = File.ReadAllBytes(path);
             var found = Lua51StringEditor.Inspect(raw);
-            inputFile = path; original = raw; entries = found; pending.Clear(); decodedDi2.Clear();
+            inputFile = path;
+            original = raw;
+            entries = found;
+            pending.Clear();
+            decodedDi2.Clear();
             foreach (var e in found)
                 if (GatewayDi2Codec.TryDecode(e.Value, out var value) && value != null && GatewayDi2Codec.Verify(e.Value, value))
                     decodedDi2[e.ConstantOffset] = value;
@@ -143,7 +163,8 @@ public sealed class LuaBytecodeStringsForm : Form
     }
     private Lua51StringEditor.Entry? Selected()
     {
-        if (grid.SelectedRows.Count != 1 || grid.SelectedRows[0].Tag is not Lua51StringEditor.Entry e) return null;
+        if (grid.SelectedRows.Count != 1 || grid.SelectedRows[0].Tag is not Lua51StringEditor.Entry e)
+            return null;
         return e;
     }
     private void Render()
@@ -164,12 +185,14 @@ public sealed class LuaBytecodeStringsForm : Form
                 $"[IV #{currentDecoded.Record}] {currentDecoded.Display}";
             if (filter.TextLength != 0 && !preview.Contains(filter.Text, StringComparison.OrdinalIgnoreCase)
                 && !decodedLabel.Contains(filter.Text, StringComparison.OrdinalIgnoreCase)
-                && !e.Prototype.Contains(filter.Text, StringComparison.OrdinalIgnoreCase)) continue;
+                && !e.Prototype.Contains(filter.Text, StringComparison.OrdinalIgnoreCase))
+                continue;
             int row = grid.Rows.Add($"0x{e.ConstantOffset:X8}", e.Prototype, e.Index, bytes.Length,
                 (pending.ContainsKey(e.ConstantOffset) ? "* " : "") + preview[..Math.Min(preview.Length, 150)],
                 profile.SelectedIndex == 0 ? decodedLabel : "(DI3 requires manual decrypt)");
             grid.Rows[row].Tag = e;
-            if (keep == e.ConstantOffset) grid.Rows[row].Selected = true;
+            if (keep == e.ConstantOffset)
+                grid.Rows[row].Selected = true;
         }
         status.Text = $"{entries.Count:N0} constants | {decodedDi2.Count:N0} uniquely decoded DI2 entries | {pending.Count:N0} staged changes. Export writes a separate file.";
     }
@@ -177,7 +200,8 @@ public sealed class LuaBytecodeStringsForm : Form
     private void ShowSelection()
     {
         var entry = Selected();
-        if (entry == null) return;
+        if (entry == null)
+            return;
         byte[] value = pending.TryGetValue(entry.ConstantOffset, out var patch) ? patch : entry.Value;
         ciphertext.Text = Convert.ToHexString(value);
         if (profile.SelectedIndex == 0 && decodedDi2.TryGetValue(entry.ConstantOffset, out var decoded))
@@ -185,12 +209,17 @@ public sealed class LuaBytecodeStringsForm : Form
                 && GatewayDi2Codec.TryDecode(staged, out var replacement)
                 && replacement?.Record == decoded.Record
                     ? replacement.Display : decoded.Display;
-        else cleartext.Clear();
+        else
+            cleartext.Clear();
     }
     private void ReplaceSelected()
     {
         var entry = Selected();
-        if (entry == null) { MessageBox.Show(this, "Select a Lua constant first."); return; }
+        if (entry == null)
+        {
+            MessageBox.Show(this, "Select a Lua constant first.");
+            return;
+        }
         try
         {
             byte[] raw = GatewayStringCodec.ParseCiphertext(ciphertext.Text);
@@ -202,8 +231,10 @@ public sealed class LuaBytecodeStringsForm : Form
                 if (!raw.AsSpan().SequenceEqual(expected))
                     throw new InvalidOperationException("New encrypted bytes do not match the expected DI2 record-IV encryption. Use Encrypt readable text first.");
             }
-            if (raw.AsSpan().SequenceEqual(entry.Value)) pending.Remove(entry.ConstantOffset);
-            else pending[entry.ConstantOffset] = raw;
+            if (raw.AsSpan().SequenceEqual(entry.Value))
+                pending.Remove(entry.ConstantOffset);
+            else
+                pending[entry.ConstantOffset] = raw;
             Render();
         }
         catch (Exception ex) { Error(ex); }
@@ -224,7 +255,8 @@ public sealed class LuaBytecodeStringsForm : Form
                     throw new InvalidOperationException("Ciphertext differs from the selected original. Clear edits first.");
                 cleartext.Text = decoded.Display;
             }
-            else cleartext.Text = GatewayStringCodec.Describe(GatewayStringCodec.Decrypt(raw));
+            else
+                cleartext.Text = GatewayStringCodec.Describe(GatewayStringCodec.Decrypt(raw));
         }
         catch (Exception ex) { Error(ex); }
     }
@@ -239,24 +271,35 @@ public sealed class LuaBytecodeStringsForm : Form
                     throw new InvalidOperationException("Select an unambiguously decoded DI2 value.");
                 ciphertext.Text = Convert.ToHexString(GatewayDi2Codec.Encrypt(decoded, cleartext.Text));
             }
-            else ciphertext.Text = Convert.ToHexString(GatewayStringCodec.EncryptString(cleartext.Text));
+            else
+                ciphertext.Text = Convert.ToHexString(GatewayStringCodec.EncryptString(cleartext.Text));
         }
         catch (Exception ex) { Error(ex); }
     }
     private void Export()
     {
-        if (original == null || inputFile == null) { MessageBox.Show(this, "Open a Lua file first."); return; }
-        if (pending.Count == 0) { MessageBox.Show(this, "No changes staged."); return; }
+        if (original == null || inputFile == null)
+        {
+            MessageBox.Show(this, "Open a Lua file first.");
+            return;
+        }
+        if (pending.Count == 0)
+        {
+            MessageBox.Show(this, "No changes staged.");
+            return;
+        }
         using var dialog = new SaveFileDialog
         {
             FileName = Path.GetFileNameWithoutExtension(inputFile) + "_patched.lua",
             Filter = "Compiled Lua|*.lua;*.luac|All files|*.*",
             OverwritePrompt = true
         };
-        if (dialog.ShowDialog(this) != DialogResult.OK) return;
+        if (dialog.ShowDialog(this) != DialogResult.OK)
+            return;
         if (Path.GetFullPath(dialog.FileName).Equals(Path.GetFullPath(inputFile), StringComparison.OrdinalIgnoreCase))
         {
-            MessageBox.Show(this, "The original compiled Lua file cannot be overwritten."); return;
+            MessageBox.Show(this, "The original compiled Lua file cannot be overwritten.");
+            return;
         }
         try
         {

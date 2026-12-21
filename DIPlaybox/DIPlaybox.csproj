@@ -6,8 +6,11 @@
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
     <AssemblyName>DIPlaybox</AssemblyName>
+    <Version>1.2.0</Version>
+    <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
   </PropertyGroup>
   <ItemGroup>
+    <EmbeddedResource Include="CHANGELOG.md" LogicalName="DIPlaybox.CHANGELOG.md" />
     <Compile Remove="Preview/**/*.cs" />
     <EmbeddedResource Remove="Preview/**/*" />
     <None Remove="Preview/**/*" />

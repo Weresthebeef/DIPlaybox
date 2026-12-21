@@ -1,6 +1,6 @@
 # BENT and MTB inspection
 
-Open a loose `.bent` or `.mtb` with **Open BENT / MTB**, drag it into the main window, or double-click its member inside an open archive. **View BENT / MTB** opens the selected archive entry without extracting it.
+Open a loose `.bent` or `.mtb` with **Files Toolbox → BENT / MTB Viewer**, drag it into the main window, or double-click its member inside an open archive. **View Selected Archive Entry** in Files Toolbox opens the selected archive entry without extracting it.
 
 Both viewers are read-only. Trees start collapsed. Select a node for details, search with **Find next**, or inspect the first 64 KiB in the Hex tab.
 

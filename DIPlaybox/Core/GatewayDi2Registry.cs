@@ -17,7 +17,10 @@ public static class GatewayDi2Registry
     private sealed record Constant(object? Value, int? Offset, int? Iv);
     private sealed class Table
     {
-        public int CreatedAt { get; init; }
+        public int CreatedAt
+        {
+            get; init;
+        }
         public readonly Dictionary<string, Constant> Fields = new(StringComparer.Ordinal);
     }
 
@@ -37,7 +40,9 @@ public static class GatewayDi2Registry
             // Validate all nested prototypes and the trailing-data convention.
             var checkedStrings = Lua51StringEditor.Inspect(bytes);
             strings = checkedStrings.ToDictionary(x => x.ConstantOffset);
-            little = bytes[6] == 1; sizeT = bytes[8]; numberSize = bytes[10];
+            little = bytes[6] == 1;
+            sizeT = bytes[8];
+            numberSize = bytes[10];
             pos = 12;
         }
         private ulong Unsigned(int count)
@@ -47,12 +52,14 @@ public static class GatewayDi2Registry
             ulong v = 0;
             for (int i = 0; i < count; i++)
                 v = (v << 8) | bytes[pos + (little ? count - i - 1 : i)];
-            pos += count; return v;
+            pos += count;
+            return v;
         }
         private int Count()
         {
             ulong value = Unsigned(4);
-            if (value > 1_000_000) throw new InvalidDataException("Unreasonable Lua table count.");
+            if (value > 1_000_000)
+                throw new InvalidDataException("Unreasonable Lua table count.");
             return (int)value;
         }
         private void Skip(long count)
@@ -64,14 +71,16 @@ public static class GatewayDi2Registry
         private void SkipString()
         {
             ulong count = Unsigned(sizeT);
-            if (count > 16 * 1024 * 1024) throw new InvalidDataException("Lua string too large.");
+            if (count > 16 * 1024 * 1024)
+                throw new InvalidDataException("Lua string too large.");
             Skip((long)count);
         }
         private object? Number()
         {
             var raw = bytes.AsSpan(pos, numberSize).ToArray();
             Skip(numberSize);
-            if (little != BitConverter.IsLittleEndian) Array.Reverse(raw);
+            if (little != BitConverter.IsLittleEndian)
+                Array.Reverse(raw);
             return numberSize == 8 ? BitConverter.ToDouble(raw) : (double)BitConverter.ToSingle(raw);
         }
 
@@ -81,7 +90,8 @@ public static class GatewayDi2Registry
             Skip(12); // line defined, final line, upvalues, parameters and flags
             int nCode = Count();
             var instructions = new uint[nCode];
-            for (int i = 0; i < nCode; i++) instructions[i] = (uint)Unsigned(4);
+            for (int i = 0; i < nCode; i++)
+                instructions[i] = (uint)Unsigned(4);
             int nConstants = Count();
             var constants = new Constant[nConstants];
             for (int i = 0; i < constants.Length; i++)
@@ -89,9 +99,15 @@ public static class GatewayDi2Registry
                 byte kind = (byte)Unsigned(1);
                 switch (kind)
                 {
-                    case 0: constants[i] = new Constant(null, null, null); break;
-                    case 1: constants[i] = new Constant(Unsigned(1) != 0, null, null); break;
-                    case 3: constants[i] = new Constant(Number(), null, null); break;
+                    case 0:
+                        constants[i] = new Constant(null, null, null);
+                        break;
+                    case 1:
+                        constants[i] = new Constant(Unsigned(1) != 0, null, null);
+                        break;
+                    case 3:
+                        constants[i] = new Constant(Number(), null, null);
+                        break;
                     case 4:
                         int offset = pos - 1;
                         ulong count = Unsigned(sizeT);
@@ -109,9 +125,11 @@ public static class GatewayDi2Registry
                         }
                         else if (text.Value.AsSpan().SequenceEqual("_G"u8))
                             constants[i] = new Constant("_G", offset, null);
-                        else constants[i] = new Constant(null, offset, null);
+                        else
+                            constants[i] = new Constant(null, offset, null);
                         break;
-                    default: throw new InvalidDataException("Unsupported Lua constant tag " + kind);
+                    default:
+                        throw new InvalidDataException("Unsupported Lua constant tag " + kind);
                 }
             }
 
@@ -120,9 +138,14 @@ public static class GatewayDi2Registry
             // Debug info isn't used for interpreting literal table operations.
             Skip((long)Count() * 4);
             int locals = Count();
-            for (int i = 0; i < locals; i++) { SkipString(); Skip(8); }
+            for (int i = 0; i < locals; i++)
+            {
+                SkipString();
+                Skip(8);
+            }
             int upvalues = Count();
-            for (int i = 0; i < upvalues; i++) SkipString();
+            for (int i = 0; i < upvalues; i++)
+                SkipString();
 
             var registers = new object?[256];
             var tables = new List<Table>();
@@ -144,15 +167,21 @@ public static class GatewayDi2Registry
                 switch (op)
                 {
                     case 0: // MOVE
-                        registers[a] = registers[b]; break;
+                        registers[a] = registers[b];
+                        break;
                     case 1: // LOADK
-                        if (bx >= constants.Length) throw new InvalidDataException("Bad LOADK index.");
-                        registers[a] = constants[bx]; break;
+                        if (bx >= constants.Length)
+                            throw new InvalidDataException("Bad LOADK index.");
+                        registers[a] = constants[bx];
+                        break;
                     case 2: // LOADBOOL
-                        if (c != 0) throw new NotSupportedException("Conditional LOADBOOL.");
-                        registers[a] = new Constant(b != 0, null, null); break;
+                        if (c != 0)
+                            throw new NotSupportedException("Conditional LOADBOOL.");
+                        registers[a] = new Constant(b != 0, null, null);
+                        break;
                     case 3: // LOADNIL
-                        for (int reg = a; reg <= b; reg++) registers[reg] = null;
+                        for (int reg = a; reg <= b; reg++)
+                            registers[reg] = null;
                         break;
                     case 5: // GETGLOBAL
                         // _G is the global environment. It can receive an
@@ -183,7 +212,11 @@ public static class GatewayDi2Registry
                     case 34: // SETLIST
                         // Array elements point to already-created tables. Their
                         // individual fields have already been captured via SETTABLE.
-                        if (c == 0) { if (++pc == instructions.Length) throw new InvalidDataException("Truncated SETLIST."); }
+                        if (c == 0)
+                        {
+                            if (++pc == instructions.Length)
+                                throw new InvalidDataException("Truncated SETLIST.");
+                        }
                         break;
                     case 30: // RETURN
                         break;
@@ -201,7 +234,8 @@ public static class GatewayDi2Registry
 
                 string? Get(string field)
                 {
-                    if (!table.Fields.TryGetValue(field, out var value) || value.Value == null) return null;
+                    if (!table.Fields.TryGetValue(field, out var value) || value.Value == null)
+                        return null;
                     return value.Value is double d ? d.ToString("G17", CultureInfo.InvariantCulture)
                         : Convert.ToString(value.Value, CultureInfo.InvariantCulture);
                 }

@@ -12,11 +12,14 @@ namespace DIPlaybox.Preview
 
         static uint U32(byte[] data, int at, bool big)
         {
-            if (at < 0 || at > data.Length - 4) throw new InvalidDataException("MTB field outside file.");
+            if (at < 0 || at > data.Length - 4)
+                throw new InvalidDataException("MTB field outside file.");
             uint value = 0;
             for (int j = 0; j < 4; j++)
-                if (big) value = (value << 8) | data[at + j];
-                else value |= (uint)data[at + j] << (j * 8);
+                if (big)
+                    value = (value << 8) | data[at + j];
+                else
+                    value |= (uint)data[at + j] << (j * 8);
             return value;
         }
 
@@ -26,20 +29,24 @@ namespace DIPlaybox.Preview
                 throw new InvalidDataException("Invalid MTB size.");
             string magic = Encoding.ASCII.GetString(data, 0, 4);
             bool big = magic == "LDNB";
-            if (magic != "BNDL" && !big) throw new InvalidDataException("Not an MTB bundle.");
+            if (magic != "BNDL" && !big)
+                throw new InvalidDataException("Not an MTB bundle.");
             if (U32(data, 4, big) != 1 || U32(data, 8, big) != data.Length)
                 throw new InvalidDataException("Unsupported MTB header or total length.");
             uint sections = U32(data, 12, big);
-            if (sections > 4096) throw new InvalidDataException("Too many MTB sections.");
+            if (sections > 4096)
+                throw new InvalidDataException("Too many MTB sections.");
             int at = 16;
             var result = new List<string>();
             for (uint i = 0; i < sections; i++)
             {
-                if (at > data.Length - 16) throw new InvalidDataException("Truncated MTB section.");
+                if (at > data.Length - 16)
+                    throw new InvalidDataException("Truncated MTB section.");
                 string tag = Encoding.ASCII.GetString(data, at, 4);
                 uint version = U32(data, at + 4, big);
                 uint size = U32(data, at + 8, big), count = U32(data, at + 12, big);
-                if (size < 16 || size > data.Length - at) throw new InvalidDataException("Invalid MTB section bounds.");
+                if (size < 16 || size > data.Length - at)
+                    throw new InvalidDataException("Invalid MTB section bounds.");
                 long end = at + (long)size;
                 if (tag == (big ? "BXET" : "TEXB"))
                 {
@@ -60,7 +67,8 @@ namespace DIPlaybox.Preview
                 }
                 at = checked((int)end);
             }
-            if (at != data.Length) throw new InvalidDataException("MTB sections do not cover the file.");
+            if (at != data.Length)
+                throw new InvalidDataException("MTB sections do not cover the file.");
             return result;
         }
     }

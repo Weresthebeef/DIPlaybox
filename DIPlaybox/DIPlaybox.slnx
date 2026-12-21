@@ -1,0 +1,10 @@
+<Solution>
+  <Project Path="DIPlaybox.csproj" />
+  <Project Path="Preview/DIPlaybox.Preview.csproj" />
+  <Project Path="../Tests/NativeFormats/NativeFormats.csproj" />
+  <Project Path="../Tests/ArchiveProfiles/ArchiveProfiles.csproj" />
+  <Project Path="../Tests/ArchiveEditor/ArchiveEditor.csproj" />
+  <Project Path="../Tests/NativeTuples/NativeTuples.csproj" />
+  <Project Path="../Tests/NativeDictionaries/NativeDictionaries.csproj" />
+</Solution>
+

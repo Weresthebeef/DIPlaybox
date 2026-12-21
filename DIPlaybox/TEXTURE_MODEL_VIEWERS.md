@@ -1,6 +1,6 @@
 # Texture and model previews
 
-Use **Open texture / model** for loose resources, or double-click a texture/model entry in an open archive. The main Open dialog, drag-and-drop, and command-line opening also recognize these resources.
+Use **Files Toolbox → Texture / Model Viewer** for loose resources, or double-click a texture/model entry in an open archive. Drag-and-drop and command-line opening also recognize these resources.
 
 ## Textures
 
@@ -18,7 +18,7 @@ Model-bearing `.oct` files use the reviewed AssetWiiUdio reader for PC and Wii U
 
 - Drag with the left mouse button to orbit; use the wheel to zoom; Reset view fits the model.
 - Default colour texture is resolved through the matching MTB's material reference and known shader sampler layout.
-- Use **Texture assets folder** in the main window to choose a game root, assets directory, or extracted texture folder. The choice is remembered locally. Reopen a preview after changing it.
+- Use **Texture Assets Folder** in Files Toolbox to choose a game root, assets directory, or extracted texture folder. The choice is remembered locally. Reopen a preview after changing it.
 - Texture lookup checks the open archive, scoped/loose textures, and the exact two-hex texture archive (for example `textures/58.zip`). Ambiguous matches are rejected; there is no recursive full-library scan.
 - Source normals are used where reviewed; otherwise WPF computes normals and diagnostics explain the fallback. WPF diffuse shading does not reproduce game shaders or tangent-space normal maps.
 - Show skeleton toggles reviewed skin/scene links. No pose edits, animation playback, or per-character corrections are applied.

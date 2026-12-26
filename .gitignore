@@ -30,3 +30,30 @@ DI_TextureWorks_Index.json
 DITextureWorks-export-errors-*.json
 
 # Source projects and solutions (.csproj, .sln, .slnx) remain tracked.
+
+# Build and test output
+[Bb]uild/
+[Bb]uilds/
+[Bb]uild-*/
+[Bb]uild_*/
+[Dd]ebug/
+[Rr]elease/
+[Rr]elWithDebInfo/
+[Mm]inSizeRel/
+cmake-build-*/
+CMakeFiles/
+CMakeCache.txt
+cmake_install.cmake
+**/out/build/
+**/out/install/
+
+# Visual Studio local state and compiler intermediates
+.vshistory/
+CMakeUserPresets.json
+*.rsuser
+*.VC.db-*
+*.ncb
+*.ilk
+*.ipch
+*.tlog
+*.lastbuildstate

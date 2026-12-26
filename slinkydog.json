@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "name": "DIPlaybox",
+  "subtitle": "The Swiss Army Knife",
+  "description": "A comprehensive Disney Infinity modding toolkit.",
+  "banner": "assets/showcase.png",
+  "developer": "Weresthebeef",
+  "platforms": [
+    "windows"
+  ],
+  "download": {
+    "source": "latest-release",
+    "asset_pattern": "DIPlaybox*.zip"
+  },
+  "documentation": "https://github.com/Weresthebeef/DIPlaybox/wiki",
+  "theme": {
+    "color": "#3498DB"
+  }
+}
